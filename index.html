@@ -1095,6 +1095,7 @@ curl '${OFFICE}/messages.json'
 
   /* ── 시작 ───────────────────────────────────────────────── */
   function boot(){
+    try{ if("scrollRestoration" in history) history.scrollRestoration = "manual"; }catch(e){}
     buildTabs();
     buildSenders();
     buildChips();
