@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>京都 · 大阪 · 神戸 — 가족여행 일정표</title>
+<meta name="description" content="2027.01.15–18 교토·오사카·고베 4인 가족여행 일정표">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --washi:#FAF7F2;
+    --washi-2:#F3EDE3;
+    --ink:#1F242D;
+    --ink-2:#4A5060;
+    --ink-3:#8A8F9C;
+    --vermilion:#C64B38;
+    --matcha:#4F6D54;
+    --gold:#C99A49;
+    --line:#E2D9C9;
+    --line-soft:#EDE6DA;
+    --card:#FFFDF9;
+    --shadow:0 1px 2px rgba(31,36,45,.04), 0 10px 30px -18px rgba(31,36,45,.22);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--washi);
+    color:var(--ink);
+    font-family:"Noto Sans KR",-apple-system,BlinkMacSystemFont,"Hiragino Sans","Apple SD Gothic Neo",sans-serif;
+    font-size:16px;
+    line-height:1.72;
+    letter-spacing:-0.005em;
+    -webkit-font-smoothing:antialiased;
+    background-image:
+      radial-gradient(1200px 600px at 12% -10%, #FFFDF8 0%, rgba(255,253,248,0) 60%),
+      repeating-linear-gradient(90deg, rgba(31,36,45,.016) 0 1px, transparent 1px 3px);
+  }
+  .serif{font-family:"Noto Serif KR",Georgia,serif}
+  .wrap{max-width:760px;margin:0 auto;padding:0 20px}
+
+  /* ---------- header ---------- */
+  header.masthead{padding:34px 0 20px;position:relative}
+  .kicker{
+    display:flex;align-items:center;gap:10px;
+    font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-3);
+  }
+  .kicker .rule{flex:1;height:1px;background:var(--line)}
+  h1.title{
+    font-family:"Noto Serif KR",Georgia,serif;
+    font-weight:500;font-size:30px;line-height:1.28;letter-spacing:.01em;
+    margin:14px 0 6px;
+  }
+  h1.title .thin{font-weight:300;color:var(--ink-2)}
+  .subtitle{font-size:14px;color:var(--ink-2);letter-spacing:.01em}
+  .stairs{display:flex;gap:18px;align-items:flex-start;justify-content:space-between}
+  .vertical{
+    writing-mode:vertical-rl;font-family:"Noto Serif KR",serif;font-size:11px;
+    letter-spacing:.42em;color:var(--ink-3);padding-top:4px;white-space:nowrap;
+  }
+  .stamp{
+    width:38px;height:38px;flex:0 0 38px;border:1.5px solid var(--vermilion);border-radius:3px;
+    display:flex;align-items:center;justify-content:center;
+    color:var(--vermilion);font-family:"Noto Serif KR",serif;font-size:17px;font-weight:600;
+    line-height:1;transform:rotate(-2deg);opacity:.9;
+  }
+
+  /* ---------- tabs ---------- */
+  nav.tabs{
+    position:sticky;top:0;z-index:40;
+    background:rgba(250,247,242,.93);
+    backdrop-filter:saturate(140%) blur(10px);
+    -webkit-backdrop-filter:saturate(140%) blur(10px);
+    border-bottom:1px solid var(--line);
+    margin-top:18px;
+  }
+  nav.tabs .row{display:flex;max-width:760px;margin:0 auto;padding:0 8px;gap:2px}
+  nav.tabs button{
+    flex:1;background:none;border:0;padding:14px 4px 12px;position:relative;
+    font-family:"Noto Sans KR",sans-serif;font-size:13.5px;font-weight:500;color:var(--ink-3);
+    letter-spacing:.02em;cursor:pointer;
+  }
+  nav.tabs button[aria-selected="true"]{color:var(--ink);font-weight:700}
+  nav.tabs button[aria-selected="true"]::after{
+    content:"";position:absolute;left:12px;right:12px;bottom:-1px;height:2px;background:var(--ink);
+  }
+
+  main{padding:0 0 90px}
+  section.panel{display:none;padding-top:26px}
+  section.panel.active{display:block;animation:fade .35s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+  /* ---------- route switcher ---------- */
+  .route-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px}
+  .label{
+    font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);
+  }
+  .routes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:6px}
+  .routes button{
+    text-align:left;background:transparent;border:1px solid var(--line);border-radius:2px;
+    padding:11px 10px 10px;cursor:pointer;transition:.18s ease;color:var(--ink-2);
+  }
+  .routes button .r-letter{display:block;font-family:"Noto Serif KR",serif;font-size:16px;font-weight:600;color:var(--ink);letter-spacing:.02em}
+  .routes button .r-name{display:block;font-size:10.5px;line-height:1.45;margin-top:3px;color:var(--ink-3)}
+  .routes button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink)}
+  .routes button[aria-pressed="true"] .r-letter,
+  .routes button[aria-pressed="true"] .r-name{color:#FBF8F2}
+  .routes button[aria-pressed="true"] .r-name{color:rgba(251,248,242,.72)}
+  .route-note{
+    font-size:13px;color:var(--ink-2);line-height:1.65;
+    border-left:2px solid var(--gold);padding:2px 0 2px 12px;margin:14px 0 4px;
+  }
+
+  /* ---------- day ---------- */
+  .day{margin-top:38px}
+  .day-head{display:flex;align-items:flex-end;justify-content:space-between;border-bottom:1px solid var(--ink);padding-bottom:9px}
+  .day-date{display:flex;align-items:baseline;gap:12px}
+  .day-num{font-family:"Noto Serif KR",serif;font-size:13px;letter-spacing:.16em;color:var(--vermilion);font-weight:600}
+  .day-title{font-family:"Noto Serif KR",serif;font-size:21px;font-weight:600;letter-spacing:-0.01em}
+  .day-meta{font-size:11px;color:var(--ink-3);letter-spacing:.06em}
+
+  ol.tl{list-style:none;margin:0;padding:0}
+  ol.tl li{display:grid;grid-template-columns:52px 1fr;gap:0 14px;position:relative;padding:0}
+  ol.tl li .t{
+    font-size:12.5px;font-variant-numeric:tabular-nums;color:var(--ink-3);
+    letter-spacing:.01em;padding-top:19px;text-align:right;
+  }
+  ol.tl li .body{padding:16px 0 16px 18px;border-left:1px solid var(--line-soft);position:relative}
+  ol.tl li .body::before{
+    content:"";position:absolute;left:-3.5px;top:23px;width:6px;height:6px;border-radius:50%;
+    background:var(--washi);border:1px solid var(--ink-3);
+  }
+  ol.tl li.fixed .body::before{background:var(--vermilion);border-color:var(--vermilion)}
+  ol.tl li.food .body::before{background:var(--matcha);border-color:var(--matcha)}
+  ol.tl li.see .body::before{background:var(--gold);border-color:var(--gold)}
+  .b-title{font-family:"Noto Serif KR",serif;font-size:16px;font-weight:600;line-height:1.5;letter-spacing:-0.01em}
+  .b-title .tag{
+    font-family:"Noto Sans KR",sans-serif;font-size:10px;font-weight:700;letter-spacing:.06em;
+    vertical-align:2px;margin-left:7px;padding:2.5px 6px;border:1px solid var(--vermilion);color:var(--vermilion);
+    border-radius:2px;white-space:nowrap;
+  }
+  .b-title .tag.book{border-color:var(--gold);color:#9B7429}
+  .b-title .tag.opt{border-color:var(--line);color:var(--ink-3)}
+  .b-desc{font-size:14px;color:var(--ink-2);line-height:1.72;margin-top:5px}
+  .mv{
+    display:flex;gap:8px;align-items:flex-start;margin-top:9px;
+    font-size:12.5px;line-height:1.5;color:var(--ink-2);
+    background:var(--washi-2);border-radius:2px;padding:8px 10px;
+  }
+  .mv .mv-k{color:var(--ink-3);font-size:10px;letter-spacing:.14em;padding-top:2px;flex:0 0 auto}
+  .mv .mv-l{font-variant-numeric:tabular-nums}
+  .b-tip{font-size:12.5px;color:var(--ink-3);margin-top:7px;line-height:1.6}
+  .b-tip b{color:var(--ink-2);font-weight:500}
+
+  /* ---------- directory ---------- */
+  .filters{position:sticky;top:47px;z-index:30;background:rgba(250,247,242,.95);
+    backdrop-filter:saturate(140%) blur(8px);-webkit-backdrop-filter:saturate(140%) blur(8px);
+    padding:12px 0 10px;border-bottom:1px solid var(--line-soft);margin-bottom:6px}
+  .chip-row{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:6px}
+  .chip-row::-webkit-scrollbar{display:none}
+  .chip{
+    flex:0 0 auto;border:1px solid var(--line);background:transparent;color:var(--ink-2);
+    font-family:"Noto Sans KR",sans-serif;font-size:12.5px;padding:6px 11px;border-radius:999px;cursor:pointer;
+    white-space:nowrap;transition:.15s;
+  }
+  .chip[aria-pressed="true"]{background:var(--ink);color:#FBF8F2;border-color:var(--ink)}
+  .chip.dayf[aria-pressed="true"]{background:var(--matcha);border-color:var(--matcha)}
+  .count{font-size:11px;color:var(--ink-3);letter-spacing:.04em;padding:2px 2px 0}
+
+  .plist{display:grid;gap:10px;margin-top:14px}
+  .place{
+    background:var(--card);border:1px solid var(--line-soft);border-radius:3px;
+    padding:16px 16px 14px;box-shadow:var(--shadow);
+  }
+  .place .p-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+  .p-name{font-family:"Noto Serif KR",serif;font-size:16.5px;font-weight:600;line-height:1.45;letter-spacing:-0.01em}
+  .p-kind{font-size:10.5px;letter-spacing:.1em;color:var(--matcha);text-transform:uppercase;margin-top:3px}
+  .p-area{font-size:11px;color:var(--ink-3);white-space:nowrap;padding-top:4px}
+  .p-grid{margin-top:10px;display:grid;gap:4px;font-size:13px;color:var(--ink-2);line-height:1.62}
+  .p-grid .k{color:var(--ink-3);font-size:10.5px;letter-spacing:.1em;display:inline-block;min-width:52px;vertical-align:1px}
+  .p-days{display:flex;gap:4px;margin-top:11px;flex-wrap:wrap}
+  .d{font-size:10.5px;letter-spacing:.04em;padding:3px 7px;border-radius:2px;border:1px solid var(--line);color:var(--ink-3)}
+  .d.on{border-color:var(--matcha);color:var(--matcha);background:rgba(79,109,84,.06)}
+  .d.off{border-color:#E0C9C4;color:#B2664F;text-decoration:line-through;background:rgba(198,75,56,.05)}
+  .p-tip{margin-top:10px;font-size:12.5px;color:var(--ink-2);background:var(--washi-2);padding:9px 11px;border-radius:2px;line-height:1.6}
+  .p-tip b{font-weight:600}
+  .mapbtn{
+    display:inline-flex;align-items:center;gap:5px;margin-top:12px;font-size:12px;color:var(--ink);
+    text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:2px;letter-spacing:.02em;
+  }
+  .mapbtn::after{content:"↗";font-size:11px;color:var(--ink-3)}
+
+  /* ---------- checklist ---------- */
+  .ck-group{margin-top:30px}
+  .ck-group h3{font-family:"Noto Serif KR",serif;font-size:15px;font-weight:600;margin:0 0 4px;letter-spacing:-0.01em}
+  .ck-group .gl{font-size:12px;color:var(--ink-3);margin-bottom:12px}
+  .ck{
+    display:flex;gap:11px;align-items:flex-start;padding:12px 2px;border-bottom:1px solid var(--line-soft);cursor:pointer;
+  }
+  .ck input{appearance:none;-webkit-appearance:none;width:17px;height:17px;flex:0 0 17px;margin:3px 0 0;
+    border:1px solid var(--ink-3);border-radius:2px;background:transparent;cursor:pointer;position:relative;transition:.15s}
+  .ck input:checked{background:var(--matcha);border-color:var(--matcha)}
+  .ck input:checked::after{content:"";position:absolute;left:5px;top:1.5px;width:5px;height:9px;
+    border-right:1.5px solid #fff;border-bottom:1.5px solid #fff;transform:rotate(42deg)}
+  .ck .ck-t{font-size:14.5px;line-height:1.55}
+  .ck input:checked + .ck-t{color:var(--ink-3);text-decoration:line-through;text-decoration-color:var(--line)}
+  .ck .ck-s{display:block;font-size:12px;color:var(--ink-3);margin-top:2px;line-height:1.55}
+  .ck.done .ck-t{color:var(--ink-3)}
+  .progress{height:2px;background:var(--line-soft);margin:8px 0 0;border-radius:2px;overflow:hidden}
+  .progress i{display:block;height:100%;background:var(--matcha);width:0;transition:width .3s}
+
+  /* ---------- luggage / guide ---------- */
+  .guide-block{margin-top:26px;background:var(--card);border:1px solid var(--line-soft);border-radius:3px;padding:20px 18px;box-shadow:var(--shadow)}
+  .guide-block h3{font-family:"Noto Serif KR",serif;font-size:17px;font-weight:600;margin:0 0 3px;letter-spacing:-0.01em}
+  .guide-block .gk{font-size:10.5px;letter-spacing:.18em;color:var(--vermilion);text-transform:uppercase;margin-bottom:8px}
+  .opt{display:grid;gap:12px;margin-top:14px}
+  .opt-row{border-top:1px solid var(--line-soft);padding-top:12px}
+  .opt-row:first-child{border-top:0;padding-top:0}
+  .opt-h{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+  .opt-n{font-size:14.5px;font-weight:600}
+  .opt-p{font-size:12.5px;color:var(--vermilion);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .opt-d{font-size:13px;color:var(--ink-2);line-height:1.7;margin-top:4px}
+  .opt-d b{font-weight:500;color:var(--ink)}
+  .src{font-size:11px;color:var(--ink-3);margin-top:8px;line-height:1.6}
+  .warn{
+    margin-top:14px;border:1px solid #E0C9C4;background:rgba(198,75,56,.05);border-radius:3px;
+    padding:12px 13px;font-size:13px;line-height:1.68;color:#8E4433;
+  }
+  .warn b{font-weight:700}
+  .ok{color:var(--matcha);font-weight:600}
+  .no{color:var(--vermilion);font-weight:600}
+
+  footer{margin-top:56px;border-top:1px solid var(--line);padding:22px 0 40px;font-size:11px;color:var(--ink-3);line-height:1.8}
+  footer .f-t{font-family:"Noto Serif KR",serif;font-size:13px;color:var(--ink-2)}
+
+  @media (max-width:420px){
+    .wrap{padding:0 16px}
+    h1.title{font-size:27px}
+    .routes button{padding:10px 8px 9px}
+    .routes button .r-name{font-size:10px}
+    ol.tl li{grid-template-columns:46px 1fr;gap:0 10px}
+    .p-grid{font-size:12.5px}
+  }
+</style>
+</head>
+<body>
+
+<header class="masthead wrap">
+  <div class="kicker"><span>2027 Winter</span><span class="rule"></span><span>Family Trip</span></div>
+  <div class="stairs">
+    <div>
+      <h1 class="title">京都 <span class="thin">·</span> 大阪 <span class="thin">·</span> 神戸</h1>
+      <p class="subtitle">2027. 01. 15 금 — 01. 18 월 · 3박 4일 · 네 분</p>
+    </div>
+    <div style="display:flex;gap:10px;align-items:flex-start">
+      <div class="vertical">冬の家族旅</div>
+      <div class="stamp serif">京</div>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="일정표 탭">
+  <div class="row">
+    <button role="tab" aria-selected="true" data-panel="plan">일정</button>
+    <button role="tab" aria-selected="false" data-panel="food">맛집 · 야경</button>
+    <button role="tab" aria-selected="false" data-panel="ready">예약 · 준비</button>
+    <button role="tab" aria-selected="false" data-panel="luggage">짐 · 이동</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- ================= 일정 ================= -->
+  <section class="panel active" id="panel-plan">
+    <div class="route-head">
+      <span class="label">Route</span>
+      <span class="label" id="routeCaption">아버님 체력 세이브형</span>
+    </div>
+    <div class="routes" id="routeBtns">
+      <button data-route="A" aria-pressed="true"><span class="r-letter">A</span><span class="r-name">체력 세이브<br>우메다 집중</span></button>
+      <button data-route="B" aria-pressed="false"><span class="r-letter">B</span><span class="r-name">균형형<br>도톤보리 · 스키야키</span></button>
+      <button data-route="C" aria-pressed="false"><span class="r-letter">C</span><span class="r-name">미식 · 탐방<br>텐마 · 아베노</span></button>
+    </div>
+    <p class="route-note" id="routeNote"></p>
+    <div id="days"></div>
+    <footer>
+      <div class="f-t">모든 루트에 공통인 확정 일정</div>
+      1/16 13:00–14:00 산토리 야마자키 위스키관 · 1/17 10:30–12:00 아사히 맥주 뮤지엄 · 1/17 18:00 야키니쿠 GUTS 하나레 · 1/18 16:10 고베공항 출발.<br>
+      영업시간·소요시간은 2026-12-17 확인 기준입니다. 2027년 1월 개별 임시휴무·단축영업은 아직 공지 전이라 방문 전 재확인을 권합니다.
+    </footer>
+  </section>
+
+  <!-- ================= 맛집 ================= -->
+  <section class="panel" id="panel-food">
+    <div class="route-head" style="margin-bottom:10px">
+      <span class="label">Directory</span>
+      <span class="count" id="foodCount"></span>
+    </div>
+    <div class="filters">
+      <div class="chip-row" id="dayChips">
+        <button class="chip dayf" data-day="fri" aria-pressed="false">금 1/15</button>
+        <button class="chip dayf" data-day="sat" aria-pressed="false">토 1/16</button>
+        <button class="chip dayf" data-day="sun" aria-pressed="false">일 1/17</button>
+        <button class="chip dayf" data-day="mon" aria-pressed="false">월 1/18</button>
+      </div>
+      <div class="chip-row" id="areaChips">
+        <button class="chip" data-area="all" aria-pressed="true">전체</button>
+        <button class="chip" data-area="교토" aria-pressed="false">교토</button>
+        <button class="chip" data-area="우메다" aria-pressed="false">우메다</button>
+        <button class="chip" data-area="난바·도톤보리" aria-pressed="false">난바·도톤보리</button>
+        <button class="chip" data-area="텐노지·아베노" aria-pressed="false">텐노지·아베노</button>
+        <button class="chip" data-area="기타" aria-pressed="false">기타</button>
+      </div>
+      <p class="count" id="filterHint">요일을 누르면 그날 문을 여는 곳만 남습니다.</p>
+    </div>
+    <div class="plist" id="plist"></div>
+  </section>
+
+  <!-- ================= 준비 ================= -->
+  <section class="panel" id="panel-ready">
+    <div class="route-head"><span class="label">Checklist</span><span class="label" id="ckCaption">0 / 0</span></div>
+    <div class="progress"><i id="ckBar"></i></div>
+    <div id="checklists"></div>
+    <footer>체크 상태는 이 기기에만 저장됩니다 (localStorage). 가족과 링크를 공유해도 서로의 체크는 섞이지 않습니다.</footer>
+  </section>
+
+  <!-- ================= 짐·이동 ================= -->
+  <section class="panel" id="panel-luggage">
+    <div class="route-head" style="margin-bottom:4px"><span class="label">Luggage &amp; Access</span></div>
+
+    <div class="guide-block">
+      <div class="gk">Day 1 · 입국</div>
+      <h3>간사이공항 → 교토</h3>
+      <p class="opt-d" style="margin-top:6px">도착 11:00, 짐 네 개. <b>하루카 + 교토역에서 택시</b>가 가장 편합니다. 리무진 버스는 환승이 없지만 정체를 타고, 교토역 하차 후 어차피 택시를 타야 합니다.</p>
+      <div class="opt">
+        <div class="opt-row">
+          <div class="opt-h"><span class="opt-n">JR 특급 하루카</span><span class="opt-p">약 75분 · 3,110엔</span></div>
+          <div class="opt-d">간사이공항역 → 교토역 직통, 환승 없음. 짐 칸 있고 30분 간격. 자유석 3,110엔 / 지정석 3,640엔.</div>
+          <div class="opt-d">→ 교토역에서 <b>택시 7분(1.9km)</b>로 카덴쇼. 4인·캐리어 4개면 전철 1정거장보다 택시가 확실히 낫습니다.</div>
+        </div>
+        <div class="opt-row">
+          <div class="opt-h"><span class="opt-n">공항 리무진 버스</span><span class="opt-p">약 85~90분 · 2,800엔</span></div>
+          <div class="opt-d">KIX 1층 8번 승강장 → 교토역 하치조구치. 짐은 트렁크에 맡기고 앉아서 이동. 좌석 지정, 교토역 하차 후 택시 7분 추가.</div>
+        </div>
+        <div class="opt-row">
+          <div class="opt-h"><span class="opt-n">당일 캐리어 배송 (KIX → 카덴쇼)</span><span class="opt-p">1개 3,420엔~</span></div>
+          <div class="opt-d"><b>JAL ABC</b> — 예약 없이 KIX 제1터미널 1층 도착 로비 카운터에서 접수, <b>12:30 마감</b>, 호텔 도착 <b>20:00 이후</b>. 120 사이즈 3,420엔 · 160 사이즈 3,970엔. 교토는 下京·中京·南区·東山区 호텔만 (카덴쇼는 下京区 ✓).</div>
+          <div class="opt-d"><b>Airporter</b> — <b>전날 23:00까지 예약</b>, KIX 카운터 <b>14:00까지</b> 접수, 호텔 20:00 이후. 120 사이즈 1,870엔 · 160 사이즈 2,420엔으로 더 저렴.</div>
+        </div>
+      </div>
+      <div class="warn"><b>주의 — 제주항공은 간사이 제2터미널(T2) 사용.</b> 위 두 배송 카운터는 <b>제1터미널에만</b> 있습니다. T1↔T2 무료 셔틀 7~9분이니, 배송을 쓰려면 11:00 도착 후 바로 T1으로 이동해 12:30 전에 접수하세요. 짐을 들고 다니는 게 낫다면 하루카로 바로 교토.</div>
+      <p class="src">출처: JAL ABC 호텔宅配便(関西空港) · Airporter 지원 문서(2026-12-14 갱신) · 간사이공항 공식 액세스 · JR西日本 하루카</p>
+    </div>
+
+    <div class="guide-block">
+      <div class="gk">Day 4 · 출국</div>
+      <h3>우메다 → 고베공항 (16:10)</h3>
+      <p class="opt-d" style="margin-top:6px"><b>고베공항(UKB)으로 가는 당일 캐리어 배송은 없습니다.</b> Airporter·JAL ABC 모두 간사이공항(KIX)만 취급하고, UKB는 공항에서 <em>보내는</em> 카운터만 있습니다. → 우메다에서 짐을 들고 산노미야로 간 뒤 <b>짐 보관 → 점심·산책 → 포트라이너</b>가 정답입니다.</p>
+      <div class="opt">
+        <div class="opt-row">
+          <div class="opt-h"><span class="opt-n">추천 동선</span><span class="opt-p">약 2시간 10분 여유</span></div>
+          <div class="opt-d">10:00 체크아웃 → 11:00 우메다 점심 → <b>12:15 JR 신쾌속 → 12:36 산노미야</b>(21분·420엔) → 12:45 짐 보관 → 13:00 모토마치·메리켄파크 산책 → 14:20 산노미야역 → <b>14:28 포트라이너 → 14:46 고베공항역</b>(18분·340엔) → 14:53 터미널 → 16:10 출발.</div>
+        </div>
+        <div class="opt-row">
+          <div class="opt-h"><span class="opt-n">산노미야 짐 보관</span><span class="opt-p">1,000엔 / 개 / 일</span></div>
+          <div class="opt-d"><b>야마토 神戸フラワーロード営業所</b> (중앙구 이소가미도리 8-1-8, 9:00–19:00) 또는 산노미야역 대형 코인로커. 캐리어 4개면 로커보다 카운터가 안전합니다.</div>
+        </div>
+        <div class="opt-row">
+          <div class="opt-h"><span class="opt-n">고베공항 안</span><span class="opt-p">대형 700엔</span></div>
+          <div class="opt-d">1터미널 2층 출발 로비 서쪽 코인로커(중 400엔·대 700엔). 일찍 도착하면 여기 맡기고 3층 전망 데크.</div>
+        </div>
+        <div class="opt-row">
+          <div class="opt-h"><span class="opt-n">당일 배송을 꼭 원하면</span><span class="opt-p">불가</span></div>
+          <div class="opt-d"><span class="no">UKB 당일 도착 배송 없음.</span> 굳이 쓰려면 전날 호텔에서 야마토 영업소로 보내 UKB에서 찾는 방식이지만, 1/17 밤에 짐을 넘겨야 해 여행 중 불편이 큽니다. 비추천.</div>
+        </div>
+      </div>
+      <p class="src">출처: 고베공항 공식(手荷物·コインロッカー) · 야마토 手荷物預かり/当日配送 안내 · Airporter 서비스 개요</p>
+    </div>
+
+    <div class="guide-block">
+      <div class="gk">Reference</div>
+      <h3>이번 여행 이동 시간표</h3>
+      <div class="opt">
+        <div class="opt-row"><div class="opt-d"><b>간사이공항 → 교토역</b> — JR 특급 하루카 약 75분 (약 12:10 → 13:25)</div></div>
+        <div class="opt-row"><div class="opt-d"><b>교토역 → 카덴쇼</b> — 택시 약 7분 1.9km / 도보 24분</div></div>
+        <div class="opt-row"><div class="opt-d"><b>교토 → 야마자키</b> — JR 교토선 14분 240엔 (12:09 → 12:23)</div></div>
+        <div class="opt-row"><div class="opt-d"><b>야마자키 → 오사카</b> — JR 교토선 27분 490엔 (14:08 → 14:35)</div></div>
+        <div class="opt-row"><div class="opt-d"><b>오사카 → 스이타</b> — JR 교토선 8분 200엔 (09:47 → 09:55) · 스이타역에서 아사히 뮤지엄 도보 8분</div></div>
+        <div class="opt-row"><div class="opt-d"><b>오사카 → 야마자키 관문 텐만</b> — JR 오사카 순환선 2분 150엔</div></div>
+        <div class="opt-row"><div class="opt-d"><b>오사카 → 난바</b> — 지하철 미도스지선 약 9분 (도보 포함 15분)</div></div>
+        <div class="opt-row"><div class="opt-d"><b>오사카 → 나카자키초</b> — 도보 6분 + 다니마치선 2분, 190엔 (13:25 → 13:34)</div></div>
+        <div class="opt-row"><div class="opt-d"><b>오사카 → 쓰루하시</b> — JR 오사카 순환선 16분 200엔 (14:04 → 14:20)</div></div>
+        <div class="opt-row"><div class="opt-d"><b>오사카 → 다니마치 6초메</b> — 도보 6분 + 다니마치선 8분, 240엔 (17:16 → 17:32)</div></div>
+        <div class="opt-row"><div class="opt-d"><b>오사카 → 산노미야</b> — JR 고베선 신쾌속 21분 420엔 (12:15 → 12:36)</div></div>
+        <div class="opt-row"><div class="opt-d"><b>산노미야 → 고베공항</b> — 도보 5분 + 포트라이너 18분, 340엔 (14:23 → 14:53)</div></div>
+      </div>
+      <p class="src">2027-01-15~18 시각 기준 Yahoo!乗換案内 조회. 택시·도보는 Google Maps 경로.</p>
+    </div>
+  </section>
+</main>
+
+<script>
+/* ---------------------------------------------------------------
+   장소 데이터 — 2026-12-17 검증 (Google Maps 영업시간 / 공식 사이트)
+   days: fri sat sun mon  (true = 그날 영업)
+--------------------------------------------------------------- */
+const PLACES = [
+  /* ---------- 교토 ---------- */
+  {n:"瓢斗 京都駅前본점", k:"샤브샤브 · 일본요리", area:"교토", ka:"교토역", q:"瓢斗 京都駅前本店",
+   hours:"평일 낮 11:30–14:00 / 밤 17:30–23:00 (최종 예약 21:30) · 주말 낮 11:30–15:00",
+   closed:"연초·부정휴", dist:"교토역 도보 8분 (0.6km) · 카덴쇼에서 택시 7분",
+   days:{fri:true,sat:true,sun:true,mon:true},
+   tip:"<b>아버님께 가장 안전한 선택.</b> 2층에 개별실(최대 34명), 1층은 테이블·다다미. 다이시 샤브샤브 코스. 예약 시 좌석만은 불가 — 코스를 정해 전화해야 합니다. 캐시리스 전용."},
+
+  {n:"京都千両", k:"스시", area:"교토", ka:"교토역", q:"京都千両 東九条室町",
+   hours:"낮 11:00–15:00 (L.O. 14:30) / 밤 17:00–22:30 (L.O. 22:00)",
+   closed:"표기 없음", dist:"교토역 하치조구치 도보 4분 · 카덴쇼에서 택시 8분",
+   days:{fri:true,sat:true,sun:true,mon:true},
+   tip:"첫날 점심용. 오마카세 런치 1,280엔부터, 개별실·坪庭 자리 있음. 밤에는 1인 1음료 주문 필요."},
+
+  {n:"こらく", k:"교토 이자카야", area:"교토", ka:"카덴쇼 옆", q:"こらく 梅小路 朱雀内畑町",
+   hours:"17:00–24:00 (L.O. 23:30)", closed:"목요일",
+   days:{fri:true,sat:true,sun:true,mon:true},
+   tip:"<b>숙소 바로 옆(도보 1분).</b> 京料理·오반자이·튀김·날생선, 코스에 노미호다이 포함. 4인이면 전화 예약(075-600-0147) 권장. 저녁 후 료칸까지 걸어 1분이라 2차로 최적."},
+
+  {n:"串焼き 만텐 폰토초", k:"쿠시야키 · 이자카야", area:"교토", ka:"폰토초", q:"串焼き 満天 先斗町店",
+   hours:"17:00–23:30", closed:"표기 없음",
+   days:{fri:true,sat:true,sun:true,mon:true},
+   tip:"폰토초 골목 안. 교토역에서 택시 8분, 카덴쇼에서 택시 10분. 2차로 가볍게 꼬치·맥주. 금요일 밤 23:30까지."},
+
+  {n:"スシアサバ スシトフジ", k:"스시 이자카야", area:"교토", ka:"고조", q:"スシアサバ スシトフジ 京都",
+   hours:"월–금 17:00–23:00 / 토·일 12:00–15:00 · 16:00–23:00", closed:"표기 없음",
+   days:{fri:true,sat:true,sun:true,mon:true},
+   tip:"교토역 서쪽, 택시 5분. 사바·마구로 중심의 캐주얼 스시 사카바. 예약 없이 들기 좋은 2차 대안."},
+
+  /* ---------- 우메다 바 ---------- */
+  {n:"adee", k:"야경 바", area:"우메다", ka:"인터컨티넨탈 20F", q:"Adee インターコンチネンタルホテル大阪",
+   hours:"월–목 17:00–23:00 / 금 17:00–23:30 / 토 14:00–23:30 / 일 14:00–23:00",
+   closed:"표기 없음", dist:"호텔 도보 4분 (인터컨티넨탈 오사카 20층)",
+   days:{fri:true,sat:true,sun:true,mon:true},
+   tip:"호텔에서 제일 가까운 야경 바. 창가석은 예약(TableCheck) 필수. 1/16(토)·1/17(일) 모두 14:00부터 열려 일정이 편합니다."},
+
+  {n:"40 Sky Bar & Lounge", k:"야경 바", area:"우메다", ka:"콘래드 40F", q:"40 Sky Bar & Lounge コンラッド大阪",
+   hours:"월·화 11:00–22:00 / 수–토 11:00–23:30 / 일 11:00–22:00",
+   closed:"표기 없음", dist:"나카노시마 · 오사카역에서 택시 10분",
+   days:{fri:true,sat:true,sun:true,mon:true},
+   tip:"중노시마 강변 40층 파노라마. 금·토 23:30까지. 드레스 코드는 없지만 저녁엔 단정하게."},
+
+  {n:"스타더스트", k:"야경 바", area:"우메다", ka:"스카이빌딩 39F", q:"スターダスト 梅田スカイビル",
+   hours:"17:00–22:00 (L.O. 21:30)", closed:"표기 없음", dist:"우메다역 도보 9분 (스카이빌딩 39F)",
+   days:{fri:true,sat:true,sun:true,mon:true},
+   tip:"2차로는 늦습니다 — 20:30까지 입장해야 여유. 공중정원(우메다 스카이빌딩)과 같은 건물이라 식후 전망대 산책과 묶기 좋아요."},
+
+  /* ---------- 오사카 맛집 ---------- */
+  {n:"야키니쿠 GUTS ~離れ~", k:"야키니쿠", area:"기타", ka:"다니마치 6초메", q:"焼肉GUTS 離れ 上本町西",
+   hours:"평일 17:00–24:00 / 토·일 15:00–24:00", closed:"표기 없음",
+   days:{fri:true,sat:true,sun:true,mon:true},
+   tip:"<b>1/17(일) 18:00 4인 확정.</b> 다니마치 6초메 3번출구 도보 1분. 1층 흡연 / <b>지하 금연석</b> — 도착하면 지하 자리 요청."},
+
+  {n:"유카리 曽根崎본점", k:"오코노미야키", area:"우메다", ka:"히가시우메다", q:"ゆかり 曽根崎本店",
+   hours:"11:00–23:00 (L.O. 22:00)", closed:"부정휴", dist:"호텔 도보 13분 · 히가시우메다 도보 1분",
+   days:{fri:true,sat:true,sun:true,mon:true},
+   tip:"일요일 점심 1순위. 철판 앞 자리는 뜨거우니 테이블석으로. 예약 06-6311-0214."},
+
+  {n:"이즈모 루쿠아", k:"장어덮밥", area:"우메다", ka:"루쿠아 B2F", q:"いづも ルクア大阪",
+   hours:"11:00–23:00 (L.O. 22:00)", closed:"루쿠아 휴관일", dist:"호텔 도보 4분 · JR 오사카역 직결",
+   days:{fri:true,sat:true,sun:true,mon:true},
+   tip:"장어꼬치·히츠마부시. <b>18석으로 협소</b>해 4인은 대기 30~60분. 월요일 11:00 오픈런용."},
+
+  {n:"마츠스시 후미노사토", k:"하코즈시", area:"텐노지·아베노", ka:"후미노사토", q:"文の里松寿し",
+   hours:"11:00–21:00 (L.O. 20:30)", closed:"화·수",
+   days:{fri:true,sat:true,sun:true,mon:true},
+   tip:"<b>현금만.</b> 압寿司 도시락 문화의 원형. 카운터 중심이라 4인은 시간대를 비켜야. 06-6621-1752."},
+
+  {n:"하리쥬 도톤보리본점", k:"스키야키", area:"난바·도톤보리", ka:"난바", q:"はり重 道頓堀本店",
+   hours:"낮 11:30–15:30 (L.O. 14:30) / 밤 17:00–21:00 (L.O. 20:00)", closed:"화요일",
+   days:{fri:true,sat:true,sun:true,mon:true},
+   tip:"<b>엘리베이터 없음 — 계단만.</b> 아버님 동반이면 1층 자리를 요청하거나, 2층이면 미리 각오. 2인부터 예약."},
+
+  {n:"오니요메 (鬼嫁)", k:"오코노미야키", area:"텐노지·아베노", ka:"미쇼엔", q:"鬼嫁 大阪 阿倍野区三明町",
+   hours:"11:00–17:00", closed:"수·일", days:{fri:true,sat:false,sun:false,mon:true},
+   tip:"1/17(일) 휴무. 낮에만 하는 동네 오코노미야키."},
+
+  {n:"모모타로 그랑그린", k:"오코노미야키 · 철판", area:"우메다", ka:"그랑그린 B1", q:"桃太郎 グラングリーン大阪",
+   hours:"11:00–23:00 (L.O. 22:00)", closed:"부정휴", dist:"호텔 도보 8분",
+   days:{fri:true,sat:true,sun:true,mon:true},
+   tip:"4인 예약 받는 몇 안 되는 오코노미야키. 주말은 90분제."},
+
+  {n:"잇토쿠 오사카역앞", k:"쿠시카츠", area:"우메다", ka:"제3빌딩 B1", q:"いつ徳 大阪駅前第3ビル",
+   hours:"11:30–23:00", closed:"시설 휴관일", dist:"호텔 도보 13분",
+   days:{fri:true,sat:true,sun:true,mon:true},
+   tip:"소스 두 번 담그기 금지. 회전 빠르고 4인 무난."},
+
+  {n:"타이노타이 우메다", k:"해산물 이자카야", area:"우메다", ka:"도야마초", q:"たいのたい 梅田",
+   hours:"월–금 17:00–23:30 / 토·일·공휴일 12:00–23:30 (L.O. 22:30)", closed:"없음 (연말연시만)",
+   dist:"호텔 도보 17분", days:{fri:true,sat:true,sun:true,mon:true},
+   tip:"참치·해산물 도미술. 일요일도 12:00부터라 GUTS 2차로 가능. 흡연석 비중 확인."},
+
+  {n:"히로코 (たこ焼 寛子)", k:"타코야키", area:"기타", ka:"덴마", q:"たこ焼 寛子 天神橋",
+   hours:"11:00–17:00 (소스 타코야키 12:00–19:00 표기)", closed:"화 (일 휴무설 있음)",
+   days:{fri:true,sat:true,sun:true,mon:false},
+   tip:"<b>일요일 휴무 여부 미확인</b> — 가기 전 06-6353-5428로 확인. 서서 먹는 동네 가게."},
+
+  {n:"이자카야 토요", k:"참치 · 스탠딩", area:"기타", ka:"쿄바시", q:"居酒屋とよ 京橋",
+   hours:"화·수·금 13:00–16:30 / 토 12:00–16:30", closed:"일·월·목",
+   days:{fri:true,sat:true,sun:false,mon:false},
+   tip:"<b>전석 흡연·야외 스탠딩.</b> 아버님 동반엔 비추천. 낮 술 좋아하면 1/16(토) 16:30 전까지."},
+
+  {n:"히게카츠", k:"쿠시카츠", area:"기타", ka:"하나조노초", q:"串かつ ひげ勝",
+   hours:"17:00–23:00", closed:"일요일", days:{fri:true,sat:true,sun:false,mon:true},
+   tip:"카운터 20석, 예약 불가. 1/17(일) 휴무."},
+
+  {n:"와라야키야 기타신치", k:"가쓰오 짚불구이", area:"우메다", ka:"기타신치", q:"わらやき屋 北新地",
+   hours:"월–금 17:00–23:30 / 토·공휴일 16:00–23:00", closed:"일요일", dist:"호텔 도보 14분",
+   days:{fri:true,sat:true,sun:false,mon:false},
+   tip:"<b>1/16(토)이 유일한 기회</b> — 일요일 휴무. 짚불 연기가 세니 옷 준비. 예약 권장."},
+
+  {n:"WWW.W (Whisky Dining)", k:"위스키 다이닝", area:"우메다", ka:"그랜프론트 2F", q:"WWW.W グランフロント大阪",
+   hours:"11:30–14:30 / 17:30–22:00 (금·토 23:00)", closed:"없음", dist:"호텔 도보 4분",
+   days:{fri:true,sat:true,sun:true,mon:true},
+   tip:"GUTS 돌아와서 2차로 최적. 일요일 22:00까지."},
+
+  {n:"치이카와 라멘 신사이바시", k:"라멘 (콜라보)", area:"난바·도톤보리", ka:"신사이바시 PARCO B2F", q:"ちいかわラーメン 豚 心斎橋PARCO",
+   hours:"11:00–23:00 (최종 입점 22:00)", closed:"시설 휴관일",
+   days:{fri:true,sat:true,sun:true,mon:true},
+   tip:"<b>무료 QR 정리권(LivePocket)이 사실상 필수.</b> 각 날 2일 전까지 신청, 1신청 2매. 입장 시 QR+신분증."},
+
+  {n:"무기토 멘스케", k:"라멘", area:"우메다", ka:"나카츠", q:"麦と麺助 大阪 豊崎",
+   hours:"월·수·목·금 11:00–15:30 / 토 11:00–16:00 · 18:00–21:00 / 일 11:00–16:00", closed:"화요일",
+   dist:"호텔 도보 16분", days:{fri:true,sat:true,sun:true,mon:true},
+   tip:"카운터 12석, 유아·유모차 불가 → <b>4인 가족보다 1~2인용.</b> FastPass 800엔, 7일 전 20:00 오픈."},
+
+  {n:"세계에서 가장 한가한 라멘집", k:"라멘 · 마제소바", area:"기타", ka:"와타나베바시", q:"世界一暇なラーメン屋",
+   hours:"11:00–22:00", closed:"무휴 (월 휴무설 있음)", days:{fri:true,sat:true,sun:true,mon:true},
+   tip:"월요일 방문이면 전화 확인. 나카노시마 강변."},
+
+  {n:"라멘 KURUMU", k:"아침 라멘", area:"기타", ka:"요츠바시", q:"Ramen KURUMU 北堀江",
+   hours:"08:00–15:00 (스프 소진 시 종료)", closed:"부정휴", days:{fri:true,sat:true,sun:true,mon:true},
+   tip:"아침 라멘. 부정휴라 당일 인스타그램 확인."},
+
+  {n:"산포멘 난바니혼바시", k:"츠케멘", area:"난바·도톤보리", ka:"난바", q:"三豊麺 難波日本橋",
+   hours:"11:00–23:00", closed:"없음", days:{fri:true,sat:true,sun:true,mon:true},
+   tip:"줄 짧고 빠름. 출국일 점심 대안."},
+
+  {n:"산포멘 타니마치", k:"츠케멘", area:"기타", ka:"다니마치 4초메", q:"三豊麺 谷町",
+   hours:"11:00–23:00", closed:"표기 없음", days:{fri:true,sat:true,sun:true,mon:true},
+   tip:"GUTS 가는 길에 시간이 남으면."}
+];
+
+/* ---------------------------------------------------------------
+   일정
+--------------------------------------------------------------- */
+const COMMON_HEAD = [
+  {t:"09:10", ty:"fixed", h:"인천 출발", d:"제주항공 7C1303 · 11:00 간사이(KIX) 도착", tag:"확정"},
+  {t:"11:00", ty:"fixed", h:"간사이공항 도착", d:"제주항공은 <b>제2터미널(T2)</b> 사용. 입국·수하물 약 40분."},
+  {t:"11:45", ty:"move", h:"교토로 이동", mv:["JR 特急はるか · 간사이공항 → 교토역 · 약 75분 · 자유석 3,110엔","약 12:10 출발 → 13:25 도착 (30분 간격)"], tip:"캐리어 배송을 쓰려면 T1으로 무료 셔틀(7~9분) 후 12:30 전 접수."}
+];
+
+const S = {
+  A:{
+    name:"아버님 체력 세이브형",
+    note:"이동을 최소로 줄이고 우메다 안에서 해결하는 루트. 저녁마다 숙소까지 걸어 5~10분, 택시는 두 번만.",
+    days:[
+      {d:"1/15", w:"금", title:"교토 · 온천 료칸", meta:"KIX → 京都 → 梅小路", items:[
+        ...COMMON_HEAD,
+        {t:"13:30", ty:"food", h:"교토역 점심 — 가츠쿠라 포르타", d:"돈카츠 · 포르타 11층, 4인 무난, 예약 없이.", mv:["도보 3분 · 11:00–22:00"], tip:"아버님 첫 끼니는 익숙한 메뉴로."},
+        {t:"14:40", ty:"move", h:"카덴쇼로", mv:["택시 · 교토역 → 梅小路 花伝抄 · 약 7분 (1.9km)"], tip:"4인·캐리어 4개면 전철 1정거장보다 택시."},
+        {t:"15:00", ty:"stay", h:"체크인 · 온천", d:"대욕장 + 무료 대절탕 5개. 짐 풀고 바로 목욕."},
+        {t:"16:30", ty:"see", h:"梅小路公園 산책", d:"숙소 도보 1분. 넓고 평평해 아버님 걷기 편함.", mv:["도보 1분 · 24시간"]},
+        {t:"18:00", ty:"food", h:"저녁 — 瓢斗 京都駅前본점", d:"다이시 샤브샤브 코스, 2층 개별실. 아버님 앉은 자리에서 다 먹는 방식.", mv:["택시 · 카덴쇼 → 교토역 · 약 7분"], tip:"코스를 정해 전화 예약 075-342-2338. 캐시리스 전용."},
+        {t:"20:30", ty:"food", h:"2차 — こらく", d:"숙소 바로 옆 교토 이자카야. 오반자이·튀김에 한 잔.", mv:["택시 · 교토역 → 카덴쇼 · 약 7분","도보 1분"], tip:"전화 075-600-0147. 끝나면 1분 걸어 숙소."},
+        {t:"22:00", ty:"stay", h:"료칸 야식 — 요나키소바", d:"무료. 2층 山紫庵, 22:00–23:00 (날짜별 변동)."}
+      ]},
+      {d:"1/16", w:"토", title:"야마자키 → 오사카", meta:"위스키관 → 우메다 체크인", items:[
+        {t:"07:30", ty:"see", h:"아침 산책 — 東寺", d:"五重塔 아래 아침 공기. 금당 8:00부터, 경내는 자유.", mv:["택시 약 5분 (2.0km)"]},
+        {t:"09:30", ty:"stay", h:"조식 후 정리", d:"10:30 체크아웃."},
+        {t:"11:00", ty:"move", h:"교토역으로", mv:["택시 · 카덴쇼 → 교토역 · 약 7분"]},
+        {t:"12:09", ty:"move", h:"교토 → 야마자키", mv:["JR 교토선 · 교토 → 山崎 · 14분 · 240엔"], tip:"12:23 도착, 역에서 도보 10분."},
+        {t:"13:00", ty:"fixed", h:"산토리 야마자키 위스키관", d:"13:00–14:00 · 4인 확정. <b>여권 필수.</b>", tag:"확정"},
+        {t:"14:08", ty:"move", h:"야마자키 → 오사카", mv:["JR 교토선 · 山崎 → 大阪 · 27분 · 490엔"], tip:"14:35 도착."},
+        {t:"15:00", ty:"stay", h:"호텔 한큐 그랑 레스피어 체크인", d:"JR 오사카역 요도바시 타워. 도보 5분.", tag:"확정"},
+        {t:"15:40", ty:"see", h:"우메키타 공원 산책", d:"그랑그린 오사카 — 호텔과 직결된 잔디 광장. 커피 한 잔 들고 30분.", mv:["도보 3분"]},
+        {t:"17:30", ty:"food", h:"저녁 — 와라야키야 기타신치", d:"가쓰오 짚불구이. <b>일요일 휴무라 토요일이 유일한 기회.</b>", mv:["도보 14분"], tip:"예약 권장. 연기 세니 옷 준비."},
+        {t:"20:30", ty:"food", h:"야경 바 — adee", d:"인터컨티넨탈 20층. 호텔에서 걸어 4분이라 술도 마음 편히.", mv:["도보 4분 · 토 14:00–23:30"], tip:"창가석 TableCheck 예약."},
+        {t:"22:00", ty:"stay", h:"호텔 복귀", d:"도보 4분."}
+      ]},
+      {d:"1/17", w:"일", title:"아사히 → 우메다 → GUTS", meta:"스이타 → 우메다 → 다니마치", items:[
+        {t:"09:45", ty:"move", h:"오사카 → 스이타", mv:["JR 교토선 · 大阪 → 吹田 · 8분 · 200엔","도보 8분 → 아사히 뮤지엄 (0.6km)"], tip:"10:15까지 도착 권장."},
+        {t:"10:30", ty:"fixed", h:"아사히 맥주 뮤지엄", d:"10:30–12:00 · 4인 확정 · 1인 1,000엔 현장 결제. <b>여권 필수.</b>", tag:"확정"},
+        {t:"12:09", ty:"move", h:"스이타 → 오사카", mv:["JR 교토선 · 吹田 → 大阪 · 9분 · 200엔"], tip:"12:18 도착."},
+        {t:"12:45", ty:"food", h:"점심 — 유카리 曽根崎본점", d:"오코노미야키. 일요일 영업 확인.", mv:["도보 13분"], tip:"06-6311-0214 예약. 테이블석 요청."},
+        {t:"14:30", ty:"food", h:"혼자 방문 — 치이카와 라멘", d:"신사이바시 PARCO B2F. 나머지 세 분은 호텔·카페에서 쉬기.", mv:["지하철 미도스지선 · 梅田 → 心斎橋 · 약 9분"], tip:"무료 QR 정리권 필요."},
+        {t:"17:16", ty:"move", h:"GUTS로", mv:["도보 6분 → 東梅田 · 다니마치선 → 谷町六丁目 · 16분 · 240엔"], tip:"17:32 도착, 3번출구 도보 1분."},
+        {t:"18:00", ty:"fixed", h:"야키니쿠 GUTS ~離れ~", d:"4인 확정. 18:00–20:00.", tag:"확정"},
+        {t:"20:15", ty:"food", h:"2차 — WWW.W", d:"그랜프론트 2층 위스키 다이닝. 호텔 도보 4분.", mv:["도보 13분 → 호텔 방향"], tip:"일요일 22:00까지."},
+        {t:"22:00", ty:"stay", h:"호텔", d:""}
+      ]},
+      {d:"1/18", w:"월", title:"고베 → 귀국", meta:"우메다 점심 → 三宮 → UKB", items:[
+        {t:"09:00", ty:"stay", h:"조식 · 짐 정리", d:"10:00 체크아웃, 캐리어는 함께."},
+        {t:"11:00", ty:"food", h:"점심 — 이즈모 루쿠아", d:"11:00 오픈런. 호텔 도보 4분, JR 직결이라 짐 끌고 들어가기 편함.", mv:["도보 4분"], tip:"18석뿐 — 10:50 도착."},
+        {t:"12:15", ty:"move", h:"오사카 → 산노미야", mv:["JR 고베선 신쾌속 · 大阪 → 三ノ宮 · 21분 · 420엔"], tip:"12:36 도착."},
+        {t:"12:45", ty:"move", h:"짐 보관", d:"야마토 神戸フラワーロード営業所 (9:00–19:00, 1,000엔/개).", mv:["도보 7분"]},
+        {t:"13:00", ty:"see", h:"고베 산책 — 모토마치·메리켄파크", d:"구거류지 → 하버랜드 방향으로 바닷바람. 평지 위주로 60분.", mv:["도보 20분 권"]},
+        {t:"14:20", ty:"move", h:"고베공항으로", mv:["도보 5분 → 三宮(포트라이너) → 神戸空港 · 18분 · 340엔","14:28 승차 → 14:46 역 → 도보 14:53 터미널"]},
+        {t:"16:10", ty:"fixed", h:"고베공항 출발", d:"제주항공 7C1622 · 18:15 인천 도착.", tag:"확정"}
+      ]}
+    ]
+  },
+  B:{
+    name:"도톤보리 · 스키야키 균형형",
+    note:"첫날은 교토역 앞 스시, 둘째 날은 도톤보리 스키야키와 야경. 걷는 양은 중간, 택시 두 번.",
+    days:[
+      {d:"1/15", w:"금", title:"교토 · 온천 료칸", meta:"KIX → 京都 → 梅小路", items:[
+        ...COMMON_HEAD,
+        {t:"13:30", ty:"food", h:"교토역 점심 — 京都千両", d:"하치조구치 도보 4분. 오마카세 런치 1,280엔부터, 개별실 있음.", mv:["도보 10분 · 11:00–15:00"]},
+        {t:"14:40", ty:"move", h:"카덴쇼로", mv:["택시 · 교토역 → 梅小路 花伝抄 · 약 7분"]},
+        {t:"15:00", ty:"stay", h:"체크인 · 온천", d:"대욕장·대절탕. 해 질 무렵이 제일 한산."},
+        {t:"16:30", ty:"see", h:"梅小路公園 → 東寺", d:"공원 한 바퀴 후 택시로 東寺 五重塔. 16:30이면 사람 적음.", mv:["도보 1분 · 택시 5분"]},
+        {t:"18:00", ty:"food", h:"저녁 — 京都千両 밤 코스", d:"낮과 다른 밤 오마카세. 개별실.", mv:["택시 · 카덴쇼 → 교토역 · 7분"], tip:"밤엔 1인 1음료 필요."},
+        {t:"20:30", ty:"food", h:"2차 — 만텐 폰토초", d:"폰토초 골목 쿠시야키. 골목 산책 겸.", mv:["택시 · 교토역 → 폰토초 · 약 8분","귀가 택시 10분"], tip:"23:30까지."},
+        {t:"22:30", ty:"stay", h:"료칸 · 요나키소바", d:"22:00–23:00, 2층 山紫庵, 무료."}
+      ]},
+      {d:"1/16", w:"토", title:"야마자키 → 도톤보리", meta:"위스키관 → 우메다 → 난바", items:[
+        {t:"07:30", ty:"see", h:"아침 산책 — 梅小路公園", d:"료칸 앞. 아이·어른 모두 부담 없는 평지.", mv:["도보 1분"]},
+        {t:"10:30", ty:"stay", h:"체크아웃", d:""},
+        {t:"11:00", ty:"move", h:"교토역으로", mv:["택시 약 7분"]},
+        {t:"12:09", ty:"move", h:"교토 → 야마자키", mv:["JR 교토선 · 14분 · 240엔"], tip:"12:23 도착, 도보 10분."},
+        {t:"13:00", ty:"fixed", h:"산토리 야마자키 위스키관", d:"13:00–14:00 · 4인 확정 · 여권.", tag:"확정"},
+        {t:"14:08", ty:"move", h:"야마자키 → 오사카", mv:["JR 교토선 · 27분 · 490엔"]},
+        {t:"15:00", ty:"stay", h:"호텔 체크인", d:"호텔 한큐 그랑 레스피어.", tag:"확정"},
+        {t:"15:40", ty:"see", h:"우메키타 공원 산책", d:"그랑그린 잔디밭에서 20분.", mv:["도보 3분"]},
+        {t:"16:30", ty:"move", h:"난바로", mv:["지하철 미도스지선 · 梅田 → なんば · 약 9분 (도보 포함 15분)"], tip:"도톤보리 강변으로 걸어 내려가기."},
+        {t:"17:00", ty:"food", h:"저녁 — 하리쥬 도톤보리본점", d:"스키야키. <b>계단만 있는 건물</b> — 아버님 자리 배려 필요.", mv:["난바 14번출구 도보 3분"], tip:"2인부터 예약, 21:00 마감."},
+        {t:"19:30", ty:"see", h:"도톤보리 산책", d:"글리코 상→에비스바시. 다리 위에서 사진 한 장.", mv:["도보"]},
+        {t:"21:00", ty:"food", h:"야경 바 — 40 Sky Bar", d:"콘래드 40층. 토요일 23:30까지.", mv:["택시 · 난바 → 나카노시마 · 약 10분"], tip:"대안: adee (호텔 도보 4분)"},
+        {t:"22:30", ty:"stay", h:"호텔", d:""}
+      ]},
+      {d:"1/17", w:"일", title:"아사히 → GUTS", meta:"스이타 → 우메다 → 다니마치", items:[
+        {t:"09:45", ty:"move", h:"오사카 → 스이타", mv:["JR 교토선 · 8분 · 200엔","도보 8분 → 아사히 뮤지엄"]},
+        {t:"10:30", ty:"fixed", h:"아사히 맥주 뮤지엄", d:"10:30–12:00 · 4인 확정 · 여권.", tag:"확정"},
+        {t:"12:09", ty:"move", h:"스이타 → 오사카", mv:["JR 교토선 · 9분 · 200엔"]},
+        {t:"12:40", ty:"food", h:"점심 — 모모타로 그랑그린", d:"오코노미야키, 4인 예약 가능. 호텔 도보 8분.", mv:["도보 8분"], tip:"주말 90분제."},
+        {t:"14:00", ty:"food", h:"혼자 방문 — 치이카와 라멘", d:"신사이바시 PARCO B2F.", mv:["지하철 미도스지선 · 약 9분"], tip:"QR 정리권."},
+        {t:"15:30", ty:"see", h:"신사이바시 · 아메리카무라", d:"혼자만의 오후 — 빈티지숍과 카페. 16:40에 우메다로 복귀.", mv:["지하철 미도스지선 · 心斎橋 → 梅田 · 약 7분"]},
+        {t:"17:16", ty:"move", h:"GUTS로", mv:["도보 6분 → 東梅田 · 다니마치선 → 谷町六丁目 · 16분 · 240엔"]},
+        {t:"18:00", ty:"fixed", h:"야키니쿠 GUTS ~離れ~", d:"4인 확정. 지하 금연석 요청.", tag:"확정"},
+        {t:"20:15", ty:"food", h:"2차 — WWW.W", d:"위스키 다이닝, 호텔 도보 4분.", mv:["도보 13분"]},
+        {t:"22:00", ty:"stay", h:"호텔", d:""}
+      ]},
+      {d:"1/18", w:"월", title:"고베 → 귀국", meta:"우메다 점심 → 三宮 → UKB", items:[
+        {t:"10:00", ty:"stay", h:"체크아웃", d:"캐리어 함께."},
+        {t:"10:30", ty:"food", h:"점심 — 유카리", d:"11:00 오픈, 호텔 도보 13분. 예약 가능.", mv:["도보 13분"]},
+        {t:"12:15", ty:"move", h:"오사카 → 산노미야", mv:["JR 고베선 신쾌속 · 21분 · 420엔"]},
+        {t:"12:45", ty:"move", h:"짐 보관", d:"야마토 神戸フラワーロード営業所, 1,000엔/개.", mv:["도보 7분"]},
+        {t:"13:00", ty:"see", h:"고베 산책 — 구거류지·모토마치", d:"이진칸 거리 입구까지만 올라가고 내려오는 코스.", mv:["도보 20분"]},
+        {t:"14:20", ty:"move", h:"고베공항으로", mv:["도보 5분 → 三宮(포트라이너) → 神戸空港 · 18분 · 340엔","14:28 → 14:46 역 → 14:53 터미널"]},
+        {t:"16:10", ty:"fixed", h:"고베공항 출발", d:"7C1622 · 18:15 인천.", tag:"확정"}
+      ]}
+    ]
+  },
+  C:{
+    name:"미식 · 탐방형",
+    note:"텐마·아베노까지 발을 넓히는 루트. 하루에 두 번은 전철을 타지만 그만큼 다른 동네를 봅니다.",
+    days:[
+      {d:"1/15", w:"금", title:"교토 · 료칸과 골목", meta:"KIX → 京都 → 폰토초", items:[
+        ...COMMON_HEAD,
+        {t:"13:30", ty:"food", h:"교토역 점심 — 京都千両", d:"하치조구치 도보 4분, 스시 런치.", mv:["도보 10분"]},
+        {t:"14:40", ty:"move", h:"카덴쇼로", mv:["택시 약 7분"]},
+        {t:"15:00", ty:"stay", h:"체크인 · 온천", d:"대절탕 5개 중 하나를 30분 단위로."},
+        {t:"16:30", ty:"see", h:"東寺 五重塔 · 梅小路", d:"택시로 東寺 먼저, 돌아와 공원 산책.", mv:["택시 5분 · 도보 1분"]},
+        {t:"18:00", ty:"food", h:"저녁 — こらく", d:"숙소 옆 이자카야. 교토 오반자이 코스로 천천히.", mv:["도보 1분"], tip:"전화 075-600-0147."},
+        {t:"20:00", ty:"see", h:"梅小路 야간 산책", d:"京都鉄道박물관 앞 은행나무 길. 겨울밤 조명.", mv:["도보 3분"]},
+        {t:"21:00", ty:"food", h:"2차 — 마타모야 폰토초", d:"폰토초의 작은 술집. 금요일 24:00까지.", mv:["택시 · 카덴쇼 → 폰토초 · 약 10분"], tip:"4.8점 소규모 — 전화 예약."},
+        {t:"23:00", ty:"stay", h:"료칸 복귀", d:"택시 10분. 요나키소바는 23:00까지."}
+      ]},
+      {d:"1/16", w:"토", title:"야마자키 → 텐마 → 스카이빌딩", meta:"위스키 → 타코야키 → 야경", items:[
+        {t:"07:30", ty:"see", h:"아침 산책 — 東寺", d:"금당 8:00, 오층탑 아래.", mv:["택시 5분"]},
+        {t:"10:30", ty:"stay", h:"체크아웃 · 교토역", d:"짐은 오사카까지 함께."},
+        {t:"12:09", ty:"move", h:"교토 → 야마자키", mv:["JR 교토선 · 14분 · 240엔"]},
+        {t:"13:00", ty:"fixed", h:"산토리 야마자키 위스키관", d:"13:00–14:00 · 4인 확정 · 여권.", tag:"확정"},
+        {t:"14:08", ty:"move", h:"야마자키 → 오사카", mv:["JR 교토선 · 27분 · 490엔"]},
+        {t:"15:00", ty:"stay", h:"호텔 체크인", d:"짐 풀고 바로 나옴."},
+        {t:"15:20", ty:"move", h:"텐마로", mv:["JR 오사카 순환선 · 大阪 → 天満 · 2분 · 150엔"]},
+        {t:"16:00", ty:"food", h:"히로코 타코야키", d:"덴마 상점가 입구, 서서 먹는 타코야키. 17:00 마감.", mv:["天満역 도보 1분"], tip:"일요일 휴무 미확인 — 토요일이라 안전."},
+        {t:"16:40", ty:"see", h:"텐마 상점가 산책", d:"오사카에서 가장 오래된 상점가. 30분.", mv:["도보"]},
+        {t:"18:00", ty:"food", h:"저녁 — 타이노타이 우메다", d:"참치·해산물 도미술. 토요일 12:00부터.", mv:["JR · 天満 → 大阪 · 2분","도보 17분"], tip:"예약 권장, 흡연석 확인."},
+        {t:"20:30", ty:"food", h:"야경 바 — 스타더스트", d:"스카이빌딩 39층. L.O. 21:30이라 20:30 입장.", mv:["도보 9분"], tip:"식후 같은 건물 공중정원 산책."},
+        {t:"22:00", ty:"stay", h:"호텔", d:""}
+      ]},
+      {d:"1/17", w:"일", title:"아사히 → 츠루하시 → GUTS", meta:"스이타 → 코리아타운 → 다니마치", items:[
+        {t:"09:45", ty:"move", h:"오사카 → 스이타", mv:["JR 교토선 · 8분 · 200엔","도보 8분"]},
+        {t:"10:30", ty:"fixed", h:"아사히 맥주 뮤지엄", d:"10:30–12:00 · 확정 · 여권.", tag:"확정"},
+        {t:"12:09", ty:"move", h:"스이타 → 오사카", mv:["JR 교토선 · 9분 · 200엔"]},
+        {t:"12:40", ty:"food", h:"점심 — 무기토 멘스케 · 모모타로", d:"2인은 무기토(FastPass), 아버님·도련님은 모모타로 그랑그린.", mv:["무기토: 도보 16분 · 모모타로: 도보 8분"], tip:"무기토는 카운터 12석 — 4인 불가."},
+        {t:"14:04", ty:"move", h:"츠루하시로", mv:["JR 오사카 순환선 · 大阪 → 鶴橋 · 16분 · 200엔"]},
+        {t:"14:30", ty:"see", h:"츠루하시 코리아타운", d:"상점가 골목 — 김치·전·화과자. 60~80분.", mv:["鶴橋역 도보 2분"]},
+        {t:"16:00", ty:"see", h:"오사카성 공원 들르기", d:"환승역 森ノ宮에서 내려 성벽 아래만 산책해도 좋음.", mv:["JR 순환선 1정거장"]},
+        {t:"17:16", ty:"move", h:"GUTS로", mv:["JR → 大阪 · 도보 6분 → 東梅田 · 다니마치선 → 谷町六丁目 · 16분"]},
+        {t:"18:00", ty:"fixed", h:"야키니쿠 GUTS ~離れ~", d:"4인 확정 · 지하 금연석.", tag:"확정"},
+        {t:"20:15", ty:"food", h:"2차 — WWW.W", d:"위스키 한 잔으로 마무리.", mv:["도보 13분"]},
+        {t:"22:00", ty:"stay", h:"호텔", d:""}
+      ]},
+      {d:"1/18", w:"월", title:"아베노 → 고베 → 귀국", meta:"하코즈시 → 三宮 → UKB", items:[
+        {t:"08:00", ty:"food", h:"(선택) 아침 라멘 KURUMU", d:"08:00–15:00, 요츠바시. 스프 소진 시 종료.", mv:["지하철 四ツ橋 · 약 13분"], tip:"부정휴 — 인스타 확인."},
+        {t:"10:00", ty:"stay", h:"체크아웃", d:"캐리어 함께."},
+        {t:"10:30", ty:"move", h:"아베노로", mv:["지하철 미도스지선 → 天王寺 → 다니마치선 → 文の里 · 약 22분"], tip:"빡빡한 일정 — 아버님과 함께면 A/B 권장."},
+        {t:"11:00", ty:"food", h:"점심 — 마츠스시 후미노사토", d:"하코즈시. <b>현금만</b>, 11:00 오픈.", mv:["文の里 7번출구 도보 3분"], tip:"06-6621-1752. 45분 안에."},
+        {t:"11:55", ty:"move", h:"산노미야로", mv:["文の里 → 天王寺 → JR 신쾌속 → 三ノ宮 · 약 45분"], tip:"12:40 도착 목표."},
+        {t:"12:45", ty:"move", h:"짐 보관", d:"야마토 神戸フラワーロード営業所, 1,000엔/개.", mv:["도보 7분"]},
+        {t:"13:00", ty:"see", h:"고베 산책 — 메리켄파크", d:"항구 쪽으로 40분. 짧게라도 바다 보고 가기.", mv:["도보 15분"]},
+        {t:"14:20", ty:"move", h:"고베공항으로", mv:["도보 5분 → 三宮(포트라이너) → 神戸空港 · 18분 · 340엔"]},
+        {t:"16:10", ty:"fixed", h:"고베공항 출발", d:"7C1622 · 18:15 인천.", tag:"확정"}
+      ]}
+    ]
+  }
+};
+
+/* ---------------- render: 일정 ---------------- */
+function renderDays(routeKey){
+  const r = S[routeKey];
+  document.getElementById('routeCaption').textContent = r.name;
+  document.getElementById('routeNote').textContent = r.note;
+  const host = document.getElementById('days');
+  host.innerHTML = r.days.map(day => `
+    <article class="day">
+      <div class="day-head">
+        <div class="day-date">
+          <span class="day-num">${day.d} ${day.w}</span>
+          <span class="day-title">${day.title}</span>
+        </div>
+        <span class="day-meta">${day.meta}</span>
+      </div>
+      <ol class="tl">
+        ${day.items.map(it => `
+          <li class="${it.ty}">
+            <div class="t">${it.t}</div>
+            <div class="body">
+              <div class="b-title">${it.h}${it.tag ? `<span class="tag ${it.tag==='확정'?'':'book'}">${it.tag}</span>` : ''}</div>
+              ${it.d ? `<div class="b-desc">${it.d}</div>` : ''}
+              ${it.mv ? `<div class="mv"><span class="mv-k">이동</span><span class="mv-l">${it.mv.join('<br>')}</span></div>` : ''}
+              ${it.tip ? `<div class="b-tip">${it.tip}</div>` : ''}
+            </div>
+          </li>`).join('')}
+      </ol>
+    </article>`).join('');
+}
+
+document.getElementById('routeBtns').addEventListener('click', e => {
+  const b = e.target.closest('button[data-route]');
+  if(!b) return;
+  [...document.querySelectorAll('#routeBtns button')].forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  renderDays(b.dataset.route);
+});
+
+/* ---------------- tabs ---------------- */
+document.querySelectorAll('nav.tabs button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('nav.tabs button').forEach(b => b.setAttribute('aria-selected', String(b === btn)));
+    document.querySelectorAll('section.panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + btn.dataset.panel));
+    window.scrollTo({top:0, behavior:'instant'});
+  });
+});
+
+/* ---------------- render: 맛집 ---------------- */
+const DAYNAME = {fri:'금',sat:'토',sun:'일',mon:'월'};
+function openOn(p, dayKey){
+  const v = p.days[dayKey];
+  return v !== false;
+}
+function placeCard(p){
+  const days = ['fri','sat','sun','mon'].map(d => {
+    const on = openOn(p,d);
+    return `<span class="d ${on?'on':'off'}">${DAYNAME[d]}</span>`;
+  }).join('');
+  const q = encodeURIComponent(p.q + ' 京都 大阪');
+  return `<article class="place" data-days="${['fri','sat','sun','mon'].filter(d=>openOn(p,d)).join(',')}" data-area="${p.area}">
+    <div class="p-top">
+      <div><div class="p-name">${p.n}</div><div class="p-kind">${p.k}</div></div>
+      <div class="p-area">${p.ka}</div>
+    </div>
+    <div class="p-grid">
+      <div><span class="k">영업</span>${p.hours}</div>
+      <div><span class="k">휴무</span>${p.closed}</div>
+      ${p.dist ? `<div><span class="k">거리</span>${p.dist}</div>` : ''}
+    </div>
+    <div class="p-days">${days}</div>
+    ${p.tip ? `<div class="p-tip">${p.tip}</div>` : ''}
+    <a class="mapbtn" href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">Google Maps</a>
+  </article>`;
+}
+let activeDay = null, activeArea = 'all';
+function renderPlaces(){
+  const list = PLACES.filter(p =>
+    (activeArea === 'all' || p.area === activeArea) &&
+    (!activeDay || openOn(p, activeDay))
+  );
+  document.getElementById('plist').innerHTML = list.map(placeCard).join('');
+  document.getElementById('foodCount').textContent = list.length + '곳';
+  document.getElementById('filterHint').textContent = activeDay
+    ? `${DAYNAME[activeDay]}요일에 문을 여는 ${list.length}곳만 보는 중`
+    : '요일을 누르면 그날 문을 여는 곳만 남습니다.';
+}
+document.getElementById('dayChips').addEventListener('click', e => {
+  const b = e.target.closest('button'); if(!b) return;
+  const on = b.getAttribute('aria-pressed') === 'true';
+  [...document.querySelectorAll('#dayChips .chip')].forEach(c => c.setAttribute('aria-pressed','false'));
+  if(on){ activeDay = null; } else { b.setAttribute('aria-pressed','true'); activeDay = b.dataset.day; }
+  renderPlaces();
+});
+document.getElementById('areaChips').addEventListener('click', e => {
+  const b = e.target.closest('button'); if(!b) return;
+  [...document.querySelectorAll('#areaChips .chip')].forEach(c => c.setAttribute('aria-pressed', String(c === b)));
+  activeArea = b.dataset.area;
+  renderPlaces();
+});
+
+/* ---------------- checklist ---------------- */
+const CHECK = [
+  {g:"이미 끝난 예약", sub:"예약번호는 메일·카톡에서 확인", items:[
+    ["항공권 — 인천 1/15 09:10 / 고베 1/18 16:10", "제주항공 7C1303 · 7C1622 · 4인", true],
+    ["교토 우메코지 카덴쇼 1박", "1/15 체크인 · 2객실", true],
+    ["호텔 한큐 그랑 레스피어 오사카 2박", "1/16–1/18 · 우메다", true],
+    ["산토리 야마자키 위스키관 13:00", "1/16 · 4인 · 여권 필수", true],
+    ["아사히 맥주 뮤지엄 10:30", "1/17 · 4인 · 1인 1,000엔 현장 결제", true],
+    ["야키니쿠 GUTS 하나레 18:00", "1/17 · 4인 · 지하 금연석 요청", true]
+  ]},
+  {g:"지금 해야 할 것", sub:"먼저 마감되는 순서대로", items:[
+    ["치이카와 라멘 무료 QR 정리권", "LivePocket · 1/17분은 1/15까지 · 1신청 2매", false],
+    ["짐 배송 예약 (KIX → 카덴쇼)", "Airporter는 1/14 23:00 마감 · JAL ABC는 당일 12:30까지 현장 접수", false],
+    ["하리쥬 도톤보리 (루트 B)", "2인부터 · 1/16 17:00 · 계단 건물", false],
+    ["와라야키야 기타신치 (루트 A)", "1/16 17:30 · 일요일 휴무라 이 날뿐", false],
+    ["瓢斗 京都駅前 (루트 A)", "코스 지정 후 전화 075-342-2338", false],
+    ["유카리 曽根崎본점", "06-6311-0214 · 1/17 12:45", false],
+    ["adee / 40 Sky Bar / 스타더스트", "창가석 TableCheck · 저녁 시간대", false],
+    ["こらく · 만텐 폰토초 · 마타모야", "교토 2차 · 전화 예약", false],
+    ["무기토 멘스케 FastPass (루트 C)", "TableCheck · 7일 전 20:00 오픈 · 1인 800엔", false]
+  ]},
+  {g:"출발 전 준비물", sub:"네 분 모두", items:[
+    ["여권 4권", "위스키관·맥주뮤지엄·면세 모두 필요", false],
+    ["엔화 현금", "마츠스시·히로코 등 현금만 받는 곳", false],
+    ["eSIM 또는 로밍", "지도·QR 정리권 사용", false],
+    ["편한 신발 · 얇은 목도리", "1월 교토 아침 0~5도", false],
+    ["보조배터리 · 충전기", "기내 반입 규정 확인", false],
+    ["상비약", "아버님 복용약 포함", false]
+  ]}
+];
+function renderCheck(){
+  const host = document.getElementById('checklists');
+  host.innerHTML = CHECK.map((g, gi) => `
+    <div class="ck-group">
+      <h3>${g.g}</h3><div class="gl">${g.sub}</div>
+      ${g.items.map((it, ii) => `
+        <label class="ck">
+          <input type="checkbox" data-k="ck-${gi}-${ii}" ${it[2] || localStorage.getItem('trip-ck-'+gi+'-'+ii)==='1' ? 'checked':''}>
+          <span class="ck-t">${it[0]}<span class="ck-s">${it[1]}</span></span>
+        </label>`).join('')}
+    </div>`).join('');
+  host.querySelectorAll('input').forEach(inp => {
+    inp.addEventListener('change', () => {
+      localStorage.setItem('trip-'+inp.dataset.k, inp.checked ? '1' : '0');
+      updateProgress();
+    });
+  });
+  updateProgress();
+}
+function updateProgress(){
+  const all = [...document.querySelectorAll('#checklists input')];
+  const done = all.filter(i => i.checked).length;
+  document.getElementById('ckCaption').textContent = done + ' / ' + all.length;
+  document.getElementById('ckBar').style.width = (all.length ? done/all.length*100 : 0) + '%';
+}
+
+/* ---------------- init ---------------- */
+renderDays('A');
+renderPlaces();
+renderCheck();
+</script>
+</body>
+</html>
