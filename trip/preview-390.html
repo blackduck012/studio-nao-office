@@ -12,7 +12,7 @@
 </style>
 </head>
 <body>
-<div class="frame"><iframe id="pv" src="./index.html" width="390" height="7000" scrolling="no"></iframe></div>
+<div class="frame"><iframe id="pv" width="390" height="7000" scrolling="no"></iframe></div>
 <script>
 (function(){
   var q = new URLSearchParams(location.search);
@@ -21,6 +21,7 @@
   var day = q.get('day');
   var y = Number(q.get('y')||0);
   var fr = document.getElementById('pv');
+  fr.src = './index.html?cb=' + Date.now();
   fr.addEventListener('load', function(){
     var d = fr.contentDocument;
     try{
