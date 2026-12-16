@@ -1896,22 +1896,32 @@
     }
     syncFileFilters(all);
     if(!all.length){
-      grid.innerHTML = `<div class="empty" style="grid-column:1/-1">
+      const html = `<div class="empty" style="grid-column:1/-1">
         <div class="big">${loaded ? "📁" : "⌛"}</div>
         <b>${loaded ? "아직 올린 자료가 없어요" : "자료실을 불러오는 중…"}</b>
         <span>${loaded ? "위의 ‘파일 올리기’·‘링크 올리기’로 첫 자료를 남겨보세요." : "잠시만 기다려 주세요."}</span>
       </div>`;
+      paintFiles(html);
       return;
     }
     if(!list.length){
-      grid.innerHTML = `<div class="empty" style="grid-column:1/-1">
+      const html = `<div class="empty" style="grid-column:1/-1">
         <div class="big">🔎</div>
         <b>조건에 맞는 자료가 없어요</b>
         <span>필터에서 ‘전체’를 누르면 모두 다시 보여요.</span>
       </div>`;
+      paintFiles(html);
       return;
     }
-    grid.innerHTML = list.map(fileCardHtml).join("");
+    paintFiles(list.map(fileCardHtml).join(""));
+  }
+  /* 같은 내용이면 다시 그리지 않기 — 2단계 삭제가 스트림 갱신에 초기화되지 않도록 */
+  let filesHtml = "";
+  function paintFiles(html){
+    const grid = $("filesGrid");
+    if(!grid || html === filesHtml) return;
+    filesHtml = html;
+    grid.innerHTML = html;
   }
 
   /* 자료실 — 링크 올리기 모달 */
