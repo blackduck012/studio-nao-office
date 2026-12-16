@@ -74,7 +74,8 @@
       radial-gradient(120% 160% at 100% 0%,rgba(237,230,248,.95) 0%,rgba(237,230,248,0) 60%),
       linear-gradient(180deg,#FFFCF7,#FFF9F2);
   }
-  .hero-head{display:flex;align-items:center;gap:13px}
+  .hero-head{display:flex;align-items:center;gap:13px;min-width:0}
+  .hero-act{display:none}
   .mark{
     width:46px;height:46px;flex:none;border-radius:15px;
     background:linear-gradient(155deg,#F28C41,var(--orange) 55%,var(--orange-deep));
@@ -142,10 +143,12 @@
     display:inline-flex;align-items:center;gap:7px;
     padding:7px 13px 7px 11px;border-radius:999px;
     background:rgba(255,255,255,.9);border:1px solid var(--line-soft);
-    font-size:11.5px;font-weight:700;color:var(--ink-2);
+    font-family:inherit;font-size:11.5px;font-weight:700;color:var(--ink-2);
     box-shadow:0 2px 8px rgba(122,86,51,.05);
-    max-width:100%;
+    max-width:100%;text-align:left;cursor:default;
   }
+  .pill .pshort{display:none}
+  .kpi-line{display:none}
   .pill .pdot{width:7px;height:7px;border-radius:50%;flex:none}
   .pill .pname{color:var(--charcoal);font-weight:800}
   .pill .pstate{color:var(--muted);font-weight:650}
@@ -510,6 +513,137 @@
     .drawer{border-radius:24px;max-height:84vh;animation:pop .24s cubic-bezier(.2,.8,.3,1)}
     @keyframes pop{from{transform:scale(.97);opacity:.5}to{transform:scale(1);opacity:1}}
   }
+
+  /* ── mobile (≤900px) : 카톡형 앱 셸 ──────────────────── */
+  @media (max-width:900px){
+    html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+    .wrap{
+      position:fixed;left:0;right:0;top:0;
+      height:100vh;height:100dvh;max-width:none;margin:0;
+      padding:0;gap:0;display:flex;flex-direction:column;overflow:hidden;
+    }
+
+    /* 헤더 · 1줄 초슬림 */
+    .hero{
+      flex:none;display:flex;align-items:center;gap:8px;
+      min-height:50px;padding:calc(5px + env(safe-area-inset-top)) 12px 5px;
+      border:0;border-radius:0;border-bottom:1px solid var(--line-soft);
+      box-shadow:none;background:linear-gradient(180deg,#FFFCF7,#FFF9F2);
+    }
+    .hero-head{flex:1 1 auto;gap:9px;overflow:hidden}
+    .mark{width:29px;height:29px;border-radius:9px;font-size:16px;box-shadow:0 4px 10px rgba(233,113,28,.22)}
+    .wordmark{font-size:16.5px}
+    .kicker,.tagline,.duty{display:none}
+    .hero-act{
+      flex:none;display:inline-flex;align-items:center;gap:3px;
+      height:32px;padding:0 11px 0 9px;border-radius:999px;
+      border:1px solid rgba(233,113,28,.26);background:rgba(251,227,207,.62);
+      color:#A8511A;font-family:inherit;font-size:11px;font-weight:800;cursor:pointer;
+      box-shadow:0 2px 8px rgba(233,113,28,.1);
+    }
+    .hero-act .ha-plus{font-size:13px;line-height:1;margin-top:-1px}
+    .hero-act:active{transform:translateY(1px)}
+
+    /* AI 3인 상태 · 가로 1줄 컴팩트 칩 */
+    .board{
+      flex:none;padding:6px 12px 8px;border:0;border-radius:0;
+      border-bottom:1px solid var(--line-soft);box-shadow:none;
+      background:rgba(255,252,247,.97);
+    }
+    .board-head,.stats{display:none}
+    .pills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0;flex-wrap:nowrap}
+    .pill{
+      justify-content:center;gap:5px;padding:6px 6px;border-radius:11px;
+      font-size:10.5px;cursor:pointer;min-width:0;overflow:hidden;
+    }
+    .pill .pdot{width:6px;height:6px}
+    .pill .pfull,.pill .sep{display:none}
+    .pill .pshort{display:inline}
+    .pill .pstate{font-size:10px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .kpi-line{
+      display:none;margin-top:7px;font-size:9.5px;font-weight:750;color:var(--muted);
+      letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    }
+    .board.open .kpi-line{display:block}
+    .now{display:none}
+    .board.open .now{display:grid;gap:5px;margin-top:7px;padding-top:7px;border-top:1px dashed var(--line)}
+    .board.open .now-row{font-size:10.5px}
+    .board.open .now-row .who{min-width:38px}
+
+    /* 탭 · 가로 스크롤 1줄 칩 */
+    .tabs{
+      flex:none;gap:6px;padding:7px 12px;overflow-x:auto;overflow-y:hidden;
+      background:rgba(250,245,238,.97);border-bottom:1px solid var(--line-soft);
+      -webkit-overflow-scrolling:touch;scrollbar-width:none;
+    }
+    .tabs::-webkit-scrollbar{display:none}
+    .tab{padding:6px 12px;font-size:11.5px;box-shadow:none}
+    .tab[aria-selected="true"]{box-shadow:0 4px 12px rgba(36,31,28,.16)}
+
+    /* 뷰 영역 · 남은 높이 전부 */
+    .chat,.floor-view,.files-view{flex:1 1 auto;min-height:0;border:0;border-radius:0;box-shadow:none}
+
+    /* 채팅 · 카톡형 뷰포트 */
+    .chat{display:none;flex-direction:column;padding:0;background:var(--paper)}
+    .chat.on{display:flex}
+    .ch-head{
+      flex:none;padding:8px 12px 7px;gap:9px;
+      border-bottom:1px solid var(--line-soft);background:rgba(255,253,250,.99);
+    }
+    .ch-hash{width:30px;height:30px;border-radius:10px;font-size:13px}
+    .ch-title{font-size:12.5px}
+    .ch-sub{font-size:10px;margin-top:1px}
+    .ch-live{font-size:9.5px;padding:4px 7px}
+    .ch-thread{
+      flex:1 1 auto;min-height:0;height:auto;margin:0;padding:10px 12px 6px;border-top:0;
+      overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+    }
+    .msg-body{max-width:82%}
+    .bubble{font-size:13.5px}
+    .att-img img{max-height:240px}
+    .ch-composer{
+      flex:none;margin:0;padding:8px 10px calc(8px + env(safe-area-inset-bottom));
+      border-top:1px solid var(--line-soft);background:rgba(255,253,250,.99);
+      box-shadow:0 -6px 18px rgba(122,86,51,.05);
+    }
+    .ch-senders{flex-wrap:nowrap;gap:5px;overflow-x:auto;scrollbar-width:none}
+    .ch-senders::-webkit-scrollbar{display:none}
+    .sender{flex:none;padding:5px 11px;font-size:11px}
+    .ch-chips{flex-wrap:nowrap;gap:5px;margin-top:6px;overflow-x:auto;scrollbar-width:none}
+    .ch-chips::-webkit-scrollbar{display:none}
+    .chip{flex:none;padding:5px 9px;font-size:10.5px}
+    .ch-attach{margin-top:6px}
+    .ch-inputrow{margin-top:7px;gap:6px}
+    .ch-inputrow textarea{
+      min-height:42px;max-height:96px;padding:11px 12px;border-radius:13px;
+      font-size:16px;line-height:1.35;
+    }
+    .ch-inputrow textarea::placeholder{font-size:13px}
+    .attach-btn{width:42px;height:42px;border-radius:13px;font-size:16px}
+    .send-btn{height:42px;padding:0 15px;border-radius:13px;font-size:12.5px}
+    .attach-note{margin-top:5px;font-size:9.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+    /* 평면도 · 자료실 */
+    .floor-view,.files-view{display:none;padding:12px 12px 18px;overflow-y:auto;overscroll-behavior:contain}
+    .floor-view.on,.files-view.on{display:block}
+    .floor{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+    .room{min-height:86px;padding:11px 11px 9px;border-radius:14px}
+    .room-name{font-size:12px}
+    .files-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    .fc-thumb,.fc-thumb img{height:88px}
+
+    .foot{display:none}
+
+    /* 오버레이 */
+    .viewer{padding:calc(8px + env(safe-area-inset-top)) 8px calc(8px + env(safe-area-inset-bottom))}
+    .scrim{align-items:flex-end}
+    .drawer{
+      max-height:92vh;max-height:92dvh;border-radius:20px 20px 0 0;
+      padding:16px 14px calc(18px + env(safe-area-inset-bottom));
+    }
+    .prompt-box pre{max-height:38vh;max-height:38dvh}
+    .toast{bottom:calc(16px + env(safe-area-inset-bottom))}
+  }
   @media (prefers-reduced-motion:reduce){
     *{animation:none!important;transition:none!important}
   }
@@ -526,6 +660,9 @@
         <div class="kicker">1인 AI 오피스 · One Person AI Office</div>
       </div>
     </div>
+    <button class="hero-act" id="openPromptTop" type="button" aria-label="AI 연동 프롬프트 열기">
+      <span class="ha-plus" aria-hidden="true">＋</span><span class="ha-tx">프롬프트</span>
+    </button>
     <p class="tagline"><b>이나현 대표</b>의 1인 AI 오피스 · <b>또리(피클)·뮤즈·클로드</b>가 함께 일하고 있어요</p>
     <div class="duty"><span class="led"></span>근무 중 · 대표 이나현 + AI 비서 3명</div>
   </header>
@@ -546,7 +683,8 @@
       <div class="stat"><b id="statLink">—</b><span>실시간 연결</span></div>
     </div>
 
-    <div class="pills" id="pills" aria-live="polite"></div>
+    <div class="pills" id="pills" aria-live="polite" role="group" aria-label="AI 비서 3명 상태" aria-expanded="false"></div>
+    <div class="kpi-line" id="kpiLine"></div>
     <div class="now" id="nowList"></div>
   </section>
 
@@ -886,12 +1024,24 @@
       const p = PEOPLE[k];
       const s = st[k] || {};
       const stt = s.state || "wait";
-      return `<div class="pill" data-state="${stt}">
+      const label = s.label || STATE_LABEL[stt] || "대기";
+      return `<button class="pill" type="button" data-agent="${k}" data-state="${stt}" aria-label="${escapeHtml(p.name)} ${escapeHtml(label)} · 상세 보기">
         <span class="pdot" style="background:${stt==='working' ? '#3EA06B' : (p.color)}"></span>
-        <span class="pname">${escapeHtml(p.full)}</span>
-        <span class="pstate">· ${escapeHtml(s.label || STATE_LABEL[stt] || "대기")}</span>
-      </div>`;
+        <span class="pname pfull">${escapeHtml(p.full)}</span>
+        <span class="pname pshort">${escapeHtml(p.name)}</span>
+        <span class="pstate"><span class="sep">· </span>${escapeHtml(label)}</span>
+      </button>`;
     }).join("");
+
+    const kpi = $("kpiLine");
+    if(kpi){
+      kpi.textContent = [
+        stLoaded ? `일하는 중 ${working}/3` : "일하는 중 —/3",
+        msgLoaded ? `오늘 맡긴 일 ${agentsToday}` : "오늘 맡긴 일 —",
+        msgLoaded ? `협업 메모 ${today.length}` : "협업 메모 —",
+        pollingMode ? "동기화 중" : (stLoaded ? "실시간 연결" : "연결 중")
+      ].join(" · ");
+    }
 
     $("nowList").innerHTML = AGENT_KEYS.map(k => {
       const p = PEOPLE[k];
@@ -917,9 +1067,26 @@
       if(b) selectView(b.dataset.view, true);
     });
   }
+  const isMobile = () => window.matchMedia("(max-width:900px)").matches;
+
+  /* 모바일: 키보드가 올라와도 입력창이 가려지지 않게 보이는 영역(visualViewport)에 셸을 맞춤 */
+  function fitViewport(){
+    const wrapEl = document.querySelector(".wrap");
+    if(!wrapEl) return;
+    if(!isMobile()){ wrapEl.style.height = ""; wrapEl.style.top = ""; return; }
+    const vv = window.visualViewport;
+    const h = (vv && vv.height) ? vv.height : window.innerHeight;
+    wrapEl.style.height = Math.round(h) + "px";
+    wrapEl.style.top = Math.round((vv && vv.offsetTop) || 0) + "px";
+  }
+
   function selectView(id, doScroll){
     state.view = id;
     document.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-selected", String(t.dataset.view === id)));
+    const selTab = document.querySelector('.tab[aria-selected="true"]');
+    if(selTab && isMobile()){
+      try{ selTab.scrollIntoView({ inline:"center", block:"nearest", behavior:"smooth" }); }catch(e){}
+    }
     const isFiles = id === "files";
     $("floorView").classList.toggle("on", id === "floor");
     $("filesView").classList.toggle("on", isFiles);
@@ -927,7 +1094,8 @@
     if(isFiles){
       ensureFiles();
       renderFiles();
-      if(doScroll) window.scrollTo({ top: Math.max(0, $("filesView").offsetTop - 12), behavior: "smooth" });
+      if(isMobile()) $("filesView").scrollTop = 0;
+      else if(doScroll) window.scrollTo({ top: Math.max(0, $("filesView").offsetTop - 12), behavior: "smooth" });
       return;
     }
     if(id !== "floor"){
@@ -936,10 +1104,17 @@
       $("chSub").textContent = room.sub;
       $("chHash").textContent = id === "lounge" ? "#" : "▣";
       $("chHash").classList.toggle("dept", id !== "lounge");
+      lastDayKey = null;              // 방을 바꿀 때는 항상 맨 아래(최신)부터
       renderThread();
-      if(doScroll) window.scrollTo({ top: Math.max(0, $("chatView").offsetTop - 12), behavior: "smooth" });
+      if(isMobile()){
+        const th = $("thread");
+        th.scrollTop = th.scrollHeight;
+      } else if(doScroll){
+        window.scrollTo({ top: Math.max(0, $("chatView").offsetTop - 12), behavior: "smooth" });
+      }
     } else {
       renderFloor();
+      if(isMobile()) $("floorView").scrollTop = 0;
     }
   }
 
@@ -1682,6 +1857,19 @@ curl '${OFFICE}/messages.json'
       if(e.key === "Enter" && !e.shiftKey && !e.isComposing){ e.preventDefault(); send(); }
     });
     $("openPrompt").addEventListener("click", openDrawer);
+    $("openPromptTop").addEventListener("click", openDrawer);
+    /* 모바일: AI 3인 칩을 누르면 상세(업무·KPI) 펌침 */
+    $("pills").addEventListener("click", () => {
+      if(!isMobile()) return;
+      const board = document.querySelector(".board");
+      const open = board.classList.toggle("open");
+      $("pills").setAttribute("aria-expanded", String(open));
+    });
+    /* 모바일: 입력창에 포커스되면(키보드 올라오면) 최신 메시지로 */
+    $("input").addEventListener("focus", () => {
+      if(!isMobile()) return;
+      setTimeout(() => { const th = $("thread"); th.scrollTop = th.scrollHeight; }, 280);
+    });
     $("closeDrawer").addEventListener("click", closeDrawer);
     $("scrim").addEventListener("click", (e) => { if(e.target === $("scrim")) closeDrawer(); });
     document.addEventListener("keydown", (e) => { if(e.key === "Escape") closeDrawer(); });
@@ -1690,6 +1878,14 @@ curl '${OFFICE}/messages.json'
     $("copyBtn").addEventListener("click", copyPrompt);
     window.addEventListener("online", () => setLink(true));
     window.addEventListener("offline", () => setLink(false));
+
+    fitViewport();
+    window.addEventListener("resize", fitViewport);
+    window.addEventListener("orientationchange", () => setTimeout(fitViewport, 260));
+    if(window.visualViewport){
+      window.visualViewport.addEventListener("resize", fitViewport);
+      window.visualViewport.addEventListener("scroll", fitViewport);
+    }
 
     selectView("lounge", false);
     renderBoard();
