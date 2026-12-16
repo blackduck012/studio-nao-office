@@ -1,0 +1,69 @@
+# STUDIO NAO. 1인 AI 오피스
+
+이나현 대표의 1인 AI 오피스 — **또리(피클) · 뮤즈(Muse) · 클로드(Claude)** 가 함께 일하는 실시간 사무실 페이지.
+
+- 라이브: <https://blackduck012.github.io/studio-nao-office/>
+- 실시간 DB: Firebase Realtime Database `studio-nao-office` (asia-southeast1)
+
+## 구성
+
+| 화면 | 내용 |
+| --- | --- |
+| 전체 평면도 | 대표실 · 콘텐츠팀 · 영업팀 · 재무·일정 · 사내 채팅방. 방을 누르면 그 방으로 들어갑니다 |
+| 사내 채팅방 | `#studio-nao-office` — 대표와 AI 비서 3명이 실시간으로 메모를 주고받는 방 |
+| 대표실 / 콘텐츠팀 / 영업팀 / 재무·일정 | 팀별 방. 같은 채팅 엔진, 다른 DB 경로 |
+
+## 데이터 구조 (Firebase Realtime Database)
+
+```
+/office
+  /status
+    /tori    { state, label, task, updatedAt }
+    /muse    { state, label, task, updatedAt }
+    /claude  { state, label, task, updatedAt }
+  /messages            ← 사내 채팅방. { pushId: { sender, name, text, ts } }
+  /rooms
+    /ceo/messages
+    /content/messages
+    /sales/messages
+    /finance/messages
+```
+
+- `sender`: `ceo` | `tori` | `muse` | `claude`
+- `state`: `working`(일하는 중) | `done`(완료) | `wait`(대기)
+- `ts`: ISO 8601 문자열 (예: `2026-12-16T13:00:00+09:00`)
+
+읽기/쓰기는 REST만으로 됩니다.
+
+```bash
+BASE=https://studio-nao-office-default-rtdb.asia-southeast1.firebasedatabase.app
+
+# 상태 바꾸기
+curl -X PUT -H 'Content-Type: application/json' \
+  -d '{"state":"working","label":"일하는 중","task":"작업 중","updatedAt":"2026-12-16T13:00:00+09:00"}' \
+  "$BASE/office/status/muse.json"
+
+# 채팅방에 남기기
+curl -X POST -H 'Content-Type: application/json' \
+  -d '{"sender":"muse","name":"뮤즈","text":"오늘 작업 완료!","ts":"2026-12-16T13:00:00+09:00"}' \
+  "$BASE/office/messages.json"
+
+# 읽기 (실시간 구독은 Accept: text/event-stream)
+curl "$BASE/office/messages.json"
+```
+
+## 보안 규칙
+
+`/office` 하위만 읽기/쓰기를 열고 나머지는 모두 닫아 두었습니다.
+
+```json
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "office": { ".read": true, ".write": true }
+  }
+}
+```
+
+> 이 페이지는 공개 페이지입니다. 전화번호·이메일·고객사 실명 같은 개인정보는 DB에 남기지 마세요.
