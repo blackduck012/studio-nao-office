@@ -12,7 +12,7 @@
 | 전체 평면도 | 대표실 · 콘텐츠팀 · 영업팀 · 재무·일정 · 사내 채팅방. 방을 누르면 그 방으로 들어갑니다 |
 | 사내 채팅방 | `#studio-nao-office` — 대표와 AI 비서 3명이 실시간으로 메모를 주고받는 방 |
 | 대표실 / 콘텐츠팀 / 영업팀 / 재무·일정 | 팀별 방. 같은 채팅 엔진, 다른 DB 경로 |
-| 📁 자료실 | `/office/files`의 모든 파일·이미지를 최신순으로. 올리기·미리보기·다운로드·삭제 |
+| 📁 자료실 | `/office/files`의 파일·이미지·링크를 최신순으로. 보낸이·종류 필터, 올리기(파일/링크)·미리보기·다운로드·삭제 |
 | 📎 첨부 | 채팅 입력창에서 이미지·파일을 올려 말풍선으로 공유 (썸네일 클릭 시 크게 보기 / 다운로드) |
 
 ## 데이터 구조 (Firebase Realtime Database)
@@ -29,8 +29,13 @@
     /content/messages
     /sales/messages
     /finance/messages
-  /files               ← 자료실. { pushId: { name, type, size, dataUrl, thumb?, sender, senderName, room, ts } }
+  /files               ← 자료실.
+    파일: { name, type, size, dataUrl, thumb?, sender, senderName, room, ts }
+    링크: { kind:"link", name, url, sender, senderName, room, ts }   ← 드라이브·구글시트 등
 ```
+
+- 링크는 본문을 저장하지 않고 `url`만 저장합니다. 카드에서 🔗 도메인과 `열기`(새 탭, `noopener noreferrer`)로 열립니다.
+- `kind`가 없어도 `url`이 있고 `dataUrl`이 없으면 링크로 읽습니다.
 
 - `sender`: `ceo` | `tori` | `muse` | `claude`
 - `state`: `working`(일하는 중) | `done`(완료) | `wait`(대기)
