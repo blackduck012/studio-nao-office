@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="인스타·스레드에서 뜨는 핫한 사우나·찜질방 35곳을 상황과 컨셉에 맞게 골라보세요.">
+<title>핫한 사우나·찜질방 | 앱인토스 1호 MVP</title>
+<style>
+  :root{
+    --blue:#3182F6;
+    --blue-700:#1B64DA;
+    --blue-50:#EBF4FF;
+    --orange:#FF6B0A;
+    --orange-600:#C84B00;
+    --orange-50:#FFF1E6;
+    --ink:#191F28;
+    --text:#333D4B;
+    --sub:#4E5968;
+    --muted:#8B95A1;
+    --line:#E5E8EB;
+    --line-soft:#EEF1F4;
+    --bg:#F4F6F8;
+    --card:#FFFFFF;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic","Segoe UI",Roboto,sans-serif;
+    background:#E9ECF0;color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  body.sheet-open{overflow:hidden;}
+  button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer;}
+  input{font:inherit;}
+  a{color:inherit;text-decoration:none;}
+  svg{display:block;}
+  [hidden]{display:none !important;}
+  .app{
+    max-width:480px;margin:0 auto;min-height:100vh;background:var(--bg);
+    position:relative;overflow-x:hidden;box-shadow:0 0 60px rgba(25,31,40,.08);
+  }
+  @media (max-width:480px){
+    body{background:#fff;}
+    .app{box-shadow:none;}
+  }
+
+  /* ===== Header ===== */
+  .top{
+    background:#fff;padding:calc(18px + env(safe-area-inset-top)) 20px 18px;
+    position:relative;overflow:hidden;
+  }
+  .top::after{
+    content:"";position:absolute;right:-64px;top:-72px;width:200px;height:200px;border-radius:50%;
+    background:radial-gradient(circle at 35% 35%, rgba(49,130,246,.14), rgba(49,130,246,0) 68%);
+    pointer-events:none;
+  }
+  .top::before{
+    content:"";position:absolute;right:52px;top:-34px;width:92px;height:92px;border-radius:50%;
+    background:radial-gradient(circle at 40% 40%, rgba(255,107,10,.16), rgba(255,107,10,0) 70%);
+    pointer-events:none;
+  }
+  .top-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px;position:relative;z-index:1;}
+  .pill{
+    display:inline-flex;align-items:center;gap:6px;background:var(--blue-50);color:var(--blue-700);
+    font-size:11.5px;font-weight:800;letter-spacing:-.01em;padding:6px 10px;border-radius:999px;white-space:nowrap;
+  }
+  .pill .dot{width:6px;height:6px;border-radius:50%;background:var(--orange);flex:0 0 6px;}
+  .fav-pill{
+    display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:#fff;color:var(--sub);
+    font-size:12px;font-weight:800;letter-spacing:-.01em;border-radius:999px;padding:6px 11px 6px 9px;
+    transition:background .15s,border-color .15s,color .15s;position:relative;z-index:1;white-space:nowrap;
+  }
+  .fav-pill svg{width:14px;height:14px;}
+  .fav-pill.on{background:var(--orange-50);border-color:#FFD3B5;color:var(--orange-600);}
+  .fav-pill.on svg{fill:var(--orange);color:var(--orange);}
+  .hero{position:relative;z-index:1;}
+  .hero h1{margin:0;font-size:27px;font-weight:800;letter-spacing:-.045em;line-height:1.22;}
+  .hero .sub{margin:7px 0 0;font-size:13.5px;color:var(--muted);font-weight:600;letter-spacing:-.015em;line-height:1.45;}
+  .search-wrap{position:relative;margin-top:17px;position:relative;z-index:1;}
+  .search-icon{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:#8B95A1;pointer-events:none;}
+  .search-input{
+    width:100%;height:52px;border-radius:16px;background:#F2F4F6;border:1.5px solid transparent;
+    padding:0 46px 0 46px;font-size:15px;font-weight:600;color:var(--ink);outline:none;
+    transition:border-color .15s,background .15s,box-shadow .15s;letter-spacing:-.01em;
+    appearance:none;-webkit-appearance:none;
+  }
+  .search-input::-webkit-search-cancel-button,.search-input::-webkit-search-decoration{-webkit-appearance:none;display:none;}
+  .search-input::placeholder{color:#9AA4B1;font-weight:500;}
+  .search-input:focus{background:#fff;border-color:var(--blue);box-shadow:0 0 0 3px rgba(49,130,246,.12);}
+  .search-clear{
+    position:absolute;right:9px;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;
+    display:grid;place-items:center;color:#8B95A1;
+  }
+  .search-clear svg{width:16px;height:16px;}
+
+  /* ===== Sticky filter chips ===== */
+  .filter-bar{
+    position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);
+    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+    border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);padding:10px 0;
+  }
+  .chips{
+    display:flex;gap:8px;overflow-x:auto;padding:0 20px;scrollbar-width:none;-ms-overflow-style:none;
+    -webkit-overflow-scrolling:touch;scroll-padding:0 20px;
+  }
+  .chips::-webkit-scrollbar{display:none;}
+  .chip{
+    flex:0 0 auto;padding:9px 14px;border-radius:999px;font-size:13.5px;font-weight:700;letter-spacing:-.015em;
+    color:var(--sub);background:#fff;border:1px solid var(--line);white-space:nowrap;
+    transition:background .15s,color .15s,border-color .15s,box-shadow .15s,transform .1s;
+  }
+  .chip:active{transform:scale(.97);}
+  .chip[aria-pressed="true"]{
+    background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 4px 12px rgba(49,130,246,.28);
+  }
+
+  /* ===== Main ===== */
+  main{padding:16px 20px 8px;}
+  .section-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 2px 10px;}
+  .section-head h2{margin:0;font-size:18px;font-weight:800;letter-spacing:-.035em;}
+  .tag-1tap{font-size:11px;font-weight:800;color:var(--orange-600);background:var(--orange-50);padding:5px 9px;border-radius:999px;letter-spacing:-.01em;}
+
+  /* Today one-tap recommendations */
+  .theme-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+  .theme-btn{
+    display:flex;flex-direction:column;align-items:flex-start;gap:9px;padding:12px 13px 12px;
+    border-radius:18px;background:#fff;border:1.5px solid var(--line-soft);text-align:left;
+    box-shadow:0 2px 8px rgba(25,31,40,.03);transition:border-color .15s,background .15s,box-shadow .15s,transform .1s;
+    min-width:0;
+  }
+  .theme-btn:active{transform:scale(.98);}
+  .theme-btn[aria-pressed="true"]{border-color:var(--blue);background:#F7FBFF;box-shadow:0 4px 14px rgba(49,130,246,.14);}
+  .theme-emoji{
+    width:32px;height:32px;border-radius:11px;background:var(--blue-50);display:grid;place-items:center;
+    font-size:16px;line-height:1;flex:0 0 32px;
+  }
+  .theme-btn:nth-child(2n) .theme-emoji{background:var(--orange-50);}
+  .theme-txt{display:flex;flex-direction:column;gap:3px;min-width:0;width:100%;}
+  .theme-title{font-size:13.5px;font-weight:800;letter-spacing:-.025em;line-height:1.25;color:var(--ink);}
+  .theme-btn[aria-pressed="true"] .theme-title{color:var(--blue-700);}
+  .theme-desc{font-size:10.5px;font-weight:500;color:var(--muted);line-height:1.35;letter-spacing:-.01em;word-break:keep-all;}
+  .theme-active{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;
+    padding:10px 10px 10px 13px;border-radius:14px;background:var(--blue-50);border:1px solid #CFE2FF;
+  }
+  .theme-active-txt{min-width:0;font-size:11.5px;font-weight:600;color:#3E5C86;line-height:1.4;letter-spacing:-.01em;}
+  .theme-active-txt b{font-size:12.5px;font-weight:800;color:var(--blue-700);margin-right:5px;}
+  .theme-clear{
+    flex:0 0 auto;font-size:11.5px;font-weight:800;color:var(--blue-700);background:#fff;
+    border:1px solid #CFE2FF;border-radius:999px;padding:6px 10px;letter-spacing:-.01em;
+  }
+
+  /* List head */
+  .list-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:20px 2px 10px;}
+  .list-count{font-size:15.5px;font-weight:800;letter-spacing:-.03em;line-height:1.3;min-width:0;}
+  .list-count em{font-style:normal;color:var(--blue);}
+  .reset-btn{
+    flex:0 0 auto;font-size:12px;font-weight:700;color:var(--sub);background:#fff;border:1px solid var(--line);
+    border-radius:999px;padding:6px 11px;letter-spacing:-.01em;
+  }
+
+  /* Cards */
+  .cards{display:flex;flex-direction:column;gap:10px;}
+  .card{
+    background:var(--card);border:1px solid var(--line-soft);border-radius:20px;padding:14px 15px 15px;
+    box-shadow:0 4px 14px rgba(25,31,40,.035);transition:transform .15s,box-shadow .15s,border-color .15s;
+    cursor:pointer;
+  }
+  .card:hover{box-shadow:0 8px 22px rgba(25,31,40,.07);border-color:#E2E7EE;}
+  .card:active{transform:scale(.993);}
+  .card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px;}
+  .badge{
+    display:inline-flex;align-items:center;padding:4px 9px;border-radius:8px;font-size:11px;font-weight:800;
+    letter-spacing:-.01em;line-height:1.35;white-space:nowrap;
+  }
+  .badge-private{background:var(--blue-50);color:var(--blue-700);}
+  .badge-budget{background:var(--orange-50);color:var(--orange-600);}
+  .badge-wellness{background:#F2F4F6;color:#333D4B;}
+  .badge-onsen{background:#E8F7FF;color:#0B75B8;}
+  .fav-btn{
+    width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#B0B8C1;
+    transition:background .15s,color .15s,transform .1s;flex:0 0 34px;
+  }
+  .fav-btn:hover{background:#F7F8FA;}
+  .fav-btn:active{transform:scale(.9);}
+  .fav-btn svg{width:20px;height:20px;}
+  .fav-btn.on{color:var(--orange);}
+  .fav-btn.on svg{fill:currentColor;}
+  .card-open{display:block;width:100%;text-align:left;}
+  .card-title{display:block;font-size:18px;font-weight:800;letter-spacing:-.035em;line-height:1.3;color:var(--ink);word-break:keep-all;}
+  .card-region{display:flex;align-items:center;gap:4px;margin-top:5px;font-size:12.5px;font-weight:600;color:var(--muted);letter-spacing:-.01em;}
+  .card-region svg{width:13px;height:13px;flex:0 0 13px;}
+  .card-price{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin-top:10px;}
+  .price-cap{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:-.01em;}
+  .price-val{font-size:14.5px;font-weight:800;color:var(--blue-700);letter-spacing:-.025em;line-height:1.35;}
+  .card-tag{display:block;margin-top:7px;font-size:13px;font-weight:500;color:var(--sub);line-height:1.5;letter-spacing:-.015em;word-break:keep-all;}
+
+  /* Empty */
+  .empty{background:#fff;border:1px dashed #D7DCE3;border-radius:20px;padding:36px 20px 32px;text-align:center;}
+  .empty-emoji{font-size:30px;line-height:1;}
+  .empty-title{margin:12px 0 4px;font-size:15px;font-weight:800;letter-spacing:-.02em;}
+  .empty-sub{margin:0;font-size:12.5px;color:var(--muted);line-height:1.55;font-weight:500;word-break:keep-all;}
+  .empty-btn{
+    margin-top:15px;background:var(--blue-50);color:var(--blue-700);font-weight:800;font-size:13px;
+    border-radius:12px;padding:11px 17px;letter-spacing:-.01em;
+  }
+
+  /* Notice & footer */
+  .notice{margin-top:22px;padding:15px 15px 14px;border-radius:18px;background:#fff;border:1px solid var(--line-soft);}
+  .notice h3{margin:0 0 9px;font-size:12.5px;font-weight:800;color:var(--text);letter-spacing:-.015em;display:flex;align-items:center;gap:6px;}
+  .notice h3 svg{width:14px;height:14px;color:var(--muted);}
+  .notice ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;}
+  .notice li{position:relative;padding-left:11px;font-size:11.5px;line-height:1.55;color:var(--muted);font-weight:500;letter-spacing:-.005em;word-break:keep-all;}
+  .notice li::before{content:"";position:absolute;left:0;top:7px;width:3px;height:3px;border-radius:50%;background:#B0B8C1;}
+  .foot{
+    padding:22px 20px calc(26px + env(safe-area-inset-bottom));text-align:center;
+    font-size:11.5px;font-weight:700;color:#9AA4B1;letter-spacing:.01em;
+  }
+
+  /* ===== Bottom sheet ===== */
+  .backdrop{position:fixed;inset:0;background:rgba(15,23,42,.48);z-index:100;opacity:0;transition:opacity .22s ease;}
+  .backdrop.open{opacity:1;}
+  .sheet{
+    position:fixed;left:50%;bottom:0;transform:translate(-50%,105%);width:min(480px,100%);
+    max-height:90vh;max-height:90dvh;background:#fff;border-radius:26px 26px 0 0;z-index:101;
+    display:flex;flex-direction:column;transition:transform .28s cubic-bezier(.22,.8,.28,1);
+    box-shadow:0 -10px 40px rgba(15,23,42,.18);
+  }
+  .sheet.open{transform:translate(-50%,0);}
+  .sheet-handle{width:40px;height:4px;border-radius:999px;background:#D7DCE3;margin:10px auto 0;flex:0 0 auto;}
+  .sheet-topbar{display:flex;align-items:center;justify-content:space-between;padding:8px 16px 0 20px;flex:0 0 auto;}
+  .sheet-topbar-label{font-size:12px;font-weight:800;color:var(--blue-700);background:var(--blue-50);padding:5px 9px;border-radius:999px;letter-spacing:-.01em;}
+  .sheet-close{width:36px;height:36px;border-radius:50%;background:#F2F4F6;display:grid;place-items:center;color:#4E5968;transition:background .15s;}
+  .sheet-close:hover{background:#E8EBEF;}
+  .sheet-close svg{width:17px;height:17px;}
+  .sheet-body{overflow-y:auto;overscroll-behavior:contain;padding:8px 20px 20px;flex:1 1 auto;-webkit-overflow-scrolling:touch;}
+  .sheet-title-row{margin-bottom:10px;}
+  .sheet-title{margin:0;font-size:23px;font-weight:800;letter-spacing:-.04em;line-height:1.28;word-break:keep-all;}
+  .sheet-region{display:flex;align-items:center;gap:4px;margin-top:7px;font-size:13px;font-weight:600;color:var(--muted);letter-spacing:-.01em;}
+  .sheet-region svg{width:14px;height:14px;flex:0 0 14px;}
+  .sheet-tagline{margin:8px 0 0;font-size:13.5px;font-weight:600;color:var(--sub);line-height:1.5;letter-spacing:-.015em;word-break:keep-all;}
+  .sheet-price-box{margin-top:16px;background:#F1F7FF;border:1px solid #D9E9FF;border-radius:16px;padding:13px 14px;}
+  .sheet-price-cap{font-size:11px;font-weight:800;color:var(--blue-700);letter-spacing:-.01em;}
+  .sheet-price{margin-top:5px;font-size:14.5px;font-weight:700;color:var(--ink);line-height:1.55;letter-spacing:-.015em;word-break:keep-all;}
+  .sheet-note{margin-top:8px;font-size:11px;font-weight:500;color:var(--muted);line-height:1.45;letter-spacing:-.005em;}
+  .detail-block{margin-top:18px;}
+  .detail-label{display:flex;align-items:center;gap:6px;margin-bottom:7px;font-size:12px;font-weight:800;color:var(--muted);letter-spacing:-.01em;}
+  .detail-text{margin:0;font-size:14px;font-weight:500;color:var(--text);line-height:1.62;letter-spacing:-.015em;word-break:keep-all;}
+  .address-row{display:flex;align-items:flex-start;gap:8px;}
+  .address-row p{flex:1 1 auto;}
+  .copy-btn{
+    flex:0 0 auto;font-size:11.5px;font-weight:800;color:var(--blue-700);background:var(--blue-50);
+    border-radius:9px;padding:7px 10px;display:inline-flex;align-items:center;gap:4px;letter-spacing:-.01em;
+  }
+  .copy-btn svg{width:12px;height:12px;}
+  .tip-box{background:#FFF9F4;border:1px solid #FFE3CC;border-radius:16px;padding:13px 14px;margin-top:18px;}
+  .tip-box .detail-label{color:var(--orange-600);margin-bottom:6px;}
+  .tip-box .detail-text{font-size:13.5px;line-height:1.62;}
+  .meta-list{margin:16px 0 0;border-top:1px solid var(--line-soft);padding-top:14px;display:flex;flex-direction:column;gap:9px;}
+  .meta-row{display:flex;gap:10px;font-size:12.5px;line-height:1.45;}
+  .meta-row dt{flex:0 0 84px;font-weight:700;color:var(--muted);margin:0;letter-spacing:-.01em;}
+  .meta-row dd{margin:0;flex:1 1 auto;font-weight:600;color:var(--sub);word-break:break-word;letter-spacing:-.01em;}
+  .link-count{font-size:10.5px;font-weight:800;color:var(--blue-700);background:var(--blue-50);border-radius:999px;padding:1px 6px;}
+  .links-wrap{display:flex;flex-direction:column;gap:8px;}
+  .link-row{
+    display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:15px;background:#fff;
+    border:1px solid var(--line);transition:background .15s,border-color .15s;
+  }
+  .link-row:hover{background:#F7FAFF;border-color:#C9DEFA;}
+  .link-ic{width:32px;height:32px;flex:0 0 32px;border-radius:10px;background:var(--blue-50);display:grid;place-items:center;color:var(--blue);}
+  .link-ic svg{width:15px;height:15px;}
+  .link-txt{min-width:0;flex:1 1 auto;display:flex;flex-direction:column;gap:2px;}
+  .link-label{font-size:13px;font-weight:700;color:var(--ink);line-height:1.35;letter-spacing:-.015em;}
+  .link-host{font-size:11px;font-weight:500;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .link-out{width:17px;height:17px;flex:0 0 17px;color:#9AA4B1;}
+  .sheet-footer{
+    flex:0 0 auto;display:flex;gap:8px;padding:12px 20px calc(14px + env(safe-area-inset-bottom));
+    border-top:1px solid var(--line-soft);background:#fff;border-radius:0 0 26px 26px;
+  }
+  .btn-fav{
+    flex:0 0 42%;height:52px;border-radius:16px;border:1.5px solid #D7DCE3;background:#fff;
+    font-size:14.5px;font-weight:800;color:var(--sub);display:flex;align-items:center;justify-content:center;gap:6px;
+    letter-spacing:-.015em;transition:background .15s,border-color .15s,color .15s,transform .1s;
+  }
+  .btn-fav svg{width:19px;height:19px;}
+  .btn-fav.on{border-color:#FFC9A3;background:var(--orange-50);color:var(--orange-600);}
+  .btn-fav.on svg{fill:var(--orange);color:var(--orange);}
+  .btn-fav:active{transform:scale(.985);}
+  .btn-primary{
+    flex:1 1 auto;height:52px;border-radius:16px;background:var(--blue);color:#fff;
+    font-size:14.5px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:6px;
+    letter-spacing:-.015em;box-shadow:0 6px 16px rgba(49,130,246,.28);padding:0 12px;
+    transition:transform .1s,filter .15s;
+  }
+  .btn-primary:hover{filter:brightness(1.03);}
+  .btn-primary:active{transform:scale(.985);}
+  .btn-primary svg{width:17px;height:17px;}
+
+  /* Toast */
+  .toast{
+    position:fixed;left:50%;top:calc(18px + env(safe-area-inset-top));transform:translate(-50%,-12px);
+    background:rgba(25,31,40,.92);color:#fff;font-size:13px;font-weight:700;padding:11px 16px;border-radius:999px;
+    z-index:200;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;white-space:nowrap;
+    box-shadow:0 8px 24px rgba(15,23,42,.22);letter-spacing:-.01em;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0);}
+
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{transition-duration:.01ms !important;animation-duration:.01ms !important;}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="top-row">
+      <span class="pill"><span class="dot" aria-hidden="true"></span>앱인토스 1호 MVP</span>
+      <button class="fav-pill" id="favPill" type="button" aria-pressed="false" aria-label="찜한 곳만 보기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        찜 <span id="favCount">0</span>
+      </button>
+    </div>
+    <div class="hero">
+      <h1>핫한 사우나·찜질방</h1>
+      <p class="sub">인스타·스레드에서 뜨는 35곳 · 상황에 맞게 골라보세요</p>
+    </div>
+    <div class="search-wrap">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input class="search-input" id="searchInput" type="search" placeholder="시설명, 지역, 키워드 검색" autocomplete="off" enterkeyhint="search" aria-label="시설명, 지역, 키워드 검색">
+      <button class="search-clear" id="searchClear" type="button" aria-label="검색어 지우기" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="filter-bar">
+    <div class="chips" id="filterChips" role="group" aria-label="상황·컨셉별 필터"></div>
+  </div>
+
+  <main>
+    <section aria-labelledby="todayTitle">
+      <div class="section-head">
+        <h2 id="todayTitle">오늘 뭐 갈까?</h2>
+        <span class="tag-1tap">1탭 추천</span>
+      </div>
+      <div class="theme-grid" id="themeChips"></div>
+      <div class="theme-active" id="themeActive" hidden>
+        <div class="theme-active-txt" id="themeActiveTxt"></div>
+        <button class="theme-clear" id="themeClear" type="button">해제</button>
+      </div>
+    </section>
+
+    <section aria-label="사우나·찜질방 목록">
+      <div class="list-head">
+        <h2 class="list-count" id="resultCount" aria-live="polite"></h2>
+        <button class="reset-btn" id="resetAll" type="button" hidden>필터 초기화</button>
+      </div>
+      <div class="cards" id="cards"></div>
+      <div class="empty" id="empty" hidden>
+        <div class="empty-emoji" aria-hidden="true">🧖</div>
+        <p class="empty-title">조건에 맞는 곳이 없어요</p>
+        <p class="empty-sub">검색어나 필터를 바꿔서 다시 찾아보세요.</p>
+        <button class="empty-btn" id="emptyReset" type="button">전체 보기</button>
+      </div>
+    </section>
+
+    <section class="notice" aria-label="안내">
+      <h3>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 10.5v5"/><path d="M12 7.5h.01"/></svg>
+        읽어두면 좋아요
+      </h3>
+      <ul id="noticeList"></ul>
+    </section>
+  </main>
+
+  <footer class="foot">STUDIO NAO. · Apps in Toss 1호 MVP</footer>
+</div>
+
+<div class="backdrop" id="backdrop" hidden></div>
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+  <div class="sheet-handle" aria-hidden="true"></div>
+  <div class="sheet-topbar">
+    <span class="sheet-topbar-label" id="sheetTopBadge">상세 정보</span>
+    <button class="sheet-close" id="sheetClose" type="button" aria-label="상세 닫기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <div class="sheet-body" id="sheetBody"></div>
+  <div class="sheet-footer">
+    <button class="btn-fav" id="sheetFavBtn" type="button" aria-pressed="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      <span class="fav-text" id="sheetFavText">찜하기</span>
+    </button>
+    <a class="btn-primary" id="sheetPrimary" href="#" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M18 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5"/></svg>
+      링크 열기
+    </a>
+  </div>
+</section>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const DATA = {"meta":{"appTitle":"핫한 사우나·찜질방","subtitle":"인스타·스레드에서 뜨는 35곳 · 상황에 맞게 골라보세요","count":35,"updated":"2026.12","sourceTitle":"인스타·스레드에서 뜨는 사우나 · 찜질방 리스트 (2026.12 기준)","notice":["가격·운영 정보는 조사 시점(2026.12 중심)의 공개 정보·공식 예약 화면 기준입니다. 방문 전 공식 채널에서 최신 정보를 확인해 주세요.","'가격 미확인'은 공개 자료로 확인하지 못한 항목입니다.","프라이빗 사우나·소셜 사우나는 대부분 100% 예약제예요. 주말·저녁은 조기 마감이 흔해요.","'방 하나 총액'인 곳(사우나 고온·숨결·제주온쉼)은 인원이 나눠야 1인 부담이 낮아집니다.","문신 규정, 연령 제한, 수영복 필수 여부는 시설마다 다르니 예약 전 확인해 주세요.","지금 운영하지 않는 곳(드래곤힐스파·이태원랜드)은 이 리스트에서 제외했습니다."]},"filters":[{"id":"all","label":"전체"},{"id":"private","label":"프라이빗 1인"},{"id":"budget","label":"가성비 찜질방"},{"id":"wellness","label":"웰니스·사우나"},{"id":"onsen","label":"온천·스파"},{"id":"seoul","label":"서울·수도권"},{"id":"busanjeju","label":"부산·제주"}],"themes":[{"id":"solo","emoji":"🧘","title":"혼자 조용히","desc":"1인 프라이빗·한적한 시간대가 확인된 곳","ids":[1,2,3,20,24]},{"id":"value","emoji":"💸","title":"가성비 2만원 이하","desc":"1인 시작가 2만원 이하인 곳","ids":[5,12,13,14,17,18,19,20,21,27,28,31,32,33]},{"id":"weekend","emoji":"🌿","title":"주말 힐링","desc":"숲·바다·노천·리조트 나들이감 있는 곳","ids":[6,10,17,26,27,28,29,30,31,34,35]},{"id":"date","emoji":"🧑‍🤝‍🧑","title":"데이트·모임","desc":"커플룸·가족실·일행 이용이 확인된 곳","ids":[3,6,18,27,30,32,34]}],"facilities":[{"id":1,"name":"시수하우스","category":"프라이빗 사우나","region":"서울 강남구","address":"서울 강남구 논현로155길 37 1층 (신사동)","concept":"1인 프라이빗 리추얼 하우스. 'No Rush, Just Rhythm'. 핀란드·일본 사우나를 참고해 1인실에서 온탕·냉탕·사우나를 자기 리듬으로 즐기는 방식. #ContrastTherapy 열풍과 함께 코스모폴리탄 에디터 체험기로 재조명","price":"스파 베이직 90분 79,000원 / 스파 딥 110분 89,000원 / 리커버리(터치 20분+사우나 70분) 109,000원","tips":"100% 사전예약·전액 선결제, 1실 1인. 예약 5분 전 도착(늦으면 이용시간 단축). 음주 시 이용 제한·환불 불가. 이용 2일 전까지 전액 환불","instagram":"@sisuhouse.official","sourceText":"sisu.house 예약·요금 안내 / 코스모폴리탄(2026.4) / 한경매거진(2026.12)","verifiedAt":"2026.12","links":[{"label":"시수하우스 공식 예약","url":"https://reserve.sisu.house/general?lang=ko"},{"label":"시수하우스 결제·환불 안내","url":"https://reserve.sisu.house/payment-policy?lang=ko"},{"label":"코스모폴리탄 체험기","url":"https://www.cosmopolitan.co.kr/article/1899597"},{"label":"한경매거진","url":"https://magazine.hankyung.com/business/article/202612036385b"}],"tagline":"1인 프라이빗 리추얼 하우스 · 온탕·냉탕·사우나를 자기 리듬으로","priceShort":"90분 79,000원~","priceMin":79000,"conceptGroup":"private","chips":["all","private","seoul"],"searchText":"시수하우스 서울 강남구 프라이빗 사우나 서울 강남구 논현로155길 37 1층 (신사동) 1인 프라이빗 리추얼 하우스. 'no rush, just rhythm'. 핀란드·일본 사우나를 참고해 1인실에서 온탕·냉탕·사우나를 자기 리듬으로 즐기는 방식. #contrasttherapy 열풍과 함께 코스모폴리탄 에디터 체험기로 재조명 스파 베이직 90분 79,000원 / 스파 딥 110분 89,000원 / 리커버리(터치 20분+사우나 70분) 109,000원 90분 79,000원~ 100% 사전예약·전액 선결제, 1실 1인. 예약 5분 전 도착(늦으면 이용시간 단축). 음주 시 이용 제한·환불 불가. 이용 2일 전까지 전액 환불 @sisuhouse.official sisu.house 예약·요금 안내 / 코스모폴리탄(2026.4) / 한경매거진(2026.12) 1인 프라이빗 리추얼 하우스 · 온탕·냉탕·사우나를 자기 리듬으로"},{"id":2,"name":"TOVA 토바 배스하우스","category":"프라이빗 사우나","region":"서울 서초구","address":"서울 서초구 방배로22길 20 1층","concept":"1인 전용 프라이빗 사우나·바스하우스. 룸마다 핀란드식 건식 사우나, 시그니처룸은 온탕+냉탕 2개. 방마다 방명록과 '물에 젖어도 되는 시집'을 두는 등 혼자만의 시간을 연출해 스레드에서 꾸준히 회자","price":"시그니처 90분 89,000원 / 딥 90분 75,000원 / 드라이(욕조 없음) 90분 35,000원 / 30분 추가 15,000원","tips":"모든 룸 1인·90분, 네이버 예약. 19:50·20:30 타임은 직원 퇴근으로 연장 불가. 냉탕 18~20℃, 사우나 60~80℃. 타월·어메니티·생수 포함","instagram":"@tova.seoul (스레드 활발)","sourceText":"TOVA 공식 요금·예약 페이지","verifiedAt":"2026.12","links":[{"label":"TOVA 요금","url":"https://tova.seoul.kr/pricing.html"},{"label":"TOVA 예약·시간표","url":"https://tova.seoul.kr/booking.html"},{"label":"TOVA 룸 소개","url":"https://tova.seoul.kr/en/room-type.html"}],"tagline":"1인 전용 프라이빗 사우나·바스하우스","priceShort":"90분 35,000원~","priceMin":35000,"conceptGroup":"private","chips":["all","private","seoul"],"searchText":"tova 토바 배스하우스 서울 서초구 프라이빗 사우나 서울 서초구 방배로22길 20 1층 1인 전용 프라이빗 사우나·바스하우스. 룸마다 핀란드식 건식 사우나, 시그니처룸은 온탕+냉탕 2개. 방마다 방명록과 '물에 젖어도 되는 시집'을 두는 등 혼자만의 시간을 연출해 스레드에서 꾸준히 회자 시그니처 90분 89,000원 / 딥 90분 75,000원 / 드라이(욕조 없음) 90분 35,000원 / 30분 추가 15,000원 90분 35,000원~ 모든 룸 1인·90분, 네이버 예약. 19:50·20:30 타임은 직원 퇴근으로 연장 불가. 냉탕 18~20℃, 사우나 60~80℃. 타월·어메니티·생수 포함 @tova.seoul (스레드 활발) tova 공식 요금·예약 페이지 1인 전용 프라이빗 사우나·바스하우스"},{"id":3,"name":"솔로사우나 레포 노량진점","category":"프라이빗 사우나","region":"서울 동작구","address":"서울 동작구 노들로2길 7 노량진드림스퀘어 2층","concept":"'한국 최초의 프라이빗 사우나'를 표방. 욕조 딸린 핀란드식 사우나 방을 시간 단위로 대여하며 여성룸·남성룸·가족·커플룸으로 나뉨. 노량진수산시장 앞이라는 입지로 데이트·혼자만의 휴식 코스로 인기","price":"1인 90분 55,000원 / 커플룸 2인 100분 120,000원","tips":"네이버 예약. 예약 시 욕조 물 온도(온수/냉수)를 미리 요청. 모래시계로 사우나 5·10·15분 루틴, 식혜 기본 제공. 아로마워터로 셀프 뢰윌뤼 가능","instagram":"@solosauna_lepo2","sourceText":"BONBLE 가이드(2026.11) / 코스모폴리탄 체험기","verifiedAt":"2026.12","links":[{"label":"BONBLE '요즘 사우나가 힙한 이유'","url":"https://www.bonbleseoul.com/ko/guide/why-saunas-are-hip"},{"label":"코스모폴리탄 체험기","url":"https://www.cosmopolitan.co.kr/article/1899597"}],"tagline":"'한국 최초의 프라이빗 사우나' · 욕조 딸린 핀란드식 사우나 방","priceShort":"1인 90분 55,000원","priceMin":55000,"conceptGroup":"private","chips":["all","private","seoul"],"searchText":"솔로사우나 레포 노량진점 서울 동작구 프라이빗 사우나 서울 동작구 노들로2길 7 노량진드림스퀘어 2층 '한국 최초의 프라이빗 사우나'를 표방. 욕조 딸린 핀란드식 사우나 방을 시간 단위로 대여하며 여성룸·남성룸·가족·커플룸으로 나뉨. 노량진수산시장 앞이라는 입지로 데이트·혼자만의 휴식 코스로 인기 1인 90분 55,000원 / 커플룸 2인 100분 120,000원 1인 90분 55,000원 네이버 예약. 예약 시 욕조 물 온도(온수/냉수)를 미리 요청. 모래시계로 사우나 5·10·15분 루틴, 식혜 기본 제공. 아로마워터로 셀프 뢰윌뤼 가능 @solosauna_lepo2 bonble 가이드(2026.11) / 코스모폴리탄 체험기 '한국 최초의 프라이빗 사우나' · 욕조 딸린 핀란드식 사우나 방"},{"id":4,"name":"우사나 사우나 하우스","category":"프라이빗 사우나","region":"서울 마포구","address":"서울 마포구 동교로12안길 39 (서교동 481-11)","concept":"소나무 마당이 있는 주택을 고쳐 만든 사우나 하우스. 온도·분위기가 다른 사우나 6곳, 3층 내기욕 공간에서 맥주·막걸리·얼박사 슬러쉬·아이스크림 무료. 하퍼스바자 '올겨울 신상 사우나 4' 첫 번째로 소개","price":"1인 2시간 39,000원 (사우나복·수건 2장·모자·방석 대여 포함)","tips":"07:00~23:30(15~17시 휴게), 매주 월요일 휴무. 화·목 남성전용 / 수·금 여성전용 / 주말 혼성(사우나복·수영복 필수). 종료 10분 초과 시 1시간 10,000원. 미성년자 입장 불가, 주차 2대. 네이버 예약 필수","instagram":"스레드 @bagcorong43 후기","sourceText":"하퍼스바자(2026.12.4) / 사우나로그 / 네이버 플레이스","verifiedAt":"2026.12","links":[{"label":"하퍼스바자 '신상 사우나 4'","url":"https://www.harpersbazaar.co.kr/article/1914287"},{"label":"사우나로그 취재","url":"https://sauna-log.co.kr/news/mangwon-usana-sauna-house"},{"label":"스레드 방문 후기","url":"https://www.threads.com/@bagcorong43"}],"tagline":"소나무 마당 주택을 고친 사우나 하우스 · 사우나 6곳과 내기욕 공간","priceShort":"1인 2시간 39,000원","priceMin":39000,"conceptGroup":"private","chips":["all","private","seoul"],"searchText":"우사나 사우나 하우스 서울 마포구 프라이빗 사우나 서울 마포구 동교로12안길 39 (서교동 481-11) 소나무 마당이 있는 주택을 고쳐 만든 사우나 하우스. 온도·분위기가 다른 사우나 6곳, 3층 내기욕 공간에서 맥주·막걸리·얼박사 슬러쉬·아이스크림 무료. 하퍼스바자 '올겨울 신상 사우나 4' 첫 번째로 소개 1인 2시간 39,000원 (사우나복·수건 2장·모자·방석 대여 포함) 1인 2시간 39,000원 07:00~23:30(15~17시 휴게), 매주 월요일 휴무. 화·목 남성전용 / 수·금 여성전용 / 주말 혼성(사우나복·수영복 필수). 종료 10분 초과 시 1시간 10,000원. 미성년자 입장 불가, 주차 2대. 네이버 예약 필수 스레드 @bagcorong43 후기 하퍼스바자(2026.12.4) / 사우나로그 / 네이버 플레이스 소나무 마당 주택을 고친 사우나 하우스 · 사우나 6곳과 내기욕 공간"},{"id":5,"name":"리코브 RE:COV 올림픽공원점","category":"소셜 사우나","region":"서울 송파구","address":"서울 송파구 올림픽로34길 3-36 지하1층 101·102호","concept":"뉴욕 아더십에서 영감을 받은 혼성 '소셜 사우나 \u0026 웰니스 클럽'. 수영복·운동복을 입고 건식 사우나(80~85℃)·동굴형 습식 사우나·8/12/16℃ 냉탕을 오가는 토토노이 구조. 러닝 크루 세션까지 열려 2030 사이 급상승","price":"첫 방문 19,000원 / 싱글 패스 36,000원 / 평일 오프피크 29,000원 / 웰니스 세션 40,000원","tips":"네이버 예약 100%, 1인 1예약. 06:30~23:00(입장 21:00), 화요일 휴무(예약 화면에서 재확인 권장). 몽촌토성역 3번 출구 도보 1~2분. 3인 이상은 매장 문의","instagram":"@recov.seoul","sourceText":"Tendae 정리(2026.12.11) / 하퍼스바자 / 포스톤뉴스","verifiedAt":"2026.12","links":[{"label":"Tendae 예약·가격 정리","url":"https://tendae.kr/journal/places/recov-seoul"},{"label":"하퍼스바자 '신상 사우나 4'","url":"https://www.harpersbazaar.co.kr/article/1914287"},{"label":"포스톤뉴스 후기 요약","url":"https://poston.app/news/%EB%AA%BD%EC%B4%8C%ED%86%A0%EC%84%B1%EC%97%AD-%EC%9D%B8%EA%B7%BC-%EC%83%88-%EC%82%AC%EC%9A%B0%EB%82%98-%EB%A6%AC%EC%BD%94%EB%B8%8C-%EC%98%AC%EB%A6%BC%ED%94%BD%EA%B3%B5%EC%9B%90%EC%A0%90-%ED%9B%84%EA%B8%B0-%EC%A0%95%EB%A6%AC/"}],"tagline":"뉴욕 아더십에서 영감받은 혼성 '소셜 사우나 \u0026 웰니스 클럽'","priceShort":"첫 방문 19,000원","priceMin":19000,"conceptGroup":"wellness","chips":["all","wellness","seoul"],"searchText":"리코브 re:cov 올림픽공원점 서울 송파구 소셜 사우나 서울 송파구 올림픽로34길 3-36 지하1층 101·102호 뉴욕 아더십에서 영감을 받은 혼성 '소셜 사우나 \u0026 웰니스 클럽'. 수영복·운동복을 입고 건식 사우나(80~85℃)·동굴형 습식 사우나·8/12/16℃ 냉탕을 오가는 토토노이 구조. 러닝 크루 세션까지 열려 2030 사이 급상승 첫 방문 19,000원 / 싱글 패스 36,000원 / 평일 오프피크 29,000원 / 웰니스 세션 40,000원 첫 방문 19,000원 네이버 예약 100%, 1인 1예약. 06:30~23:00(입장 21:00), 화요일 휴무(예약 화면에서 재확인 권장). 몽촌토성역 3번 출구 도보 1~2분. 3인 이상은 매장 문의 @recov.seoul tendae 정리(2026.12.11) / 하퍼스바자 / 포스톤뉴스 뉴욕 아더십에서 영감받은 혼성 '소셜 사우나 \u0026 웰니스 클럽'"},{"id":6,"name":"사우나 고온","category":"프라이빗 사우나","region":"경기 용인시","address":"경기 용인시 수지구 고기로 687-14 (고기동)","concept":"숲속 프라이빗 핀란드 사우나. 테라스(전기 히노끼)·코트야드(장작 히노끼) 방 하나를 일행이 2시간 30분 통째로 사용. 70톤 규모 현무암 노천 냉수탕과 전용 외기욕 데크, 호텔식 어메니티","price":"테라스 평일 198,000원·주말 248,000원(기본 3인, 4인까지) / 코트야드 평일 318,000원·주말 368,000원(1~4인 동일)","tips":"가격은 방 하나 총액(1인당 아님). 만 18세 이상, 수영복 필수, 음주자 입장 불가. Fever 예약, 이용 48시간 전까지 전액 환불. 12월 주말은 조기 매진. 원하는 시간대를 일찍 잡는 편이 안전","instagram":"공식 인스타 미확인 (Fever 예약)","sourceText":"Fever 예약 화면(2026.12.15) / BONBLE / citytourbus 정리","verifiedAt":"2026.12","links":[{"label":"Fever 사우나 고온","url":"https://feverup.com/m/637976"},{"label":"BONBLE 스팟 정리","url":"https://www.bonbleseoul.com/ko/spot/sauna-goon-7bf9a"},{"label":"가격·루틴 정리(2026.12.15)","url":"https://cardandkey.com/column/sauna-gohon-2h30m-routine/"}],"tagline":"숲속 프라이빗 핀란드 사우나 · 방 하나를 일행이 2시간 30분 통째로","priceShort":"테라스 평일 198,000원~ (방 하나 총액)","priceMin":198000,"conceptGroup":"private","chips":["all","private","seoul"],"searchText":"사우나 고온 경기 용인시 프라이빗 사우나 경기 용인시 수지구 고기로 687-14 (고기동) 숲속 프라이빗 핀란드 사우나. 테라스(전기 히노끼)·코트야드(장작 히노끼) 방 하나를 일행이 2시간 30분 통째로 사용. 70톤 규모 현무암 노천 냉수탕과 전용 외기욕 데크, 호텔식 어메니티 테라스 평일 198,000원·주말 248,000원(기본 3인, 4인까지) / 코트야드 평일 318,000원·주말 368,000원(1~4인 동일) 테라스 평일 198,000원~ (방 하나 총액) 가격은 방 하나 총액(1인당 아님). 만 18세 이상, 수영복 필수, 음주자 입장 불가. fever 예약, 이용 48시간 전까지 전액 환불. 12월 주말은 조기 매진. 원하는 시간대를 일찍 잡는 편이 안전 공식 인스타 미확인 (fever 예약) fever 예약 화면(2026.12.15) / bonble / citytourbus 정리 숲속 프라이빗 핀란드 사우나 · 방 하나를 일행이 2시간 30분 통째로"},{"id":7,"name":"런포트 마포","category":"콘트라스트 사우나","region":"서울 마포구","address":"서울 마포구 토정로 282 버핏클럽하우스 3층","concept":"국내 최초 '러너를 위한 콘트라스트 사우나'. VIBE 85℃·FOCUS 95℃ 사우나, 실내 5~8℃·야외 2~5℃ 아이스배스, 루프톱에서 한강 조망. 한강 러닝 후 회복 루틴으로 2030 사이 확산","price":"1일권 39,000원(사우나 80분+짐·샤워, 사우나복 대여 포함) / 15일 체험권 69,900원","tips":"평일 06:00~24:00(사우나 23시), 주말·공휴일 08:00~21:00(사우나 20시), 매월 4째주 일요일 휴무. 아이스배스 1~3분(최대 5분). 수영복 또는 스포츠 브라·반바지. 1층 데스크에서 결제","instagram":"@runport.official","sourceText":"runport 공식 체험권 안내 / 영문 이용 가이드","verifiedAt":"2026.12","links":[{"label":"runport 체험권","url":"https://www.runport.kr/first-timer"},{"label":"영문 이용 가이드(2026.12)","url":"https://service.butfit.io/lead/travel/sauna-ice-bath-seoul.html"},{"label":"에스콰이어 웰니스 공간 5","url":"https://www.esquirekorea.co.kr/article/1914340"}],"tagline":"'러너를 위한 콘트라스트 사우나' · 루프톱에서 한강 조망","priceShort":"1일권 39,000원","priceMin":39000,"conceptGroup":"wellness","chips":["all","wellness","seoul"],"searchText":"런포트 마포 서울 마포구 콘트라스트 사우나 서울 마포구 토정로 282 버핏클럽하우스 3층 국내 최초 '러너를 위한 콘트라스트 사우나'. vibe 85℃·focus 95℃ 사우나, 실내 5~8℃·야외 2~5℃ 아이스배스, 루프톱에서 한강 조망. 한강 러닝 후 회복 루틴으로 2030 사이 확산 1일권 39,000원(사우나 80분+짐·샤워, 사우나복 대여 포함) / 15일 체험권 69,900원 1일권 39,000원 평일 06:00~24:00(사우나 23시), 주말·공휴일 08:00~21:00(사우나 20시), 매월 4째주 일요일 휴무. 아이스배스 1~3분(최대 5분). 수영복 또는 스포츠 브라·반바지. 1층 데스크에서 결제 @runport.official runport 공식 체험권 안내 / 영문 이용 가이드 '러너를 위한 콘트라스트 사우나' · 루프톱에서 한강 조망"},{"id":8,"name":"니드 스튜디오 NID STUDIO","category":"웰니스 클럽","region":"서울 강남구","address":"서울 강남구 학동로5길 16 (논현동)","concept":"제니·전소미·미야오 가원의 트레이너 한지은 코치가 연 프라이빗 웰니스 공간. 50명 한정 회원제로 건식·습식·적외선 사우나, 콜드 플런지, 맞춤 트레이닝, 두피·바디 트리트먼트를 한곳에서. 2026.11 제니·수지 투샷으로 최대 화제","price":"가격 미확인 (회원권·이용료 외부 비공개)","tips":"회원제 중심. 방문·상담은 인스타 DM 또는 유선 문의. 트레이닝과 회복을 한 번에 하려는 셀럽·강남 직장인 수요가 많음","instagram":"@nidstudio.official","sourceText":"문화일보(2026.11.30) / 보그코리아 / 에스콰이어","verifiedAt":"2026.12","links":[{"label":"문화일보","url":"https://www.munhwa.com/article/11634966"},{"label":"보그코리아","url":"https://www.vogue.co.kr/2026/11/30/%ec%a0%9c%eb%8b%88%ec%99%80-%ec%88%98%ec%a7%80%ea%b0%80-%ed%91%b9-%eb%b9%a0%ec%a7%84-%ed%94%84%eb%9d%bc%ec%9d%b4%eb%b9%97-%ec%9b%b0%eb%8b%88%ec%8a%a4-%ea%b3%b5%ea%b0%84/"},{"label":"에스콰이어","url":"https://www.esquirekorea.co.kr/article/1914340"}],"tagline":"한지은 코치가 연 50명 한정 회원제 프라이빗 웰니스 공간","priceShort":"가격 미확인","priceMin":null,"conceptGroup":"wellness","chips":["all","wellness","seoul"],"searchText":"니드 스튜디오 nid studio 서울 강남구 웰니스 클럽 서울 강남구 학동로5길 16 (논현동) 제니·전소미·미야오 가원의 트레이너 한지은 코치가 연 프라이빗 웰니스 공간. 50명 한정 회원제로 건식·습식·적외선 사우나, 콜드 플런지, 맞춤 트레이닝, 두피·바디 트리트먼트를 한곳에서. 2026.11 제니·수지 투샷으로 최대 화제 가격 미확인 (회원권·이용료 외부 비공개) 가격 미확인 회원제 중심. 방문·상담은 인스타 dm 또는 유선 문의. 트레이닝과 회복을 한 번에 하려는 셀럽·강남 직장인 수요가 많음 @nidstudio.official 문화일보(2026.11.30) / 보그코리아 / 에스콰이어 한지은 코치가 연 50명 한정 회원제 프라이빗 웰니스 공간"},{"id":9,"name":"더 디코드 the decode","category":"웰니스 클럽","region":"서울 강남구","address":"서울 강남구 압구정로46길 5-2","concept":"운동·회복·커뮤니티를 결합한 소셜 웰니스 클럽. 하이록스 기반 트레이닝과 웨이트·요가·바레 클래스 후 우드 사우나와 콜드 플런지로 회복. 같은 관심사 사람들과 루틴을 나누는 콘셉트","price":"가격 미확인 (클래스·멤버십 별도)","tips":"클래스 예약 후 사우나 이용. 압구정역 인근. 운동복·수영복 지참 여부는 예약 시 확인","instagram":"@thedecode.kr","sourceText":"에스콰이어 코리아(2026.12.4)","verifiedAt":"2026.12","links":[{"label":"에스콰이어 웰니스 공간 5","url":"https://www.esquirekorea.co.kr/article/1914340"}],"tagline":"운동·회복·커뮤니티를 결합한 소셜 웰니스 클럽","priceShort":"가격 미확인","priceMin":null,"conceptGroup":"wellness","chips":["all","wellness","seoul"],"searchText":"더 디코드 the decode 서울 강남구 웰니스 클럽 서울 강남구 압구정로46길 5-2 운동·회복·커뮤니티를 결합한 소셜 웰니스 클럽. 하이록스 기반 트레이닝과 웨이트·요가·바레 클래스 후 우드 사우나와 콜드 플런지로 회복. 같은 관심사 사람들과 루틴을 나누는 콘셉트 가격 미확인 (클래스·멤버십 별도) 가격 미확인 클래스 예약 후 사우나 이용. 압구정역 인근. 운동복·수영복 지참 여부는 예약 시 확인 @thedecode.kr 에스콰이어 코리아(2026.12.4) 운동·회복·커뮤니티를 결합한 소셜 웰니스 클럽"},{"id":10,"name":"하이디하우스 HEIDIHAUS","category":"웰니스 리조트","region":"서울 서초구","address":"서울 서초구 성촌4길 11 (우면동)","concept":"3,500평 규모 웰니스 리조트. 지하 1,000m 암반수를 쓰는 유러피안 스파 12가지 테마 욕탕과 5가지 테마 사우나, 노천탕·테라스·라이브러리 라운지. '도심 속 리조트' 콘셉트로 인스타에서 꾸준히 언급","price":"1일 스파 80,000원(비회원, 스파+수영장+목욕탕) / 연회비 550만~750만원","tips":"스파 06:30~21:30, 매월 2·4째 수요일 휴무, 만 16~65세. 남녀 혼탕이라 수영복 필수(수영모는 수영장만). 예약·상담","instagram":"@heidihaus.official","sourceText":"하이디하우스 공식 FAQ·스파 안내 / 에스콰이어","verifiedAt":"2026.12","links":[{"label":"하이디하우스 FAQ","url":"https://heidi-haus.com/bbs/board.php?bo_table=faq"},{"label":"하이디하우스 스파","url":"https://heidi-haus.com/spa.php"},{"label":"에스콰이어 웰니스 공간 5","url":"https://www.esquirekorea.co.kr/article/1914340"}],"tagline":"3,500평 규모 '도심 속 리조트' 웰니스 리조트","priceShort":"1일 스파 80,000원(비회원)","priceMin":80000,"conceptGroup":"wellness","chips":["all","wellness","seoul"],"searchText":"하이디하우스 heidihaus 서울 서초구 웰니스 리조트 서울 서초구 성촌4길 11 (우면동) 3,500평 규모 웰니스 리조트. 지하 1,000m 암반수를 쓰는 유러피안 스파 12가지 테마 욕탕과 5가지 테마 사우나, 노천탕·테라스·라이브러리 라운지. '도심 속 리조트' 콘셉트로 인스타에서 꾸준히 언급 1일 스파 80,000원(비회원, 스파+수영장+목욕탕) / 연회비 550만~750만원 1일 스파 80,000원(비회원) 스파 06:30~21:30, 매월 2·4째 수요일 휴무, 만 16~65세. 남녀 혼탕이라 수영복 필수(수영모는 수영장만). 예약·상담 @heidihaus.official 하이디하우스 공식 faq·스파 안내 / 에스콰이어 3,500평 규모 '도심 속 리조트' 웰니스 리조트"},{"id":11,"name":"웰페리온","category":"웰니스 클럽","region":"서울 용산구","address":"서울 용산구 서빙고로 413 101동 지하1층 (한남동)","concept":"약 3,000평 프리미엄 스포츠클럽. 360평 사우나에 자쿠지와 히노끼 건식·습식 사우나, 25m 실내 수영장, 스파·헤어살롱·네일·바버까지. 한남동 '운동+그루밍+휴식' 원스톱 공간","price":"가격 미확인 (멤버십 중심)","tips":"한남대교 남단. 사우나·수영장·스파 모두 회원 및 동반 기준으로 운영. 방문 상담 후 이용","instagram":"@wellperion","sourceText":"에스콰이어 코리아(2026.12.4)","verifiedAt":"2026.12","links":[{"label":"에스콰이어 웰니스 공간 5","url":"https://www.esquirekorea.co.kr/article/1914340"}],"tagline":"약 3,000평 프리미엄 스포츠클럽 · 360평 사우나와 25m 수영장","priceShort":"가격 미확인","priceMin":null,"conceptGroup":"wellness","chips":["all","wellness","seoul"],"searchText":"웰페리온 서울 용산구 웰니스 클럽 서울 용산구 서빙고로 413 101동 지하1층 (한남동) 약 3,000평 프리미엄 스포츠클럽. 360평 사우나에 자쿠지와 히노끼 건식·습식 사우나, 25m 실내 수영장, 스파·헤어살롱·네일·바버까지. 한남동 '운동+그루밍+휴식' 원스톱 공간 가격 미확인 (멤버십 중심) 가격 미확인 한남대교 남단. 사우나·수영장·스파 모두 회원 및 동반 기준으로 운영. 방문 상담 후 이용 @wellperion 에스콰이어 코리아(2026.12.4) 약 3,000평 프리미엄 스포츠클럽 · 360평 사우나와 25m 수영장"},{"id":12,"name":"클럽케이서울","category":"찜질방","region":"서울 강남구","address":"서울 강남구 선릉로 524 대림아크로텔 지하1·2층","concept":"선릉역 8번 출구 2분, 24시간 연중무휴. '찜질방보다 복합문화공간'이라는 갤러리급 인테리어와 포토존, 북카페, 헬스·골프까지 붙어 있어 직장인·외국인 모두에게 인기. 스레드 공식 계정 마케팅이 활발","price":"사우나 13,000원(5시간) / 찜질+사우나 평일 17,000원·주말 19,000원(12시간) / 24시간 30,000원","tips":"씻고 땀만 낼 땐 사우나 티켓, 찜질방까지 쓰면 찜질 티켓. 수건 추가 500원. 주차 6시간 무료. 찜질복 포함","instagram":"@clubkseoul.official","sourceText":"클럽케이 공식 / 피서 블로그(2026.11) / 다이닝코드 요금표","verifiedAt":"2026.12","links":[{"label":"클럽케이 공식","url":"http://www.clubkseoul.com/sauna/"},{"label":"피서 '강남 사우나'","url":"https://blog.peacer.co.kr/gangnam-sauna"},{"label":"다이닝코드 메뉴·요금","url":"https://www.diningcode.com/profile.php?rid=1xhzUZu3ogCv"}],"tagline":"선릉역 8번 출구 2분, 24시간 연중무휴 '찜질방보다 복합문화공간'","priceShort":"사우나 13,000원~","priceMin":13000,"conceptGroup":"budget","chips":["all","budget","seoul"],"searchText":"클럽케이서울 서울 강남구 찜질방 서울 강남구 선릉로 524 대림아크로텔 지하1·2층 선릉역 8번 출구 2분, 24시간 연중무휴. '찜질방보다 복합문화공간'이라는 갤러리급 인테리어와 포토존, 북카페, 헬스·골프까지 붙어 있어 직장인·외국인 모두에게 인기. 스레드 공식 계정 마케팅이 활발 사우나 13,000원(5시간) / 찜질+사우나 평일 17,000원·주말 19,000원(12시간) / 24시간 30,000원 사우나 13,000원~ 씻고 땀만 낼 땐 사우나 티켓, 찜질방까지 쓰면 찜질 티켓. 수건 추가 500원. 주차 6시간 무료. 찜질복 포함 @clubkseoul.official 클럽케이 공식 / 피서 블로그(2026.11) / 다이닝코드 요금표 선릉역 8번 출구 2분, 24시간 연중무휴 '찜질방보다 복합문화공간'"},{"id":13,"name":"스파렉스 굿모닝시티","category":"찜질방","region":"서울 중구","address":"서울 중구 장충단로 247 굿모닝시티 지하3층","concept":"DDP 맞은편, 나무 서까래의 한옥풍 인테리어로 유명한 24시간 찜질방. 재래식 한증막과 원기회복탕, 24시간 푸드코트. 외국인 관광객 입소문 1순위로 '한국 찜질방 체험' 코스에 단골","price":"주간 14,000원 / 야간 16,000원(20시 기준, 찜질복 포함) / 짐 보관 20,000원","tips":"동대문역사문화공원역 지하 연결(비 와도 젖지 않음). 심야 01~03시 청소로 세신 불가. 22~05시 19세 이하 보호자 동반 필요","instagram":"공식 인스타 미확인","sourceText":"LG유플러스 블로그(2026.11) / 스토리브이 요금비교 / hantang","verifiedAt":"2026.12","links":[{"label":"LG유플러스 찜질방 가이드","url":"https://www.lguplus.com/korea-sim/kor/pc/support/blog/korea_jjimjilbang_guide"},{"label":"스토리브이 24시 요금비교","url":"https://story-v.com/entry/seoul-24h-jjimjilbang/"},{"label":"hantang 요금·규정","url":"https://hantang.kr/ko/baths/p/sparex-dongdaemun/"}],"tagline":"DDP 맞은편 한옥풍 인테리어 24시간 찜질방","priceShort":"주간 14,000원~","priceMin":14000,"conceptGroup":"budget","chips":["all","budget","seoul"],"searchText":"스파렉스 굿모닝시티 서울 중구 찜질방 서울 중구 장충단로 247 굿모닝시티 지하3층 ddp 맞은편, 나무 서까래의 한옥풍 인테리어로 유명한 24시간 찜질방. 재래식 한증막과 원기회복탕, 24시간 푸드코트. 외국인 관광객 입소문 1순위로 '한국 찜질방 체험' 코스에 단골 주간 14,000원 / 야간 16,000원(20시 기준, 찜질복 포함) / 짐 보관 20,000원 주간 14,000원~ 동대문역사문화공원역 지하 연결(비 와도 젖지 않음). 심야 01~03시 청소로 세신 불가. 22~05시 19세 이하 보호자 동반 필요 공식 인스타 미확인 lg유플러스 블로그(2026.11) / 스토리브이 요금비교 / hantang ddp 맞은편 한옥풍 인테리어 24시간 찜질방"},{"id":14,"name":"스파렉스 동묘점","category":"찜질방","region":"서울 종로구","address":"서울 종로구 지봉로 19 (동묘앞역 6번 출구 앞)","concept":"2024년 7월 문을 연 스파렉스 신규 지점. 24시간 운영하는 대형 사우나·찜질방으로 동묘앞역 바로 앞. 젊은 층이 많은 동묘·신당 상권에서 '심야 찜질' 스팟으로 언급","price":"약 10,000~16,000원 (판매 채널·시간대별 상이, 현장 확인)","tips":"동묘앞역 6번 출구 바로 앞. 야간 요금 적용 시간과 입장 후 이용 가능 시간을 입구에서 확인","instagram":"공식 인스타 미확인","sourceText":"스토리브이(2026.11) / Korea Field Guide(2026.11)","verifiedAt":"2026.12","links":[{"label":"스토리브이 24시 요금비교","url":"https://story-v.com/entry/seoul-24h-jjimjilbang/"},{"label":"Korea Field Guide","url":"https://koreafieldguide.com/jjimjilbang-korean-spa-guide/"}],"tagline":"2024년 7월 문을 연 24시간 대형 사우나·찜질방 · 동묘앞역 바로 앞","priceShort":"약 10,000~16,000원","priceMin":10000,"conceptGroup":"budget","chips":["all","budget","seoul"],"searchText":"스파렉스 동묘점 서울 종로구 찜질방 서울 종로구 지봉로 19 (동묘앞역 6번 출구 앞) 2024년 7월 문을 연 스파렉스 신규 지점. 24시간 운영하는 대형 사우나·찜질방으로 동묘앞역 바로 앞. 젊은 층이 많은 동묘·신당 상권에서 '심야 찜질' 스팟으로 언급 약 10,000~16,000원 (판매 채널·시간대별 상이, 현장 확인) 약 10,000~16,000원 동묘앞역 6번 출구 바로 앞. 야간 요금 적용 시간과 입장 후 이용 가능 시간을 입구에서 확인 공식 인스타 미확인 스토리브이(2026.11) / korea field guide(2026.11) 2024년 7월 문을 연 24시간 대형 사우나·찜질방 · 동묘앞역 바로 앞"},{"id":15,"name":"아쿠아필드 하남","category":"찜질스파","region":"경기 하남시","address":"경기 하남시 미사대로 750 스타필드 하남 3층","concept":"스타필드 안 찜질스파+워터파크. 옥상 인피니티풀이 하늘로 이어지는 사진으로 SNS를 점령한 대표 '사진 맛집' 스파. 고창 황토·횡성 참숯 등 8가지 테마 찜질스파, 유수풀·보텍스풀","price":"찜질스파 26,000원 / 워터파크 48,000원 / 멀티패스 58,000원 (대인)","tips":"찜질스파 09:00~22:00, 최대 6시간(멀티 9시간), 초과 1시간 5,000원. 겨울엔 야외 1Bay+트윈 자쿠지만 운영. 표 받고 20분 내 신발장 사용","instagram":"공식 인스타 미확인","sourceText":"스타필드 공식 요금표 / 하니서울 비교(2026.11)","verifiedAt":"2026.12","links":[{"label":"스타필드 하남 아쿠아필드","url":"https://www.starfield.co.kr/hanam/entertainment/aquafield.do"},{"label":"하니서울 아쿠아필드 정리","url":"https://www.haniseoul.com/ko/travels/korea/aquafield-hanam-goyang-spa-tickets-starfield"}],"tagline":"스타필드 안 찜질스파+워터파크 · 옥상 인피니티풀","priceShort":"찜질스파 26,000원~","priceMin":26000,"conceptGroup":"budget","chips":["all","budget","seoul"],"searchText":"아쿠아필드 하남 경기 하남시 찜질스파 경기 하남시 미사대로 750 스타필드 하남 3층 스타필드 안 찜질스파+워터파크. 옥상 인피니티풀이 하늘로 이어지는 사진으로 sns를 점령한 대표 '사진 맛집' 스파. 고창 황토·횡성 참숯 등 8가지 테마 찜질스파, 유수풀·보텍스풀 찜질스파 26,000원 / 워터파크 48,000원 / 멀티패스 58,000원 (대인) 찜질스파 26,000원~ 찜질스파 09:00~22:00, 최대 6시간(멀티 9시간), 초과 1시간 5,000원. 겨울엔 야외 1bay+트윈 자쿠지만 운영. 표 받고 20분 내 신발장 사용 공식 인스타 미확인 스타필드 공식 요금표 / 하니서울 비교(2026.11) 스타필드 안 찜질스파+워터파크 · 옥상 인피니티풀"},{"id":16,"name":"아쿠아필드 고양","category":"찜질스파","region":"경기 고양시","address":"경기 고양시 덕양구 고양대로 1955 스타필드 고양 4층","concept":"4층 찜질스파+5층 루프탑풀 구조. 북한산을 바라보는 루프탑풀과 뽀로로 키즈풀, 국내 최대 규모 바이탈리티풀. 3호선 삼송역에서 걸어갈 수 있어 서울 서북권 '주말 스파'로 인기","price":"찜질스파 26,000원 / 워터파크 48,000원 / 멀티패스 58,000원 (대인)","tips":"찜질스파 10:00~22:00. 10/12부터 겨울 시즌으로 야외 루프탑풀 미운영. 실내 워터파크 10:00~19:00. 삼송역 3번 출구 도보 10~15분","instagram":"공식 인스타 미확인","sourceText":"스타필드 공식 요금표 / 네이버 플레이스","verifiedAt":"2026.12","links":[{"label":"스타필드 고양 아쿠아필드","url":"https://www.starfield.co.kr/goyang/entertainment/aquafield.do"},{"label":"네이버 플레이스","url":"https://m.place.naver.com/place/1555184750/home"}],"tagline":"4층 찜질스파+5층 루프탑풀 구조 · 북한산을 바라보는 루프탑풀","priceShort":"찜질스파 26,000원~","priceMin":26000,"conceptGroup":"budget","chips":["all","budget","seoul"],"searchText":"아쿠아필드 고양 경기 고양시 찜질스파 경기 고양시 덕양구 고양대로 1955 스타필드 고양 4층 4층 찜질스파+5층 루프탑풀 구조. 북한산을 바라보는 루프탑풀과 뽀로로 키즈풀, 국내 최대 규모 바이탈리티풀. 3호선 삼송역에서 걸어갈 수 있어 서울 서북권 '주말 스파'로 인기 찜질스파 26,000원 / 워터파크 48,000원 / 멀티패스 58,000원 (대인) 찜질스파 26,000원~ 찜질스파 10:00~22:00. 10/12부터 겨울 시즌으로 야외 루프탑풀 미운영. 실내 워터파크 10:00~19:00. 삼송역 3번 출구 도보 10~15분 공식 인스타 미확인 스타필드 공식 요금표 / 네이버 플레이스 4층 찜질스파+5층 루프탑풀 구조 · 북한산을 바라보는 루프탑풀"},{"id":17,"name":"블루오션 웰니스 스파","category":"온천·스파","region":"인천 영종구","address":"인천 영종구 자연대로 7 2층 201호","concept":"영종도 블루오션 호텔 내 1,000평 오션뷰·파크뷰 스파. 접착제 없이 100% 고창 황토만 쌓아 올린 90℃ 불가마(국내 최대급), 핀란드 사우나, 야외 풋스파. '뷰 맛집 신상 찜질방'으로 2026년 SNS 화제","price":"성인 15,000원 + 찜질복 3,000원 / 야간(23~05시) 15,000→9,000원 / 호텔 투숙객 최대 30% 할인","tips":"24시간(화 23:00~수 07:00 정비). 주간 6시간·야간 8시간, 초과 1시간 1,000원. 스파 전용 야외주차장 주간 6시간·야간 8시간 무료. 인천공항↔호텔 순환버스 이용 가능","instagram":"@blue_ocean_wellness_spa","sourceText":"블루오션호텔 공식 / 인천투어 / 주차·요금 정리(2026.12)","verifiedAt":"2026.12","links":[{"label":"블루오션 호텔 시설","url":"https://www.blueoceanhotel.co.kr/facilities/4"},{"label":"인천투어 소개","url":"https://itour.incheon.go.kr/ssst/ssst/detail.do?cotId=ITD26031915385633445"},{"label":"주차·요금 정리","url":"https://brunch.co.kr/@ddanabojago/1326"}],"tagline":"영종도 블루오션 호텔 내 1,000평 오션뷰·파크뷰 스파","priceShort":"성인 15,000원 (+찜질복 3,000원)","priceMin":15000,"conceptGroup":"onsen","chips":["all","onsen","seoul"],"searchText":"블루오션 웰니스 스파 인천 영종구 온천·스파 인천 영종구 자연대로 7 2층 201호 영종도 블루오션 호텔 내 1,000평 오션뷰·파크뷰 스파. 접착제 없이 100% 고창 황토만 쌓아 올린 90℃ 불가마(국내 최대급), 핀란드 사우나, 야외 풋스파. '뷰 맛집 신상 찜질방'으로 2026년 sns 화제 성인 15,000원 + 찜질복 3,000원 / 야간(23~05시) 15,000→9,000원 / 호텔 투숙객 최대 30% 할인 성인 15,000원 (+찜질복 3,000원) 24시간(화 23:00~수 07:00 정비). 주간 6시간·야간 8시간, 초과 1시간 1,000원. 스파 전용 야외주차장 주간 6시간·야간 8시간 무료. 인천공항↔호텔 순환버스 이용 가능 @blue_ocean_wellness_spa 블루오션호텔 공식 / 인천투어 / 주차·요금 정리(2026.12) 영종도 블루오션 호텔 내 1,000평 오션뷰·파크뷰 스파"},{"id":18,"name":"키위스파랜드","category":"찜질방","region":"인천 계양구","address":"인천 계양구 아나지로 306 가동 3~5층","concept":"2,500평 초대형 찜질방. 황토·편백·아이스·고온·중온방과 야외 눈꽃정원, 베이커리 카페·푸드코트·키즈존·북카페까지. '인천 초대형 찜질방'으로 SNS에서 화제가 된 가족형 스팟","price":"성인 평일 11,000원·주말 12,000원 + 찜질복 2,000~3,000원","tips":"24시간, 12시간 기준(초과 1시간 1,000원). 가족실 2시간 3,000원, 안마의자 20분 3,000원. 주말·공휴일은 오전 10시 전 예약 권장. 주차 주간 5시간 무료","instagram":"공식 인스타 미확인","sourceText":"인천 찜질방 후기(2025.03) — 요금 변동 가능","verifiedAt":"2025.03","links":[{"label":"키위스파랜드 후기","url":"https://bravomidlife.tistory.com/entry/%EC%9A%94%EC%A6%98-%EB%82%9C%EB%A6%AC-%EB%82%9C-%EC%9D%B8%EC%B2%9C-%EC%B4%88%EB%8C%80%ED%98%95-%EC%B0%9C%EC%A7%88%EB%B0%A9-%ED%82%A4%EC%9C%84%EC%8A%A4%ED%8C%8C%EB%9E%9C%EB%93%9C-%EC%A7%84%EC%A7%9C-%EA%B0%88%EB%A7%8C%ED%95%A0%EA%B9%8C"}],"tagline":"2,500평 초대형 찜질방 · 황토·편백·아이스·고온·중온방","priceShort":"평일 11,000원~","priceMin":11000,"conceptGroup":"budget","chips":["all","budget","seoul"],"searchText":"키위스파랜드 인천 계양구 찜질방 인천 계양구 아나지로 306 가동 3~5층 2,500평 초대형 찜질방. 황토·편백·아이스·고온·중온방과 야외 눈꽃정원, 베이커리 카페·푸드코트·키즈존·북카페까지. '인천 초대형 찜질방'으로 sns에서 화제가 된 가족형 스팟 성인 평일 11,000원·주말 12,000원 + 찜질복 2,000~3,000원 평일 11,000원~ 24시간, 12시간 기준(초과 1시간 1,000원). 가족실 2시간 3,000원, 안마의자 20분 3,000원. 주말·공휴일은 오전 10시 전 예약 권장. 주차 주간 5시간 무료 공식 인스타 미확인 인천 찜질방 후기(2025.03) — 요금 변동 가능 2,500평 초대형 찜질방 · 황토·편백·아이스·고온·중온방"},{"id":19,"name":"홍대24시불가마사우나","category":"찜질방","region":"서울 서대문구","address":"서울 서대문구 신촌로 1 쓰리알유시티 상가 지하2층","concept":"홍대입구역 4번 출구 바로 앞 24시간 불가마 사우나. 핀란드 사우나 51℃, 황토방, 약 100℃ 불가마, 아이스방 구성. 캐리어 무료 보관으로 홍대 여행자·야간 이용자에게 입소문","price":"평일 10,000원 / 평일 야간 13,000원 / 주말 12,000원 / 주말 야간 15,000원 + 찜질복 2,000원","tips":"찜질방 이용 시 주차 2시간 무료, 캐리어 2시간 무료 보관(이후 2,000~3,000원). 불가마는 휴대폰 반입 금지·도포 착용. 여성·남성 전용 수면실 별도","instagram":"공식 인스타 미확인","sourceText":"네이버 블로그 후기(2025.09)","verifiedAt":"2025.09","links":[{"label":"홍대24시불가마사우나 후기","url":"https://m.blog.naver.com/yhr951222/224026799303"}],"tagline":"홍대입구역 4번 출구 앞 24시간 불가마 사우나","priceShort":"평일 10,000원~","priceMin":10000,"conceptGroup":"budget","chips":["all","budget","seoul"],"searchText":"홍대24시불가마사우나 서울 서대문구 찜질방 서울 서대문구 신촌로 1 쓰리알유시티 상가 지하2층 홍대입구역 4번 출구 바로 앞 24시간 불가마 사우나. 핀란드 사우나 51℃, 황토방, 약 100℃ 불가마, 아이스방 구성. 캐리어 무료 보관으로 홍대 여행자·야간 이용자에게 입소문 평일 10,000원 / 평일 야간 13,000원 / 주말 12,000원 / 주말 야간 15,000원 + 찜질복 2,000원 평일 10,000원~ 찜질방 이용 시 주차 2시간 무료, 캐리어 2시간 무료 보관(이후 2,000~3,000원). 불가마는 휴대폰 반입 금지·도포 착용. 여성·남성 전용 수면실 별도 공식 인스타 미확인 네이버 블로그 후기(2025.09) 홍대입구역 4번 출구 앞 24시간 불가마 사우나"},{"id":20,"name":"실로암사우나","category":"사우나(목욕탕)","region":"서울 광진구","address":"서울 광진구 용마산로 171 (중곡역 도보 5분)","concept":"'목욕 전성기' 감성을 간직한 대형 동네 사우나. 진짜 소금으로 마사지하는 소금사우나가 시그니처, 탕 6개+사우나 3개. 목욕 덕후 계정들이 단골로 꼽으며 스레드에서 꾸준히 회자","price":"11,000원 / 세신 28,000원부터","tips":"05:00~22:00 연중무휴. 주차 3시간 무료(카운터 요청). 수건 자율 사용(2장 매너). 드라이기 200원. 평일 저녁은 한적해 프라이빗하게 이용 가능","instagram":"스레드 @bath.diary · @bagcorong43","sourceText":"스레드 목욕 일기(2026.9·12)","verifiedAt":"2026.12","links":[{"label":"스레드 @bath.diary 실로암 기록","url":"https://www.threads.com/@bath.diary"},{"label":"스레드 @bagcorong43 후기","url":"https://www.threads.com/@bagcorong43"}],"tagline":"'목욕 전성기' 감성의 대형 동네 사우나 · 진짜 소금 소금사우나가 시그니처","priceShort":"11,000원","priceMin":11000,"conceptGroup":"budget","chips":["all","budget","seoul"],"searchText":"실로암사우나 서울 광진구 사우나(목욕탕) 서울 광진구 용마산로 171 (중곡역 도보 5분) '목욕 전성기' 감성을 간직한 대형 동네 사우나. 진짜 소금으로 마사지하는 소금사우나가 시그니처, 탕 6개+사우나 3개. 목욕 덕후 계정들이 단골로 꼽으며 스레드에서 꾸준히 회자 11,000원 / 세신 28,000원부터 11,000원 05:00~22:00 연중무휴. 주차 3시간 무료(카운터 요청). 수건 자율 사용(2장 매너). 드라이기 200원. 평일 저녁은 한적해 프라이빗하게 이용 가능 스레드 @bath.diary · @bagcorong43 스레드 목욕 일기(2026.9·12) '목욕 전성기' 감성의 대형 동네 사우나 · 진짜 소금 소금사우나가 시그니처"},{"id":21,"name":"은하수쑥사우나","category":"사우나(목욕탕)","region":"서울 은평구","address":"서울 은평구 역촌동 50-24 (구산역 도보 12분)","concept":"오래된 동네 사우나지만 관리가 좋고 쑥 향이 진한 쑥탕이 인기. 황토 건식 71℃·자수정 습식 47℃, 내기욕 가능한 황토방이 여러 곳. 목욕 마니아 스레드에서 '숨은 보석'으로 소개","price":"목욕 10,000원 / 세신 25,000원부터","tips":"탈의실에서 한 층 올라가는 독특한 구조. 표기 온도보다 체감 온도가 높음. 건물 지하 무료 주차 8대(진출입로 매우 협소) — 대중교통 권장","instagram":"스레드 @bagcorong43","sourceText":"스레드 후기(2026.12.6)","verifiedAt":"2026.12","links":[{"label":"스레드 @bagcorong43 은하수 후기","url":"https://www.threads.com/@bagcorong43"}],"tagline":"쑥 향이 진한 쑥탕이 인기인 동네 사우나","priceShort":"목욕 10,000원","priceMin":10000,"conceptGroup":"budget","chips":["all","budget","seoul"],"searchText":"은하수쑥사우나 서울 은평구 사우나(목욕탕) 서울 은평구 역촌동 50-24 (구산역 도보 12분) 오래된 동네 사우나지만 관리가 좋고 쑥 향이 진한 쑥탕이 인기. 황토 건식 71℃·자수정 습식 47℃, 내기욕 가능한 황토방이 여러 곳. 목욕 마니아 스레드에서 '숨은 보석'으로 소개 목욕 10,000원 / 세신 25,000원부터 목욕 10,000원 탈의실에서 한 층 올라가는 독특한 구조. 표기 온도보다 체감 온도가 높음. 건물 지하 무료 주차 8대(진출입로 매우 협소) — 대중교통 권장 스레드 @bagcorong43 스레드 후기(2026.12.6) 쑥 향이 진한 쑥탕이 인기인 동네 사우나"},{"id":22,"name":"프리마 스파","category":"호텔 사우나","region":"서울 강남구","address":"서울 강남구 도산대로102길 10 (호텔 프리마)","concept":"청담동 5개 층 약 900평 대형 스파. 남성 사우나 노천 구역에 히노끼탕·온탕·냉탕, 건식 사우나 90℃ 후반. 강남 사우나 '2대장'으로 불리며 닥터사우나가 뽑은 강남 사우나 1위","price":"주간 28,000원 / 야간 35,000원 / 입욕+피트니스 41,000원 (입욕 10회권 280,000원)","tips":"24시간이나 여성 사우나는 24시 마감. 외부 주차장 공사로 발렛만 가능(기본 5,000원). 노천탕은 남성만 이용. 3층 마사지·스낵, M층 영화관·수면실","instagram":"스레드 @docsauna (강남 5곳 1위)","sourceText":"스레드 닥터사우나(2025.12) / 뉴스WA(2026.11)","verifiedAt":"2026.12","links":[{"label":"뉴스WA 프리마스파 취재","url":"https://www.news-wa.com/article/travel/tour-korea/2026/11/14/20261114500046"},{"label":"스레드 닥터사우나 강남 5곳","url":"https://www.threads.com/@docsauna/post/DSKFHd1k6nA/%ED%87%B4%EA%B7%BC-%ED%9B%84-%EC%B0%8C%EB%BF%8C%EB%91%A5%ED%95%9C-%EB%AA%B8%EC%9D%84-%EB%9C%A8%EA%B2%81%EA%B2%8C-%EB%85%B9%EC%97%AC-%EC%A4%84-%EA%B0%95%EB%82%A8%EC%9D%98-%EC%82%AC%EC%9A%B0%EB%82%98-5%EA%B3%B3%EC%9D%84-%EC%86%8C%EA%B0%9C%ED%95%A9%EB%8B%88%EB%8B%A4-%EC%B0%9C%EC%A7%88%EB%B0%A9%EC%9D%84-%EC%A0%9C%EC%99%B8%ED%95%98%EA%B3%A0-%EB%88%84%EA%B5%AC%EB%82%98-%ED%8E%B8%ED%95%98%EA%B2%8C-%EC%9D%B4%EC%9A%A9%ED%95%A0-%EC%88%98-%EC%9E%88%EB%8A%94-%EB%AA%A9%EC%9A%95%ED%83%95-%EC%82%AC%EC%9A%B0%EB%82%98%EC%8B%A4-%EA%B8%B0%EC%A4%80%EC%9C%BC%EB%A1%9C?hl=ko"}],"tagline":"청담동 5개 층 약 900평 대형 스파 · 강남 사우나 '2대장'","priceShort":"주간 28,000원~","priceMin":28000,"conceptGroup":"wellness","chips":["all","wellness","seoul"],"searchText":"프리마 스파 서울 강남구 호텔 사우나 서울 강남구 도산대로102길 10 (호텔 프리마) 청담동 5개 층 약 900평 대형 스파. 남성 사우나 노천 구역에 히노끼탕·온탕·냉탕, 건식 사우나 90℃ 후반. 강남 사우나 '2대장'으로 불리며 닥터사우나가 뽑은 강남 사우나 1위 주간 28,000원 / 야간 35,000원 / 입욕+피트니스 41,000원 (입욕 10회권 280,000원) 주간 28,000원~ 24시간이나 여성 사우나는 24시 마감. 외부 주차장 공사로 발렛만 가능(기본 5,000원). 노천탕은 남성만 이용. 3층 마사지·스낵, m층 영화관·수면실 스레드 @docsauna (강남 5곳 1위) 스레드 닥터사우나(2025.12) / 뉴스wa(2026.11) 청담동 5개 층 약 900평 대형 스파 · 강남 사우나 '2대장'"},{"id":23,"name":"오라카이 청계산 호텔 사우나","category":"호텔 사우나","region":"서울 서초구","address":"서울 서초구 청계산로9길 1-7 오라카이 청계산 호텔 지하1층","concept":"청계산입구역 1번 출구 앞 호텔 사우나. 넓고 깨끗한 라커(150개 이상)와 수면실, 이벤트탕(허브)까지 갖춰 등산 후 회복 코스로 SNS 입소문이 퍼진 곳","price":"성인 24,000원 / 소아 14,000원 / 20매 바우처 400,000원(장당 20,000원)","tips":"07:00~21:00(입장 20:30), 매월 2째 월요일 휴무. 8세 미만 입장 제한, 8~17세 보호자 동반. 주차 3시간. 세신 09~18시","instagram":"스레드 @docsauna (강남 5곳 3위)","sourceText":"네이버 블로그 후기(2026.3) / 닥터사우나","verifiedAt":"2026.12","links":[{"label":"오라카이 사우나 후기(2026.3)","url":"https://m.blog.naver.com/dr_hoya129/224207237245"},{"label":"스레드 닥터사우나 강남 5곳","url":"https://www.threads.com/@docsauna"}],"tagline":"청계산입구역 1번 출구 앞 호텔 사우나 · 등산 후 회복 코스","priceShort":"성인 24,000원","priceMin":24000,"conceptGroup":"wellness","chips":["all","wellness","seoul"],"searchText":"오라카이 청계산 호텔 사우나 서울 서초구 호텔 사우나 서울 서초구 청계산로9길 1-7 오라카이 청계산 호텔 지하1층 청계산입구역 1번 출구 앞 호텔 사우나. 넓고 깨끗한 라커(150개 이상)와 수면실, 이벤트탕(허브)까지 갖춰 등산 후 회복 코스로 sns 입소문이 퍼진 곳 성인 24,000원 / 소아 14,000원 / 20매 바우처 400,000원(장당 20,000원) 성인 24,000원 07:00~21:00(입장 20:30), 매월 2째 월요일 휴무. 8세 미만 입장 제한, 8~17세 보호자 동반. 주차 3시간. 세신 09~18시 스레드 @docsauna (강남 5곳 3위) 네이버 블로그 후기(2026.3) / 닥터사우나 청계산입구역 1번 출구 앞 호텔 사우나 · 등산 후 회복 코스"},{"id":24,"name":"더 메디스파","category":"호텔 사우나","region":"서울 서초구","address":"서울 서초구 강남대로107길 6 리버사이드호텔","concept":"강남 사우나 '2대장'의 한 축. 리버사이드호텔 두 개 층에서 목욕·찜질·식당·수면실이 한 번에 끝나는 구조로, 퇴근 후 혼자 가는 강남 직장인 단골","price":"가격 미확인 (현장·공식 확인 필요)","tips":"닥터사우나 '강남 사우나 5곳' 2위. 발렛 기본 5,000원. 라운지·마사지 이용 시 무료 주차 시간 연장","instagram":"스레드 @docsauna (강남 5곳 2위)","sourceText":"스레드 닥터사우나(2025.12)","verifiedAt":"2026.12","links":[{"label":"스레드 닥터사우나 강남 5곳","url":"https://www.threads.com/@docsauna"},{"label":"프리마스파 후기(비교 언급)","url":"https://m.blog.naver.com/n_tertainment/224422510207"}],"tagline":"리버사이드호텔 두 개 층 목욕·찜질·식당·수면실 · 강남 사우나 '2대장'","priceShort":"가격 미확인","priceMin":null,"conceptGroup":"wellness","chips":["all","wellness","seoul"],"searchText":"더 메디스파 서울 서초구 호텔 사우나 서울 서초구 강남대로107길 6 리버사이드호텔 강남 사우나 '2대장'의 한 축. 리버사이드호텔 두 개 층에서 목욕·찜질·식당·수면실이 한 번에 끝나는 구조로, 퇴근 후 혼자 가는 강남 직장인 단골 가격 미확인 (현장·공식 확인 필요) 가격 미확인 닥터사우나 '강남 사우나 5곳' 2위. 발렛 기본 5,000원. 라운지·마사지 이용 시 무료 주차 시간 연장 스레드 @docsauna (강남 5곳 2위) 스레드 닥터사우나(2025.12) 리버사이드호텔 두 개 층 목욕·찜질·식당·수면실 · 강남 사우나 '2대장'"},{"id":25,"name":"스파랜드 센텀시티","category":"온천·찜질방","region":"부산 해운대구","address":"부산 해운대구 센텀남대로 35 신세계백화점 센텀시티점 1층","concept":"신세계백화점 안 천연 온천 대욕장(탕 18개)과 테마 찜질방 13개. 쇼핑·식사와 묶는 부산 대표 실내 코스이자 비짓부산패스 무료 대상","price":"성인 26,000원 / 학생 21,000원 (찜질복 포함)","tips":"09:00~22:00(입장 21:00). 기본 4시간, 내부에서 1만원 이상 쓰면 6시간. 초과 1시간 5,000원. 초등학생부터 입장, 캐리어 보관함 있음","instagram":"공식 인스타 미확인","sourceText":"하니서울 비교(2026.11) / 부산넷(2026.12)","verifiedAt":"2026.12","links":[{"label":"하니서울 스파랜드 vs 클럽디오아시스","url":"https://www.haniseoul.com/ko/travels/korea/busan-shinsegae-centum-spaland-vs-club-d-oasis-haeundae-comparison"},{"label":"부산넷 찜질방·온천 정리","url":"https://busan.net/theme/busan-spa-jjimjilbang/"}],"tagline":"신세계백화점 안 천연 온천 대욕장(탕 18개)과 테마 찜질방 13개","priceShort":"성인 26,000원","priceMin":26000,"conceptGroup":"onsen","chips":["all","onsen","busanjeju"],"searchText":"스파랜드 센텀시티 부산 해운대구 온천·찜질방 부산 해운대구 센텀남대로 35 신세계백화점 센텀시티점 1층 신세계백화점 안 천연 온천 대욕장(탕 18개)과 테마 찜질방 13개. 쇼핑·식사와 묶는 부산 대표 실내 코스이자 비짓부산패스 무료 대상 성인 26,000원 / 학생 21,000원 (찜질복 포함) 성인 26,000원 09:00~22:00(입장 21:00). 기본 4시간, 내부에서 1만원 이상 쓰면 6시간. 초과 1시간 5,000원. 초등학생부터 입장, 캐리어 보관함 있음 공식 인스타 미확인 하니서울 비교(2026.11) / 부산넷(2026.12) 신세계백화점 안 천연 온천 대욕장(탕 18개)과 테마 찜질방 13개"},{"id":26,"name":"클럽디 오아시스","category":"온천·스파","region":"부산 해운대구","address":"부산 해운대구 달맞이길 30 엘시티 3~6층","concept":"부산 유일 국민보양온천 '청수당'(야외 온천, 수영복 착용)과 인피니티풀·워터파크·테마 찜질방을 한 건물에. 해운대 바다를 내려다보는 야외 스파 사진으로 SNS 화제","price":"스파권 33,000원(6시간) / 통합권 54,000원(10시간) / 워터파크권·나이트 스파권 별도","tips":"날짜별 휴장(11월엔 화요일 등)이라 공식 운영 달력 확인 필수. 초과 1시간 10,000원. 청수당·워터파크는 수영복, 찜질방은 찜질복. 12세 이하 입장 불가","instagram":"공식 인스타 미확인","sourceText":"하니서울(2026.11) / 부산 여행 노트(2026.12)","verifiedAt":"2026.12","links":[{"label":"하니서울 비교","url":"https://www.haniseoul.com/ko/travels/korea/busan-shinsegae-centum-spaland-vs-club-d-oasis-haeundae-comparison"},{"label":"부산 여행 노트(2026.12)","url":"https://busantripnote.com/busan-winter-hot-spring-guide/"}],"tagline":"부산 유일 국민보양온천 '청수당'과 인피니티풀·워터파크·찜질방","priceShort":"스파권 33,000원~","priceMin":33000,"conceptGroup":"onsen","chips":["all","onsen","busanjeju"],"searchText":"클럽디 오아시스 부산 해운대구 온천·스파 부산 해운대구 달맞이길 30 엘시티 3~6층 부산 유일 국민보양온천 '청수당'(야외 온천, 수영복 착용)과 인피니티풀·워터파크·테마 찜질방을 한 건물에. 해운대 바다를 내려다보는 야외 스파 사진으로 sns 화제 스파권 33,000원(6시간) / 통합권 54,000원(10시간) / 워터파크권·나이트 스파권 별도 스파권 33,000원~ 날짜별 휴장(11월엔 화요일 등)이라 공식 운영 달력 확인 필수. 초과 1시간 10,000원. 청수당·워터파크는 수영복, 찜질방은 찜질복. 12세 이하 입장 불가 공식 인스타 미확인 하니서울(2026.11) / 부산 여행 노트(2026.12) 부산 유일 국민보양온천 '청수당'과 인피니티풀·워터파크·찜질방"},{"id":27,"name":"힐스파 해운대","category":"찜질방","region":"부산 해운대구","address":"부산 해운대구 달맞이길117번길 11","concept":"달맞이길 언덕 위 24시간 찜질방. 전 층 통유리 오션뷰, 5층 야외 족욕탕, 수면실을 갖춰 커플·젊은 층에게 인기. 밤늦게 부산에 도착했을 때 숙소 대신 쓰는 코스로도 유명","price":"찜질+사우나 평일 19,000원·주말 21,000원 / 사우나만 10,000원(3시간) / 세신 30,000원","tips":"찜질방 24시간, 사우나 06:00~24:00(새벽 탕 비는 시간 있음). 문신이 있으면 입장 제한 안내. 중동역 5번 출구 도보 20분(오르막) — 짐 있으면 택시","instagram":"공식 인스타 미확인","sourceText":"LUWEI 해운대 비교(2026.10)","verifiedAt":"2026.10","links":[{"label":"LUWEI 스파랜드 vs 힐스파","url":"https://luwei.kr/ko/guides/busan-haeundae-jjimjilbang-spaland-vs-hillspa"},{"label":"부산 사우나 21곳(@herebusan_)","url":"https://herehotple.com/post/%EB%B6%80%EC%82%B0-%EC%82%AC%EC%9A%B0%EB%82%98-%EC%B0%9C%EC%A7%88%EB%B0%A9-21%EA%B3%B3-%EC%B6%94%EC%B2%9C"}],"tagline":"달맞이길 언덕 위 24시간 찜질방 · 전 층 통유리 오션뷰","priceShort":"찜질+사우나 평일 19,000원~ (사우나만 10,000원)","priceMin":10000,"conceptGroup":"budget","chips":["all","budget","busanjeju"],"searchText":"힐스파 해운대 부산 해운대구 찜질방 부산 해운대구 달맞이길117번길 11 달맞이길 언덕 위 24시간 찜질방. 전 층 통유리 오션뷰, 5층 야외 족욕탕, 수면실을 갖춰 커플·젊은 층에게 인기. 밤늦게 부산에 도착했을 때 숙소 대신 쓰는 코스로도 유명 찜질+사우나 평일 19,000원·주말 21,000원 / 사우나만 10,000원(3시간) / 세신 30,000원 찜질+사우나 평일 19,000원~ (사우나만 10,000원) 찜질방 24시간, 사우나 06:00~24:00(새벽 탕 비는 시간 있음). 문신이 있으면 입장 제한 안내. 중동역 5번 출구 도보 20분(오르막) — 짐 있으면 택시 공식 인스타 미확인 luwei 해운대 비교(2026.10) 달맞이길 언덕 위 24시간 찜질방 · 전 층 통유리 오션뷰"},{"id":28,"name":"허심청","category":"온천","region":"부산 동래구","address":"부산 동래구 온천장로107번길 32 (온천장역)","concept":"동래온천의 대표 대형 온천. 4,300㎡에 장수탕·히노키탕·동굴탕·노천탕 등 40여 종의 탕, 3층 찜질시설(참숯·황토·보석·아이스방). 새벽 5시 30분부터 열어 이른 KTX 도착 후 코스로 인기","price":"평일 15,000원 / 주말·공휴일 18,000원 / 찜질시설 4,000원 별도","tips":"온천 05:30~22:00(입장 21:30), 찜질 06:30~21:00, 연중무휴, 후불제. 기본 3시간(찜질 함께 5시간), 초과 1시간 2,000원. 주차 온천 3시간·찜질 4시간 무료","instagram":"공식 인스타 미확인","sourceText":"농심호텔 허심청 공식 / 부산넷(2026.12)","verifiedAt":"2026.12","links":[{"label":"허심청 공식","url":"https://www.hotel-nongshim.com/"},{"label":"부산넷 찜질방·온천 정리","url":"https://busan.net/theme/busan-spa-jjimjilbang/"},{"label":"부산 여행 노트","url":"https://busantripnote.com/busan-winter-hot-spring-guide/"}],"tagline":"동래온천의 대표 대형 온천 · 40여 종의 탕과 3층 찜질시설","priceShort":"평일 15,000원~","priceMin":15000,"conceptGroup":"onsen","chips":["all","onsen","busanjeju"],"searchText":"허심청 부산 동래구 온천 부산 동래구 온천장로107번길 32 (온천장역) 동래온천의 대표 대형 온천. 4,300㎡에 장수탕·히노키탕·동굴탕·노천탕 등 40여 종의 탕, 3층 찜질시설(참숯·황토·보석·아이스방). 새벽 5시 30분부터 열어 이른 ktx 도착 후 코스로 인기 평일 15,000원 / 주말·공휴일 18,000원 / 찜질시설 4,000원 별도 평일 15,000원~ 온천 05:30~22:00(입장 21:30), 찜질 06:30~21:00, 연중무휴, 후불제. 기본 3시간(찜질 함께 5시간), 초과 1시간 2,000원. 주차 온천 3시간·찜질 4시간 무료 공식 인스타 미확인 농심호텔 허심청 공식 / 부산넷(2026.12) 동래온천의 대표 대형 온천 · 40여 종의 탕과 3층 찜질시설"},{"id":29,"name":"오레브 핫스프링앤스파","category":"온천·스파","region":"제주 서귀포시","address":"제주 서귀포시 태평로 152 (호근동)","concept":"제주 유일 국민보양온천. 2,003m에서 끌어올린 온천수, 바다가 보이는 노천탕 7곳, 실내외 수영장·찜질방·헬스장. 5성급 호텔 라운지 분위기의 찜질방으로 '제주 온천 끝판' 소리","price":"아쿠아스파 정상 100,000원·나이트 50,000원 / 찜질+대욕장 40,000원 / 도민·투숙객 50%","tips":"10:00~22:00(입장 21:00), 수영복·수영모 필수, 퇴장 후 재입장 불가. 온라인 예약이 현장가보다 저렴. 평일엔 노천탕 일부 점검 가능","instagram":"@oreve_jeju_official","sourceText":"오레브 공식 / 네이버 블로그 내돈내산(2026.3)","verifiedAt":"2026.12","links":[{"label":"오레브 공식 시설·요금","url":"https://orevejeju.co.kr/orevefacilities/5"},{"label":"오레브 요금표","url":"https://www.orevespa.co.kr/Guide/Price.asp"},{"label":"현지인 20회 방문 후기","url":"https://m.blog.naver.com/momopia/224214251145"}],"tagline":"제주 유일 국민보양온천 · 바다가 보이는 노천탕 7곳","priceShort":"찜질+대욕장 40,000원~","priceMin":40000,"conceptGroup":"onsen","chips":["all","onsen","busanjeju"],"searchText":"오레브 핫스프링앤스파 제주 서귀포시 온천·스파 제주 서귀포시 태평로 152 (호근동) 제주 유일 국민보양온천. 2,003m에서 끌어올린 온천수, 바다가 보이는 노천탕 7곳, 실내외 수영장·찜질방·헬스장. 5성급 호텔 라운지 분위기의 찜질방으로 '제주 온천 끝판' 소리 아쿠아스파 정상 100,000원·나이트 50,000원 / 찜질+대욕장 40,000원 / 도민·투숙객 50% 찜질+대욕장 40,000원~ 10:00~22:00(입장 21:00), 수영복·수영모 필수, 퇴장 후 재입장 불가. 온라인 예약이 현장가보다 저렴. 평일엔 노천탕 일부 점검 가능 @oreve_jeju_official 오레브 공식 / 네이버 블로그 내돈내산(2026.3) 제주 유일 국민보양온천 · 바다가 보이는 노천탕 7곳"},{"id":30,"name":"제주온쉼","category":"프라이빗 사우나","region":"제주 제주시","address":"제주 제주시 조천읍 조천3길 17","concept":"조천 바다가 통창으로 보이는 장작 핀란드 사우나와 1층 카페. 오래된 제주 집을 고쳤고 방이 3개(평상방·의자방·전기사우나방)뿐이라 일행 단위로 통째 사용. 방송 이후 예약이 빨리 차는 곳","price":"2인 2시간 60,000원 (방마다 동일, 인원 추가 시 별도)","tips":"10:00~21:00, 화요일 휴무. 타임 10:30·12:30·14:30·16:30·18:30. 네이버 예약 선결제 필수. 샤워시간이 2시간에 포함, 온탕·냉탕 없음. 자체 주차장 없어 공영주차장 이용","instagram":"@jejuonshim","sourceText":"LUWEI 정리 / 네이버 블로그 후기 / 트립닷컴","verifiedAt":"2026.12","links":[{"label":"LUWEI 제주온쉼","url":"https://luwei.kr/ko/places/jeju-onshim"},{"label":"네이버 블로그 후기(2026.7)","url":"https://m.blog.naver.com/stern0810/224332376041"},{"label":"hantang 요금·규정","url":"https://hantang.kr/ko/baths/p/jeju-onshim/"}],"tagline":"조천 바다가 통창으로 보이는 장작 핀란드 사우나 · 방 3개","priceShort":"2인 2시간 60,000원","priceMin":30000,"conceptGroup":"private","chips":["all","private","busanjeju"],"searchText":"제주온쉼 제주 제주시 프라이빗 사우나 제주 제주시 조천읍 조천3길 17 조천 바다가 통창으로 보이는 장작 핀란드 사우나와 1층 카페. 오래된 제주 집을 고쳤고 방이 3개(평상방·의자방·전기사우나방)뿐이라 일행 단위로 통째 사용. 방송 이후 예약이 빨리 차는 곳 2인 2시간 60,000원 (방마다 동일, 인원 추가 시 별도) 2인 2시간 60,000원 10:00~21:00, 화요일 휴무. 타임 10:30·12:30·14:30·16:30·18:30. 네이버 예약 선결제 필수. 샤워시간이 2시간에 포함, 온탕·냉탕 없음. 자체 주차장 없어 공영주차장 이용 @jejuonshim luwei 정리 / 네이버 블로그 후기 / 트립닷컴 조천 바다가 통창으로 보이는 장작 핀란드 사우나 · 방 3개"},{"id":31,"name":"산방산탄산온천","category":"온천","region":"제주 서귀포시","address":"제주 서귀포시 안덕면 사계북로41번길 192","concept":"산방산과 바다를 보며 즐기는 국내 최대 천연 탄산온천. 노천탕과 찜질방, 넓은 야외 공간이 제주 서쪽 드라이브 코스의 마무리로 사랑받음","price":"실내온천 14,000원(도민 10,000원) / 노천탕 5,000원 / 찜질방 2,000원","tips":"실내온천 06:00~23:00, 찜질방 06:00~22:00, 노천탕 10:00~22:00, 연중무휴. 수건·세면도구 지참 권장","instagram":"공식 인스타 미확인","sourceText":"한국관광공사 정보(2026.12)","verifiedAt":"2026.12","links":[{"label":"관광지 요금·운영시간","url":"https://travel.makka.co.kr/place/128555/"},{"label":"LUWEI 전국 스파 목록","url":"https://luwei.kr/ko/guides/korea-tourism-100x100-jjimjilbang-spa"}],"tagline":"산방산과 바다를 보며 즐기는 국내 최대 천연 탄산온천","priceShort":"실내온천 14,000원~","priceMin":14000,"conceptGroup":"onsen","chips":["all","onsen","busanjeju"],"searchText":"산방산탄산온천 제주 서귀포시 온천 제주 서귀포시 안덕면 사계북로41번길 192 산방산과 바다를 보며 즐기는 국내 최대 천연 탄산온천. 노천탕과 찜질방, 넓은 야외 공간이 제주 서쪽 드라이브 코스의 마무리로 사랑받음 실내온천 14,000원(도민 10,000원) / 노천탕 5,000원 / 찜질방 2,000원 실내온천 14,000원~ 실내온천 06:00~23:00, 찜질방 06:00~22:00, 노천탕 10:00~22:00, 연중무휴. 수건·세면도구 지참 권장 공식 인스타 미확인 한국관광공사 정보(2026.12) 산방산과 바다를 보며 즐기는 국내 최대 천연 탄산온천"},{"id":32,"name":"제주참숯가마 찜질방","category":"찜질방","region":"제주 서귀포시","address":"제주 서귀포시 성산읍 삼달로 47","concept":"제주 최대 규모 24시간 참숯가마 찜질방. 화·목·토요일 참숯 불을 직접 빼는 이벤트가 하이라이트, 가족실 16실·놀이방·식당·카페까지. 성산일출봉 여행 후 1박 대체 숙소로도 인기","price":"성인 15,000원(24시간 기준) / 초등 11,000원 / 유아 8,000원 / 가족실 5시간 20,000원·24시간 40,000원","tips":"연중무휴 24시간. 대중탕 없이 샤워실만 있음. 지하 캐리어 보관함 무료. 네이버 예매 시 1,000원 할인. 참숯 불빼기는 화·목·토 13·15·17시경","instagram":"공식 인스타 미확인","sourceText":"제주 현지 후기 / LUWEI","verifiedAt":"2025.01","links":[{"label":"이용 후기(2023.3)","url":"https://jejusopoong.tistory.com/entry/%EC%A0%9C%EC%A3%BC-24%EC%8B%9C-%EC%B0%9C%EC%A7%88%EB%B0%A9-%EC%84%B1%EC%82%B0%EC%9D%8D-%EC%A0%9C%EC%A3%BC%EC%B0%B8%EC%88%AF%EA%B0%80%EB%A7%88%EC%B0%9C%EC%A7%88%EB%B0%A9-%EC%9D%B4%EC%9A%A9-%ED%9B%84%EA%B8%B0"},{"label":"LUWEI 제주 스파 목록","url":"https://luwei.kr/ko/guides/korea-tourism-100x100-jjimjilbang-spa"}],"tagline":"제주 최대 규모 24시간 참숯가마 찜질방","priceShort":"성인 15,000원 (24시간)","priceMin":15000,"conceptGroup":"budget","chips":["all","budget","busanjeju"],"searchText":"제주참숯가마 찜질방 제주 서귀포시 찜질방 제주 서귀포시 성산읍 삼달로 47 제주 최대 규모 24시간 참숯가마 찜질방. 화·목·토요일 참숯 불을 직접 빼는 이벤트가 하이라이트, 가족실 16실·놀이방·식당·카페까지. 성산일출봉 여행 후 1박 대체 숙소로도 인기 성인 15,000원(24시간 기준) / 초등 11,000원 / 유아 8,000원 / 가족실 5시간 20,000원·24시간 40,000원 성인 15,000원 (24시간) 연중무휴 24시간. 대중탕 없이 샤워실만 있음. 지하 캐리어 보관함 무료. 네이버 예매 시 1,000원 할인. 참숯 불빼기는 화·목·토 13·15·17시경 공식 인스타 미확인 제주 현지 후기 / luwei 제주 최대 규모 24시간 참숯가마 찜질방"},{"id":33,"name":"도두해수파크","category":"찜질방","region":"제주 제주시","address":"제주 제주시 서해안로 236 (도두일동)","concept":"제주공항에서 10분 거리, 제주 유일 해수 온천·24시간 찜질방. 불가마와 산소캡슐, 넓은 수면 공간으로 늦은 밤 제주 도착 후 첫 코스로 애용","price":"사우나 10,000원 / 찜질방 14,000원 / 야간(20~05시) 16,000원 / 불가마 14,000원","tips":"찜질방·사우나 24시간, 불가마 07:00~23:00. 산소캡슐 10,000원(보증금 10,000원 반환). 주차 무료, 공항과 가까워 렌터카 수령 후 들르기 좋음","instagram":"공식 인스타 미확인","sourceText":"도두해수파크 공식 요금표","verifiedAt":"2026.12","links":[{"label":"도두해수파크 요금","url":"http://seawaterpark.com/charge"}],"tagline":"제주공항에서 10분 거리, 제주 유일 해수 온천·24시간 찜질방","priceShort":"사우나 10,000원~","priceMin":10000,"conceptGroup":"budget","chips":["all","budget","busanjeju"],"searchText":"도두해수파크 제주 제주시 찜질방 제주 제주시 서해안로 236 (도두일동) 제주공항에서 10분 거리, 제주 유일 해수 온천·24시간 찜질방. 불가마와 산소캡슐, 넓은 수면 공간으로 늦은 밤 제주 도착 후 첫 코스로 애용 사우나 10,000원 / 찜질방 14,000원 / 야간(20~05시) 16,000원 / 불가마 14,000원 사우나 10,000원~ 찜질방·사우나 24시간, 불가마 07:00~23:00. 산소캡슐 10,000원(보증금 10,000원 반환). 주차 무료, 공항과 가까워 렌터카 수령 후 들르기 좋음 공식 인스타 미확인 도두해수파크 공식 요금표 제주공항에서 10분 거리, 제주 유일 해수 온천·24시간 찜질방"},{"id":34,"name":"숨결 (청주 핀란드 사우나)","category":"프라이빗 사우나","region":"충북 청주시","address":"충북 청주시 상당구 미원면 운암옥화길 221","concept":"옥화계곡 옆, 참나무 장작 사우나 개별동 8개. 강물 냉수욕과 야외 샤워기, 평상. 사우나 후 라면과 달걀로 마무리하는 '숲속 사우나'로 SNS에서 화제","price":"4인실(2인 기준) 50,000원 / 6인실(4인 기준) 80,000원, 1인 추가 10,000원 (2시간 30분)","tips":"09:00~21:00(마지막 타임 18:30경), 목요일 휴무, 100% 예약제(네이버 예약 또는 전화). 동별 전용 주차, 후불 키밴드. 장작 추가 5,000원·감자 3,000원","instagram":"@cheongju_finlandsauna_sumgyeol","sourceText":"당근 동네업체 / 예약 안내 블로그(2026.11)","verifiedAt":"2026.11","links":[{"label":"당근 동네업체","url":"https://www.daangn.com/kr/local-profile/%EC%B2%AD%EC%A3%BC-%ED%95%80%EB%9E%80%EB%93%9C-%EC%82%AC%EC%9A%B0%EB%82%98-%EC%88%A8%EA%B2%B0-yonr4facefbc/"},{"label":"가격·예약 정리(2026.11)","url":"https://gogo.jjppark.com/%ec%b2%ad%ec%a3%bc-%ec%82%ac%ec%9a%b0%eb%82%98-%ec%88%a8%ea%b2%b0-%ec%98%88%ec%95%bd/"},{"label":"스콜라 장소정보","url":"https://scola.kr/place/15071"}],"tagline":"옥화계곡 옆 참나무 장작 사우나 개별동 8개 · '숲속 사우나'","priceShort":"4인실(2인 기준) 50,000원~","priceMin":25000,"conceptGroup":"private","chips":["all","private"],"searchText":"숨결 (청주 핀란드 사우나) 충북 청주시 프라이빗 사우나 충북 청주시 상당구 미원면 운암옥화길 221 옥화계곡 옆, 참나무 장작 사우나 개별동 8개. 강물 냉수욕과 야외 샤워기, 평상. 사우나 후 라면과 달걀로 마무리하는 '숲속 사우나'로 sns에서 화제 4인실(2인 기준) 50,000원 / 6인실(4인 기준) 80,000원, 1인 추가 10,000원 (2시간 30분) 4인실(2인 기준) 50,000원~ 09:00~21:00(마지막 타임 18:30경), 목요일 휴무, 100% 예약제(네이버 예약 또는 전화). 동별 전용 주차, 후불 키밴드. 장작 추가 5,000원·감자 3,000원 @cheongju_finlandsauna_sumgyeol 당근 동네업체 / 예약 안내 블로그(2026.11) 옥화계곡 옆 참나무 장작 사우나 개별동 8개 · '숲속 사우나'"},{"id":35,"name":"설해원 온천사우나","category":"온천","region":"강원 양양군","address":"강원특별자치도 양양군 손양면 공항로 230 (설해원 스파레벨 B1)","concept":"설악산과 동해가 보이는 하이엔드 리조트 온천. 19억 년 지층의 온천수, 파동석 원적외선 '면역공방', 온천모자 '모락' 등 사우나 굿즈로도 화제. '한국판 사우나슬랭' 흐름에서 자주 언급되는 곳","price":"온천사우나 성인 30,000원(회원 15,000·투숙 19,000) / 면역공방 90분 46,000원","tips":"온천 06:30~22:00(입장 21:30), 매주 화 09~12시 정기점검, 금~일 15:00~15:30 노천탕 물 교체. 면역공방은 100% 사전예약. 비회원도 온천·면역공방 이용 가능","instagram":"공식 인스타 미확인","sourceText":"설해원 공식 요금·시간 / 코스모폴리탄(2026.2)","verifiedAt":"2026.07","links":[{"label":"설해원 온천사우나 공식","url":"https://www.seolhaeone.com/mobile/hotspring/hotspring-sauna.do"},{"label":"설해원 온천 이용안내","url":"https://seolhaeone.com/mobile/hotspring/info.do"},{"label":"코스모폴리탄 신상 사우나 3","url":"https://www.cosmopolitan.co.kr/article/1897112"}],"tagline":"설악산과 동해가 보이는 하이엔드 리조트 온천","priceShort":"성인 30,000원","priceMin":30000,"conceptGroup":"onsen","chips":["all","onsen"],"searchText":"설해원 온천사우나 강원 양양군 온천 강원특별자치도 양양군 손양면 공항로 230 (설해원 스파레벨 b1) 설악산과 동해가 보이는 하이엔드 리조트 온천. 19억 년 지층의 온천수, 파동석 원적외선 '면역공방', 온천모자 '모락' 등 사우나 굿즈로도 화제. '한국판 사우나슬랭' 흐름에서 자주 언급되는 곳 온천사우나 성인 30,000원(회원 15,000·투숙 19,000) / 면역공방 90분 46,000원 성인 30,000원 온천 06:30~22:00(입장 21:30), 매주 화 09~12시 정기점검, 금~일 15:00~15:30 노천탕 물 교체. 면역공방은 100% 사전예약. 비회원도 온천·면역공방 이용 가능 공식 인스타 미확인 설해원 공식 요금·시간 / 코스모폴리탄(2026.2) 설악산과 동해가 보이는 하이엔드 리조트 온천"}]};
+
+(function () {
+  "use strict";
+
+  const FAC = DATA.facilities || [];
+  const FILTERS = DATA.filters || [];
+  const THEMES = DATA.themes || [];
+  const NOTICE = (DATA.meta && DATA.meta.notice) || [];
+  const byId = new Map(FAC.map(function (f) { return [f.id, f]; }));
+  const FAV_KEY = "studio-nao-sauna-favs-v1";
+
+  const state = { filter: "all", theme: null, query: "", favOnly: false };
+  let favs = loadFavs();
+  let activeSheetId = null;
+  let lastFocused = null;
+  let toastTimer = null;
+
+  const $ = function (id) { return document.getElementById(id); };
+  const el = {
+    searchInput: $("searchInput"),
+    searchClear: $("searchClear"),
+    filterChips: $("filterChips"),
+    themeChips: $("themeChips"),
+    themeActive: $("themeActive"),
+    themeActiveTxt: $("themeActiveTxt"),
+    themeClear: $("themeClear"),
+    resultCount: $("resultCount"),
+    resetAll: $("resetAll"),
+    cards: $("cards"),
+    empty: $("empty"),
+    emptyReset: $("emptyReset"),
+    noticeList: $("noticeList"),
+    favPill: $("favPill"),
+    favCount: $("favCount"),
+    backdrop: $("backdrop"),
+    sheet: $("sheet"),
+    sheetBody: $("sheetBody"),
+    sheetClose: $("sheetClose"),
+    sheetTopBadge: $("sheetTopBadge"),
+    sheetFavBtn: $("sheetFavBtn"),
+    sheetFavText: $("sheetFavText"),
+    sheetPrimary: $("sheetPrimary"),
+    toast: $("toast")
+  };
+
+  const ICON = {
+    heart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>',
+    pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>',
+    link: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.07 0l2.83-2.83a5 5 0 0 0-7.07-7.07L11.5 4.43"/><path d="M14 11a5 5 0 0 0-7.07 0L4.1 13.83a5 5 0 0 0 7.07 7.07l1.33-1.33"/></svg>',
+    external: '<svg class="link-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M18 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5"/></svg>',
+    copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>'
+  };
+
+  function esc(v) {
+    return String(v == null ? "" : v)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function loadFavs() {
+    try {
+      const arr = JSON.parse(localStorage.getItem(FAV_KEY) || "[]");
+      if (!Array.isArray(arr)) return new Set();
+      return new Set(arr.map(Number).filter(function (id) { return byId.has(id); }));
+    } catch (e) {
+      return new Set();
+    }
+  }
+
+  function saveFavs() {
+    try {
+      localStorage.setItem(FAV_KEY, JSON.stringify(Array.from(favs)));
+    } catch (e) {}
+  }
+
+  function toast(msg) {
+    if (!el.toast) return;
+    el.toast.textContent = msg;
+    el.toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.toast.classList.remove("show"); }, 1800);
+  }
+
+  /* ===== Render static-ish sections ===== */
+  function renderFilterChips() {
+    el.filterChips.innerHTML = FILTERS.map(function (f) {
+      return '<button class="chip" type="button" data-filter="' + esc(f.id) + '" aria-pressed="' + (state.filter === f.id) + '">' + esc(f.label) + '</button>';
+    }).join("");
+  }
+
+  function renderThemeChips() {
+    el.themeChips.innerHTML = THEMES.map(function (t) {
+      return '<button class="theme-btn" type="button" data-theme="' + esc(t.id) + '" aria-pressed="' + (state.theme === t.id) + '">' +
+        '<span class="theme-emoji" aria-hidden="true">' + esc(t.emoji) + '</span>' +
+        '<span class="theme-txt"><span class="theme-title">' + esc(t.title) + '</span><span class="theme-desc">' + esc(t.desc) + '</span></span>' +
+      '</button>';
+    }).join("");
+  }
+
+  function renderNotice() {
+    if (!el.noticeList) return;
+    el.noticeList.innerHTML = NOTICE.map(function (line) { return "<li>" + esc(line) + "</li>"; }).join("");
+  }
+
+  function updateChipUI() {
+    Array.prototype.forEach.call(el.filterChips.querySelectorAll("[data-filter]"), function (btn) {
+      btn.setAttribute("aria-pressed", String(btn.dataset.filter === state.filter));
+    });
+    Array.prototype.forEach.call(el.themeChips.querySelectorAll("[data-theme]"), function (btn) {
+      btn.setAttribute("aria-pressed", String(btn.dataset.theme === state.theme));
+    });
+  }
+
+  function updateFavPill() {
+    el.favCount.textContent = String(favs.size);
+    el.favPill.classList.toggle("on", state.favOnly);
+    el.favPill.setAttribute("aria-pressed", String(state.favOnly));
+  }
+
+  /* ===== List ===== */
+  function cardHtml(f) {
+    const on = favs.has(f.id);
+    return '<article class="card" data-id="' + f.id + '">' +
+      '<div class="card-head">' +
+        '<span class="badge badge-' + esc(f.conceptGroup) + '">' + esc(f.category) + '</span>' +
+        '<button class="fav-btn' + (on ? " on" : "") + '" type="button" data-fav="' + f.id + '" aria-pressed="' + on + '" aria-label="' + (on ? "찜 해제: " : "찜하기: ") + esc(f.name) + '">' + ICON.heart + '</button>' +
+      '</div>' +
+      '<button class="card-open" type="button" data-open="' + f.id + '" aria-label="' + esc(f.name) + ' 상세 보기">' +
+        '<span class="card-title">' + esc(f.name) + '</span>' +
+        '<span class="card-region">' + ICON.pin + '<span>' + esc(f.region) + '</span></span>' +
+        '<span class="card-price"><span class="price-cap">대표 가격</span><span class="price-val">' + esc(f.priceShort) + '</span></span>' +
+        '<span class="card-tag">' + esc(f.tagline) + '</span>' +
+      '</button>' +
+    '</article>';
+  }
+
+  function getFilteredList() {
+    const q = state.query.trim().toLowerCase();
+    const theme = state.theme ? THEMES.find(function (t) { return t.id === state.theme; }) : null;
+    return FAC.filter(function (f) {
+      if (state.filter !== "all" && f.chips.indexOf(state.filter) === -1) return false;
+      if (theme && theme.ids.indexOf(f.id) === -1) return false;
+      if (state.favOnly && !favs.has(f.id)) return false;
+      if (q && f.searchText.indexOf(q) === -1) return false;
+      return true;
+    });
+  }
+
+  function activeParts() {
+    const parts = [];
+    const filterObj = FILTERS.find(function (f) { return f.id === state.filter; });
+    if (filterObj && state.filter !== "all") parts.push(filterObj.label);
+    if (state.theme) {
+      const t = THEMES.find(function (x) { return x.id === state.theme; });
+      if (t) parts.push(t.title);
+    }
+    if (state.favOnly) parts.push("찜한 곳");
+    if (state.query.trim()) parts.push("“" + state.query.trim() + "” 검색");
+    return parts;
+  }
+
+  function applyFilters() {
+    const list = getFilteredList();
+    el.cards.innerHTML = list.map(cardHtml).join("");
+    el.cards.hidden = list.length === 0;
+    el.empty.hidden = list.length !== 0;
+
+    const parts = activeParts();
+    const label = parts.length ? parts.join(" · ") : "전체";
+    el.resultCount.innerHTML = esc(label) + " <em>" + list.length + "곳</em>";
+
+    const hasActive = state.filter !== "all" || !!state.theme || state.query.trim() !== "" || state.favOnly;
+    el.resetAll.hidden = !hasActive;
+
+    if (state.theme) {
+      const t = THEMES.find(function (x) { return x.id === state.theme; });
+      if (t) {
+        el.themeActive.hidden = false;
+        el.themeActiveTxt.innerHTML = "<b>" + esc(t.emoji + " " + t.title) + "</b>" + esc(t.desc + " · " + list.length + "곳");
+      }
+    } else {
+      el.themeActive.hidden = true;
+      el.themeActiveTxt.innerHTML = "";
+    }
+
+    updateChipUI();
+    updateFavPill();
+  }
+
+  /* ===== Favorites ===== */
+  function syncFavUI() {
+    Array.prototype.forEach.call(el.cards.querySelectorAll("[data-fav]"), function (btn) {
+      const id = Number(btn.dataset.fav);
+      const on = favs.has(id);
+      btn.classList.toggle("on", on);
+      btn.setAttribute("aria-pressed", String(on));
+      const f = byId.get(id);
+      btn.setAttribute("aria-label", (on ? "찜 해제: " : "찜하기: ") + (f ? f.name : ""));
+    });
+    if (activeSheetId !== null) syncSheetFav(activeSheetId);
+    updateFavPill();
+  }
+
+  function toggleFav(id) {
+    if (!byId.has(id)) return;
+    if (favs.has(id)) {
+      favs.delete(id);
+      toast("찜 목록에서 뺐어요");
+    } else {
+      favs.add(id);
+      toast("찜한 곳에 담았어요");
+    }
+    saveFavs();
+    syncFavUI();
+    if (state.favOnly) applyFilters();
+  }
+
+  function syncSheetFav(id) {
+    const f = byId.get(id);
+    if (!f) return;
+    const on = favs.has(id);
+    el.sheetFavBtn.dataset.sheetFav = String(id);
+    el.sheetFavBtn.classList.toggle("on", on);
+    el.sheetFavBtn.setAttribute("aria-pressed", String(on));
+    el.sheetFavText.textContent = on ? "찜함" : "찜하기";
+    el.sheetFavBtn.setAttribute("aria-label", (on ? "찜 해제: " : "찜하기: ") + f.name);
+  }
+
+  /* ===== Bottom sheet ===== */
+  function sheetHtml(f) {
+    const links = (f.links || []).map(function (l) {
+      let host = "";
+      try { host = new URL(l.url).hostname.replace(/^www\./, ""); } catch (e) { host = l.url; }
+      return '<a class="link-row" href="' + esc(l.url) + '" target="_blank" rel="noopener noreferrer">' +
+        '<span class="link-ic" aria-hidden="true">' + ICON.link + '</span>' +
+        '<span class="link-txt"><span class="link-label">' + esc(l.label || host) + '</span><span class="link-host">' + esc(host) + '</span></span>' +
+        ICON.external +
+      '</a>';
+    }).join("");
+
+    const metaRows = [];
+    if (f.instagram) metaRows.push('<div class="meta-row"><dt>인스타·스레드</dt><dd>' + esc(f.instagram) + '</dd></div>');
+    if (f.verifiedAt) metaRows.push('<div class="meta-row"><dt>정보 확인 시점</dt><dd>' + esc(f.verifiedAt) + '</dd></div>');
+    if (f.sourceText) metaRows.push('<div class="meta-row"><dt>참고 출처</dt><dd>' + esc(f.sourceText) + '</dd></div>');
+
+    return '<div class="sheet-title-row"><span class="badge badge-' + esc(f.conceptGroup) + '">' + esc(f.category) + '</span></div>' +
+      '<h2 class="sheet-title" id="sheetTitle">' + esc(f.name) + '</h2>' +
+      '<div class="sheet-region">' + ICON.pin + '<span>' + esc(f.region) + '</span></div>' +
+      '<p class="sheet-tagline">' + esc(f.tagline) + '</p>' +
+      '<div class="sheet-price-box">' +
+        '<div class="sheet-price-cap">대표 가격대</div>' +
+        '<div class="sheet-price">' + esc(f.price) + '</div>' +
+        '<div class="sheet-note">조사 시점 공개 정보 기준 · 방문 전 공식 채널에서 최신 정보를 확인해 주세요.</div>' +
+      '</div>' +
+      '<div class="detail-block"><div class="detail-label">소개</div><p class="detail-text">' + esc(f.concept) + '</p></div>' +
+      '<div class="detail-block"><div class="detail-label">주소</div>' +
+        '<div class="address-row"><p class="detail-text">' + esc(f.address) + '</p>' +
+        '<button class="copy-btn" type="button" data-copy="' + esc(f.address) + '">' + ICON.copy + '복사</button></div>' +
+      '</div>' +
+      '<div class="detail-block tip-box"><div class="detail-label">이용 팁 · 주의사항</div><p class="detail-text">' + esc(f.tips) + '</p></div>' +
+      (metaRows.length ? '<dl class="meta-list">' + metaRows.join("") + '</dl>' : '') +
+      '<div class="detail-block" id="sheetLinks"><div class="detail-label">출처 · 예약 링크 <span class="link-count">' + (f.links || []).length + '</span></div>' +
+        '<div class="links-wrap">' + links + '</div>' +
+      '</div>';
+  }
+
+  function openSheet(id) {
+    const f = byId.get(id);
+    if (!f) return;
+    lastFocused = document.activeElement;
+    activeSheetId = id;
+    el.sheetBody.innerHTML = sheetHtml(f);
+    el.sheetBody.scrollTop = 0;
+    el.sheetTopBadge.textContent = f.category;
+
+    syncSheetFav(id);
+    const first = (f.links || [])[0];
+    if (first) {
+      el.sheetPrimary.href = first.url;
+      el.sheetPrimary.hidden = false;
+      el.sheetPrimary.setAttribute("aria-label", (first.label || "출처") + " 링크 열기 (새 탭)");
+    } else {
+      el.sheetPrimary.hidden = true;
+    }
+
+    el.backdrop.hidden = false;
+    el.sheet.hidden = false;
+    document.body.classList.add("sheet-open");
+    requestAnimationFrame(function () {
+      el.backdrop.classList.add("open");
+      el.sheet.classList.add("open");
+    });
+    el.sheetClose.focus({ preventScroll: true });
+  }
+
+  function closeSheet() {
+    if (activeSheetId === null) return;
+    activeSheetId = null;
+    el.backdrop.classList.remove("open");
+    el.sheet.classList.remove("open");
+    document.body.classList.remove("sheet-open");
+    setTimeout(function () {
+      if (activeSheetId === null) {
+        el.sheet.hidden = true;
+        el.backdrop.hidden = true;
+      }
+    }, 280);
+    if (lastFocused && document.contains(lastFocused) && typeof lastFocused.focus === "function") {
+      lastFocused.focus({ preventScroll: true });
+    }
+  }
+
+  async function copyText(text) {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+      toast("주소를 복사했어요");
+    } catch (e) {
+      toast("주소를 복사하지 못했어요");
+    }
+  }
+
+  /* ===== Events ===== */
+  el.searchInput.addEventListener("input", function () {
+    state.query = el.searchInput.value;
+    el.searchClear.hidden = state.query.length === 0;
+    applyFilters();
+  });
+  el.searchClear.addEventListener("click", function () {
+    state.query = "";
+    el.searchInput.value = "";
+    el.searchClear.hidden = true;
+    el.searchInput.focus();
+    applyFilters();
+  });
+
+  el.filterChips.addEventListener("click", function (e) {
+    const btn = e.target.closest("[data-filter]");
+    if (!btn) return;
+    state.filter = btn.dataset.filter;
+    applyFilters();
+  });
+
+  el.themeChips.addEventListener("click", function (e) {
+    const btn = e.target.closest("[data-theme]");
+    if (!btn) return;
+    state.theme = state.theme === btn.dataset.theme ? null : btn.dataset.theme;
+    applyFilters();
+  });
+
+  el.themeClear.addEventListener("click", function () {
+    state.theme = null;
+    applyFilters();
+  });
+
+  function resetAll() {
+    state.filter = "all";
+    state.theme = null;
+    state.query = "";
+    state.favOnly = false;
+    el.searchInput.value = "";
+    el.searchClear.hidden = true;
+    applyFilters();
+  }
+  el.resetAll.addEventListener("click", resetAll);
+  el.emptyReset.addEventListener("click", resetAll);
+
+  el.favPill.addEventListener("click", function () {
+    if (favs.size === 0) {
+      toast("찜한 곳이 아직 없어요");
+      return;
+    }
+    state.favOnly = !state.favOnly;
+    if (state.favOnly) state.theme = null;
+    applyFilters();
+  });
+
+  el.cards.addEventListener("click", function (e) {
+    const favBtn = e.target.closest(".fav-btn");
+    if (favBtn) {
+      e.stopPropagation();
+      toggleFav(Number(favBtn.dataset.fav));
+      return;
+    }
+    const openBtn = e.target.closest("[data-open]");
+    if (openBtn) {
+      openSheet(Number(openBtn.dataset.open));
+      return;
+    }
+    const card = e.target.closest(".card");
+    if (card) openSheet(Number(card.dataset.id));
+  });
+
+  el.sheetBody.addEventListener("click", function (e) {
+    const copyBtn = e.target.closest("[data-copy]");
+    if (copyBtn) {
+      copyText(copyBtn.dataset.copy || "");
+    }
+  });
+
+  el.sheetFavBtn.addEventListener("click", function () {
+    if (activeSheetId !== null) toggleFav(activeSheetId);
+  });
+
+  el.sheetClose.addEventListener("click", closeSheet);
+  el.backdrop.addEventListener("click", closeSheet);
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && activeSheetId !== null) {
+      closeSheet();
+      return;
+    }
+    if (e.key === "Tab" && activeSheetId !== null) {
+      const focusables = el.sheet.querySelectorAll('button:not([hidden]):not([disabled]), a[href]:not([hidden])');
+      if (!focusables.length) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  });
+
+  /* ===== Init ===== */
+  renderFilterChips();
+  renderThemeChips();
+  renderNotice();
+  applyFilters();
+})();
+</script>
+</body>
+</html>
