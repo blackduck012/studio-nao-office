@@ -499,7 +499,7 @@
   <!-- 찜콩 캐릭터 (김 + 땀방울) -->
   <symbol id="i-bean-hero" viewBox="0 0 96 96">
     <circle cx="48" cy="48" r="46" fill="#EAF3FF"/>
-    <g class="steam" fill="none" stroke="#C6DAF3" stroke-width="4.6" stroke-linecap="round">
+    <g class="steam" fill="none" stroke="#9EC5F2" stroke-width="4.6" stroke-linecap="round">
       <path d="M36.5 14c-3.1 3.7-3.1 6.5 0 9.9"/>
       <path d="M48 8.5c-3.6 4.4-3.6 7.7 0 11.7"/>
       <path d="M59.5 14c-3.1 3.7-3.1 6.5 0 9.9"/>
@@ -839,7 +839,7 @@
   </div>
   <div class="sheet-body">
     <h2 class="loc-title" id="locSheetTitle">어디를 기준으로 찾을까요?</h2>
-    <p class="loc-sub">기준을 고르면 가까운 순으로 정렬하고, 카드마다 거리를 보여 드려요.</p>
+    <p class="loc-sub">기준을 고르면 가까운 순으로 정렬해 드려요.</p>
     <button class="loc-now" id="locNow" type="button">
       <span class="loc-now-ic"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg></span>
       <span>
@@ -1343,9 +1343,10 @@ const DATA = {"meta": {"appTitle": "찜콩", "updated": "2026.12", "count": 54, 
     var on = favs.has(f.id);
     var score = getRating(f.id);
     var d = distOf(f);
+    var catDup = !f.category || f.category === f.groupLabel || f.category.indexOf(f.groupLabel) === 0;
     var sub = (base || d != null)
       ? (d != null ? '<span class="dist">' + icon("i-pin") + fmtDist(d) + '</span>' : "")
-      : ((f.category && f.category !== f.groupLabel) ? '<span class="card-cat">' + esc(f.category) + '</span>' : "");
+      : (catDup ? "" : '<span class="card-cat">' + esc(f.category) + '</span>');
     var unknown = String(f.priceShort).indexOf("미확인") !== -1;
     return '<article class="card" data-id="' + f.id + '">' +
       '<div class="card-top">' +
@@ -1510,7 +1511,7 @@ const DATA = {"meta": {"appTitle": "찜콩", "updated": "2026.12", "count": 54, 
       '<h2 class="sheet-title" id="sheetTitle">' + esc(f.name) + '</h2>' +
       '<div class="sheet-region">' + icon("i-pin") + '<span>' + esc(f.region) + '</span></div>' +
       '<p class="sheet-tagline">' + esc(f.tagline) + '</p>' +
-      '<div class="sheet-flags">' + flagsHtml(f) + '</div>' +
+      '<div class="sheet-flags">' + (distOf(f) != null ? '<span class="dist">' + icon("i-pin") + fmtDist(distOf(f)) + '</span>' : "") + flagsHtml(f) + '</div>' +
       '<div class="sheet-price">' +
         '<div class="price-big">' + esc(f.price) + '</div>' +
         '<div class="price-note">조사 시점 공개 정보 기준이에요. 방문 전 공식 채널에서 최신 정보를 확인해 주세요.</div>' +
@@ -1878,7 +1879,6 @@ const DATA = {"meta": {"appTitle": "찜콩", "updated": "2026.12", "count": 54, 
   function resetAll() {
     state.cat = "all"; state.theme = null; state.query = ""; state.favOnly = false;
     state.jjimOnly = false; state.open24 = false; state.sleep = false;
-    radius = 0; saveRadius(); base = null; saveBase();
     el.searchInput.value = ""; el.searchClear.hidden = true;
     applyFilters();
   }
