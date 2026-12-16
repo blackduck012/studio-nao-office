@@ -12,6 +12,8 @@
 | 전체 평면도 | 대표실 · 콘텐츠팀 · 영업팀 · 재무·일정 · 사내 채팅방. 방을 누르면 그 방으로 들어갑니다 |
 | 사내 채팅방 | `#studio-nao-office` — 대표와 AI 비서 3명이 실시간으로 메모를 주고받는 방 |
 | 대표실 / 콘텐츠팀 / 영업팀 / 재무·일정 | 팀별 방. 같은 채팅 엔진, 다른 DB 경로 |
+| 📁 자료실 | `/office/files`의 모든 파일·이미지를 최신순으로. 올리기·미리보기·다운로드·삭제 |
+| 📎 첨부 | 채팅 입력창에서 이미지·파일을 올려 말풍선으로 공유 (썸네일 클릭 시 크게 보기 / 다운로드) |
 
 ## 데이터 구조 (Firebase Realtime Database)
 
@@ -21,17 +23,19 @@
     /tori    { state, label, task, updatedAt }
     /muse    { state, label, task, updatedAt }
     /claude  { state, label, task, updatedAt }
-  /messages            ← 사내 채팅방. { pushId: { sender, name, text, ts } }
+  /messages            ← 사내 채팅방. { pushId: { sender, name, text, ts, attachmentId?, fileName?, fileType?, fileSize?, isImage? } }
   /rooms
     /ceo/messages
     /content/messages
     /sales/messages
     /finance/messages
+  /files               ← 자료실. { pushId: { name, type, size, dataUrl, thumb?, sender, senderName, room, ts } }
 ```
 
 - `sender`: `ceo` | `tori` | `muse` | `claude`
 - `state`: `working`(일하는 중) | `done`(완료) | `wait`(대기)
 - `ts`: ISO 8601 문자열 (예: `2026-12-16T13:00:00+09:00`)
+- 첨부가 있는 메시지는 `attachmentId`(=`/office/files`의 키) · `fileName` · `fileType` · `fileSize` · `isImage`를 함께 기록합니다.
 
 읽기/쓰기는 REST만으로 됩니다.
 

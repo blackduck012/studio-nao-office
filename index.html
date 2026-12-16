@@ -334,6 +334,91 @@
   .floor-legend span{display:inline-flex;align-items:center;gap:5px}
   .floor-legend i{width:7px;height:7px;border-radius:50%;display:inline-block}
 
+  /* ── 첨부 · 자료실 ────────────────────── */
+  .attach-btn{
+    flex:none;width:44px;height:44px;border-radius:15px;border:1px solid rgba(36,31,28,.1);
+    background:#fff;color:var(--ink-2);font-size:17px;line-height:1;cursor:pointer;
+    display:grid;place-items:center;transition:all .16s ease;
+  }
+  .attach-btn:hover{border-color:rgba(233,113,28,.42);background:rgba(251,227,207,.35)}
+  .attach-btn:active{transform:translateY(1px)}
+  .attach-btn.has{background:rgba(251,227,207,.62);border-color:rgba(233,113,28,.38)}
+
+  .ch-attach{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+  .ch-attach[hidden]{display:none}
+  .att-chip{
+    display:inline-flex;align-items:center;gap:8px;max-width:100%;
+    padding:5px 7px 5px 5px;border-radius:12px;border:1px solid rgba(36,31,28,.1);
+    background:rgba(255,255,255,.96);font-size:11px;font-weight:700;color:var(--ink-2);
+    box-shadow:0 2px 8px rgba(122,86,51,.05);
+  }
+  .att-chip img{width:32px;height:32px;object-fit:cover;border-radius:8px;flex:none}
+  .att-chip .ico{width:32px;height:32px;border-radius:8px;display:grid;place-items:center;background:rgba(251,227,207,.7);font-size:15px;flex:none}
+  .att-chip .nm{max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--charcoal)}
+  .att-chip .sz{color:var(--muted);font-weight:600;flex:none}
+  .att-chip .x{border:0;background:rgba(36,31,28,.07);color:var(--ink-2);width:18px;height:18px;border-radius:50%;font-size:10px;cursor:pointer;line-height:1;flex:none;padding:0}
+  .attach-note{margin-top:9px;font-size:10.5px;line-height:1.5;font-weight:600;color:#A2937F}
+  .attach-note b{color:#8A7A68;font-weight:800}
+
+  .bubble.has-att{padding:7px;white-space:normal}
+  .bubble.has-att .att-text{padding:5px 6px 2px;white-space:pre-wrap;word-break:break-word}
+  .att-img{display:block;padding:0;border:0;background:rgba(36,31,28,.05);cursor:zoom-in;border-radius:10px;overflow:hidden;max-width:100%;line-height:0}
+  .att-img img{display:block;max-width:100%;max-height:300px;width:auto;height:auto;border-radius:10px}
+  .att-ph{display:grid;place-items:center;min-width:130px;min-height:76px;padding:14px 10px;font-size:10.5px;font-weight:700;color:var(--muted);line-height:1.4}
+  .att-file{display:flex;align-items:center;gap:9px;min-width:180px;cursor:pointer;padding:2px}
+  .att-ico{width:34px;height:34px;flex:none;border-radius:9px;display:grid;place-items:center;background:rgba(251,227,207,.75);font-size:16px}
+  .msg.me .att-ico{background:rgba(255,255,255,.22)}
+  .att-meta{min-width:0;display:flex;flex-direction:column;line-height:1.35}
+  .att-meta b{font-size:11.5px;font-weight:800;color:var(--charcoal);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:170px}
+  .msg.me .att-meta b{color:#fff}
+  .att-meta i{font-style:normal;font-size:10px;font-weight:650;color:var(--muted)}
+  .msg.me .att-meta i{color:rgba(255,255,255,.82)}
+  .att-dl{margin-left:auto;flex:none;padding:5px 9px;border-radius:999px;border:1px solid rgba(36,31,28,.12);background:#fff;font-family:inherit;font-size:10px;font-weight:800;color:#A8511A;cursor:pointer}
+
+  .files-view{padding:18px 16px 20px;display:none}
+  .files-view.on{display:block}
+  .files-note{
+    margin-top:12px;padding:10px 12px;border-radius:12px;
+    background:rgba(251,227,207,.42);border:1px solid rgba(233,113,28,.16);
+    font-size:10.5px;line-height:1.55;font-weight:650;color:#8A4C1C;
+  }
+  .files-bar{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+  .up-btn{
+    padding:9px 15px;border-radius:999px;border:0;
+    background:linear-gradient(160deg,#F2893C,var(--orange) 60%,var(--orange-deep));
+    color:#fff;font-family:inherit;font-size:12px;font-weight:800;cursor:pointer;
+    box-shadow:0 8px 18px rgba(233,113,28,.24);transition:transform .16s ease,box-shadow .16s ease;
+  }
+  .up-btn:hover{transform:translateY(-1px);box-shadow:0 10px 22px rgba(233,113,28,.3)}
+  .files-hint{font-size:10.5px;font-weight:650;color:var(--muted)}
+  .files-grid{margin-top:12px;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(148px,1fr))}
+  .file-card{border-radius:14px;border:1px solid var(--line-soft);background:linear-gradient(180deg,#FFFDFA,#FBF6EE);overflow:hidden;display:flex;flex-direction:column;box-shadow:0 2px 10px rgba(122,86,51,.05)}
+  .fc-thumb{height:104px;width:100%;background:rgba(36,31,28,.045);display:grid;place-items:center;cursor:zoom-in;border:0;padding:0}
+  .fc-thumb img{width:100%;height:104px;object-fit:cover;display:block}
+  .fc-thumb .big{font-size:26px;opacity:.55}
+  .fc-body{padding:9px 10px 10px;display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+  .fc-name{font-size:11.5px;font-weight:800;color:var(--charcoal);line-height:1.35;word-break:break-all}
+  .fc-meta{font-size:10px;font-weight:650;color:var(--muted);line-height:1.4}
+  .fc-acts{display:flex;gap:5px;margin-top:auto;padding-top:6px;flex-wrap:wrap}
+  .fc-btn{padding:5px 8px;border-radius:8px;border:1px solid rgba(36,31,28,.1);background:#fff;font-family:inherit;font-size:10px;font-weight:800;color:var(--ink-2);cursor:pointer}
+  .fc-btn:hover{background:rgba(250,245,238,.9)}
+  .fc-btn.danger{color:#B03A1E;border-color:rgba(176,58,30,.22);background:rgba(253,238,234,.8)}
+  .fc-btn.confirm{background:#B03A1E;color:#fff;border-color:#B03A1E}
+
+  .viewer{position:fixed;inset:0;z-index:70;background:rgba(20,16,13,.9);display:none;flex-direction:column;padding:14px;gap:10px}
+  .viewer.on{display:flex}
+  .vw-head{display:flex;align-items:center;gap:8px;color:#FFF7EE;font-size:12px;font-weight:750}
+  .vw-head .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .vw-btn{
+    flex:none;padding:7px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.3);
+    background:rgba(255,255,255,.14);color:#FFF7EE;font-family:inherit;font-size:11px;font-weight:800;
+    cursor:pointer;text-decoration:none;line-height:1.2;
+  }
+  .vw-body{flex:1;min-height:0;display:grid;place-items:center;overflow:auto}
+  .vw-body img{max-width:100%;max-height:100%;border-radius:12px;display:block}
+  .vw-body iframe{width:100%;height:100%;min-height:60vh;border:0;border-radius:12px;background:#fff}
+  .vw-body pre{margin:0;width:100%;max-height:100%;overflow:auto;background:#fff;color:#332C26;border-radius:12px;padding:14px;font-size:11px;line-height:1.6;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,Menlo,monospace}
+
   /* ── drawer ───────────────────────────── */
   .scrim{
     position:fixed;inset:0;z-index:40;background:rgba(36,31,28,.42);
@@ -481,6 +566,19 @@
     </div>
   </section>
 
+  <section class="files-view card" id="filesView" aria-label="자료실">
+    <div class="fv-head">
+      <h2>📁 자료실</h2>
+      <p id="filesCount">불러오는 중…</p>
+    </div>
+    <div class="files-note"><b>공개 오피스입니다.</b> 대외비(제안서·계약서·연락처)는 드라이브 링크로 공유해 주세요.</div>
+    <div class="files-bar">
+      <button class="up-btn" id="filesUploadBtn" type="button">＋ 파일 올리기</button>
+      <span class="files-hint">이미지 · PDF · TXT 등 · 1.5MB 권장(최대 5MB)</span>
+    </div>
+    <div class="files-grid" id="filesGrid"></div>
+  </section>
+
   <section class="chat card" id="chatView" aria-label="채팅방">
     <div class="ch-head">
       <div class="ch-hash" id="chHash">#</div>
@@ -496,10 +594,14 @@
     <div class="ch-composer">
       <div class="ch-senders" id="senders"></div>
       <div class="ch-chips" id="chips"></div>
+      <div class="ch-attach" id="attachPreview" hidden></div>
       <div class="ch-inputrow">
+        <button class="attach-btn" id="attachBtn" type="button" aria-label="파일·이미지 첨부" title="파일·이미지 첨부">📎</button>
         <textarea id="input" rows="1" placeholder="선택한 직원/대표님 이름으로 협업 메모를 남기세요"></textarea>
         <button class="send-btn" id="sendBtn" type="button">울리기</button>
       </div>
+      <div class="attach-note"><b>공개 오피스입니다.</b> 대외비(제안서·계약서·연락처)는 드라이브 링크로 공유해 주세요.</div>
+      <input type="file" id="fileInput" hidden multiple accept="image/*,.pdf,.txt,.md,.csv,.json,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.hwp,.hwpx,.zip" />
     </div>
   </section>
 
@@ -537,6 +639,15 @@
       </div>
     </div>
   </div>
+</div>
+
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="첨부 파일 보기">
+  <div class="vw-head">
+    <span class="nm" id="vwName">첨부 파일</span>
+    <a class="vw-btn" id="vwDl" href="#" download>다운로드</a>
+    <button class="vw-btn" id="vwClose" type="button">닫기</button>
+  </div>
+  <div class="vw-body" id="vwBody"></div>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -721,10 +832,13 @@
     status: {},
     lounge: {},          // office/messages
     rooms: {},           // office/rooms
+    files: {},           // office/files
     view: "lounge",
     pending: [],
+    attachments: [],     // 보내기 전 첨부 목록
     sender: store.get("nao.sender") || "ceo"
   };
+  const fileCache = new Map();
 
   function allMessages(){
     const out = [];
@@ -793,7 +907,8 @@
   /* ── 탭 ────────────────────────────────────────────────── */
   function buildTabs(){
     const tabs = [{ id:"floor", label:"전체 평면도" }, { id:"lounge", label:"사내 채팅방" }]
-      .concat(DEPT_TABS.map(id => ({ id, label: ROOMS[id].label })));
+      .concat(DEPT_TABS.map(id => ({ id, label: ROOMS[id].label })))
+      .concat([{ id:"files", label:"📁 자료실" }]);
     $("tabs").innerHTML = tabs.map(t =>
       `<button class="tab" type="button" role="tab" data-view="${t.id}" aria-selected="${t.id===state.view}">${escapeHtml(t.label)}</button>`
     ).join("");
@@ -805,8 +920,16 @@
   function selectView(id, doScroll){
     state.view = id;
     document.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-selected", String(t.dataset.view === id)));
+    const isFiles = id === "files";
     $("floorView").classList.toggle("on", id === "floor");
-    $("chatView").classList.toggle("on", id !== "floor");
+    $("filesView").classList.toggle("on", isFiles);
+    $("chatView").classList.toggle("on", !isFiles && id !== "floor");
+    if(isFiles){
+      ensureFiles();
+      renderFiles();
+      if(doScroll) window.scrollTo({ top: Math.max(0, $("filesView").offsetTop - 12), behavior: "smooth" });
+      return;
+    }
     if(id !== "floor"){
       const room = ROOMS[id] || ROOMS.lounge;
       $("chTitle").textContent = room.head;
@@ -879,8 +1002,11 @@
   function messageList(obj){
     if(!obj || typeof obj !== "object") return [];
     return Object.entries(obj)
-      .map(([id, m]) => (m && typeof m.text === "string")
-        ? { id, sender:m.sender || "ceo", name:m.name, text:m.text, ts:m.ts || null }
+      .map(([id, m]) => (m && (typeof m.text === "string" || m.attachmentId))
+        ? { id, sender:m.sender || "ceo", name:m.name,
+            text: typeof m.text === "string" ? m.text : "", ts:m.ts || null,
+            attachmentId:m.attachmentId || null, fileName:m.fileName || null,
+            fileType:m.fileType || null, fileSize:m.fileSize || 0, isImage:!!m.isImage }
         : null)
       .filter(Boolean)
       .sort((a,b) => {
@@ -913,16 +1039,19 @@
       if(dk !== curDay){ curDay = dk; html += `<div class="dayline"><span>${escapeHtml(dayLabel(m.ts))}</span></div>`; }
       const p = PEOPLE[m.sender] || PEOPLE.ceo;
       const me = m.sender === "ceo";
+      const att = attachmentHtml(m);
+      const txt = m.text ? escapeHtml(m.text) : "";
       html += `<div class="msg${me ? " me" : ""}${m.pending ? " pending" : ""}">
         <div class="avatar" style="background:linear-gradient(150deg,${hexA(p.color,.85)},${p.color})">${escapeHtml(p.initial)}</div>
         <div class="msg-body">
           <div class="msg-name">${escapeHtml(m.name || p.full)}${m.sender !== "ceo" ? " · " + escapeHtml(p.role || "") : ""}</div>
-          <div class="bubble">${escapeHtml(m.text)}</div>
+          <div class="bubble${att ? " has-att" : ""}">${att}${txt ? `<div class="att-text">${txt}</div>` : ""}</div>
           <div class="msg-time">${m.pending ? "보내는 중…" : escapeHtml(timeLabel(m.ts))}</div>
         </div>
       </div>`;
     }
     thread.innerHTML = html;
+    hydrateThread(thread);
     if(nearBottom || lastDayKey === null) thread.scrollTop = thread.scrollHeight;
     lastDayKey = curDay;
   }
@@ -967,41 +1096,457 @@
   async function send(){
     const input = $("input");
     const text = input.value.trim();
-    if(!text) return;
+    const atts = state.attachments.slice();
+    if(!text && !atts.length) return;
+
     const sender = state.sender;
-    const pend = {
-      id: "local-" + Date.now(),
-      room: state.view,
-      sender,
-      name: sender === "ceo" ? "이나현 대표" : PEOPLE[sender].full,
-      text,
-      ts: new Date().toISOString(),
-      pending: true
-    };
-    state.pending.push(pend);
-    input.value = "";
-    autoGrow();
-    renderThread();
-    try{
-      const r = await fetch(OFFICE + "/" + currentPath() + ".json", {
-        method:"POST",
-        body: JSON.stringify({ sender: pend.sender, name: pend.name, text: pend.text, ts: pend.ts })
-      });
-      if(!r.ok) throw new Error("HTTP " + r.status);
-      state.pending = state.pending.filter(p => p !== pend);
-      renderThread();
-    }catch(err){
-      state.pending = state.pending.filter(p => p !== pend);
-      input.value = text;
+    const name = sender === "ceo" ? "이나현 대표" : PEOPLE[sender].full;
+    const room = state.view;
+    const path = currentPath();
+    const ts = new Date().toISOString();
+
+    /* 글만 보내는 경우 */
+    if(!atts.length){
+      const pend = { id:"local-" + Date.now(), room, sender, name, text, ts, pending:true };
+      state.pending.push(pend);
+      input.value = "";
       autoGrow();
       renderThread();
-      toast("전송이 안 됐어요 · 연결을 확인해 주세요");
+      try{
+        const r = await fetch(OFFICE + "/" + path + ".json", {
+          method:"POST",
+          headers:{"Content-Type":"application/json"},
+          body: JSON.stringify({ sender, name, text, ts })
+        });
+        if(!r.ok) throw new Error("HTTP " + r.status);
+        state.pending = state.pending.filter(p => p !== pend);
+        renderThread();
+      }catch(err){
+        state.pending = state.pending.filter(p => p !== pend);
+        input.value = text;
+        autoGrow();
+        renderThread();
+        toast("전송이 안 됐어요 · 연결을 확인해 주세요");
+      }
+      return;
+    }
+
+    /* 첨부(＋선택한 글) 보내는 경우 */
+    const pend = atts.map((a, i) => ({
+      id:"local-" + Date.now() + "-" + i, room, sender, name,
+      text: i === 0 ? text : "", ts, pending:true,
+      attachmentId:null, fileName:a.name, fileType:a.type, fileSize:a.size,
+      isImage:a.isImage, localPreview:a.isImage ? a.previewUrl : null
+    }));
+    state.pending.push(...pend);
+    input.value = "";
+    autoGrow();
+    state.attachments = [];
+    attachPreviewRender();
+    renderThread();
+
+    let okCount = 0;
+    try{
+      for(let i = 0; i < atts.length; i++){
+        const a = atts[i];
+        const up = await uploadFile(a.file, { sender, senderName:name, room });
+        const body = {
+          sender, name, text: i === 0 ? text : "", ts,
+          attachmentId: up.id, fileName: a.name, fileType: a.type,
+          fileSize: a.size, isImage: a.isImage
+        };
+        const r = await fetch(OFFICE + "/" + path + ".json", {
+          method:"POST",
+          headers:{"Content-Type":"application/json"},
+          body: JSON.stringify(body)
+        });
+        if(!r.ok) throw new Error("HTTP " + r.status);
+        state.pending = state.pending.filter(p => p !== pend[i]);
+        okCount++;
+        renderThread();
+      }
+    }catch(err){
+      state.pending = state.pending.filter(p => pend.indexOf(p) < 0);
+      state.attachments = atts.slice(okCount).concat(state.attachments);
+      attachPreviewRender();
+      renderThread();
+      toast("첨부를 못 올렸어요 · 연결을 확인하고 다시 시도해 주세요");
+    }
+    for(const a of atts){
+      if(a.previewUrl) setTimeout(() => { try{ URL.revokeObjectURL(a.previewUrl); }catch(e){} }, 15000);
     }
   }
   function autoGrow(){
     const t = $("input");
     t.style.height = "auto";
     t.style.height = Math.min(120, t.scrollHeight) + "px";
+  }
+
+  /* ── 파일 · 이미지 (첨부 · 자료실) ─────────────────────── */
+  const MAX_FILE = 5 * 1024 * 1024;      // 하드 상한
+  const WARN_FILE = 1.5 * 1024 * 1024;   // 권장 용량
+  let attachMode = "chat";               // "chat" | "files"
+
+  function fmtSize(n){
+    if(n === undefined || n === null || n === "") return "";
+    if(n < 1024) return n + " B";
+    if(n < 1024 * 1024) return (n / 1024).toFixed(n < 10240 ? 1 : 0) + " KB";
+    return (n / 1024 / 1024).toFixed(1) + " MB";
+  }
+  function isImageFile(file){
+    if(file && file.type && /^image\//.test(file.type)) return true;
+    return /\.(png|jpe?g|webp|gif|avif|bmp|svg|heic|heif)$/i.test((file && file.name) || "");
+  }
+  function guessType(name){
+    const ext = String(name || "").toLowerCase().split(".").pop();
+    const map = {
+      pdf:"application/pdf", txt:"text/plain", md:"text/markdown", csv:"text/csv", json:"application/json",
+      png:"image/png", jpg:"image/jpeg", jpeg:"image/jpeg", webp:"image/webp", gif:"image/gif", svg:"image/svg+xml",
+      hwp:"application/x-hwp", hwpx:"application/hwp+zip", zip:"application/zip"
+    };
+    return map[ext] || "application/octet-stream";
+  }
+  function fileGlyph(type, name){
+    const t = String(type || ""), n = String(name || "").toLowerCase();
+    if(/^image\//.test(t)) return "🖼";
+    if(t === "application/pdf" || /\.pdf$/.test(n)) return "📄";
+    if(/^text\//.test(t) || /\.(txt|md|csv|json|log)$/.test(n)) return "📝";
+    if(/sheet|excel/.test(t) || /\.(xls|xlsx|csv)$/.test(n)) return "📊";
+    if(/presentation|powerpoint/.test(t) || /\.(ppt|pptx)$/.test(n)) return "📽";
+    if(/zip|compress/.test(t) || /\.(zip|7z|rar)$/.test(n)) return "🗜";
+    return "📎";
+  }
+  function readDataUrl(file){
+    return new Promise((res, rej) => {
+      const fr = new FileReader();
+      fr.onload = () => res(String(fr.result || ""));
+      fr.onerror = () => rej(fr.error || new Error("read error"));
+      fr.readAsDataURL(file);
+    });
+  }
+  function makeThumb(dataUrl){
+    return new Promise((res) => {
+      try{
+        const img = new Image();
+        img.onload = () => {
+          try{
+            const max = 520;
+            const s = Math.min(1, max / Math.max(img.width || 1, img.height || 1));
+            const c = document.createElement("canvas");
+            c.width = Math.max(1, Math.round((img.width || 1) * s));
+            c.height = Math.max(1, Math.round((img.height || 1) * s));
+            c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+            res(c.toDataURL("image/jpeg", 0.78));
+          }catch(e){ res(null); }
+        };
+        img.onerror = () => res(null);
+        img.src = dataUrl;
+      }catch(e){ res(null); }
+    });
+  }
+
+  async function uploadFile(file, meta){
+    const dataUrl = await readDataUrl(file);
+    const type = file.type || guessType(file.name);
+    const rec = {
+      name: file.name,
+      type,
+      size: file.size,
+      dataUrl,
+      sender: meta.sender,
+      senderName: meta.senderName,
+      room: meta.room,
+      ts: new Date().toISOString()
+    };
+    if(isImageFile(file)){
+      const thumb = await makeThumb(dataUrl);
+      if(thumb) rec.thumb = thumb;
+    }
+    const r = await fetch(OFFICE + "/files.json", {
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body: JSON.stringify(rec)
+    });
+    if(!r.ok) throw new Error("HTTP " + r.status);
+    const j = await r.json();
+    const id = j && j.name;
+    if(!id) throw new Error("no id");
+    fileCache.set(id, Promise.resolve(rec));
+    if(state.files && typeof state.files === "object") state.files[id] = rec;
+    return { id, rec };
+  }
+
+  function loadFile(id){
+    if(!id) return Promise.resolve(null);
+    if(fileCache.has(id)) return fileCache.get(id);
+    const p = fetch(OFFICE + "/files/" + encodeURIComponent(id) + ".json", { cache:"no-store" })
+      .then(r => r.ok ? r.json() : null)
+      .then(v => { if(!v) fileCache.delete(id); return v || null; })
+      .catch(() => { fileCache.delete(id); return null; });
+    fileCache.set(id, p);
+    return p;
+  }
+
+  /* ── 첨부 미리보기(보내기 전) ──────────────────────────── */
+  function attachPreviewRender(){
+    const box = $("attachPreview");
+    const list = state.attachments;
+    box.hidden = !list.length;
+    $("attachBtn").classList.toggle("has", list.length > 0);
+    box.innerHTML = list.map((a, i) => {
+      const thumb = (a.isImage && a.previewUrl)
+        ? `<img src="${a.previewUrl}" alt="" />`
+        : `<span class="ico">${escapeHtml(fileGlyph(a.type, a.name))}</span>`;
+      return `<span class="att-chip">${thumb}
+        <span class="nm">${escapeHtml(a.name)}</span>
+        <span class="sz">${escapeHtml(fmtSize(a.size))}</span>
+        <button class="x" type="button" data-rm="${i}" aria-label="첨부 취소">✕</button>
+      </span>`;
+    }).join("");
+  }
+  function onAttachPreviewClick(e){
+    const b = e.target.closest("[data-rm]");
+    if(!b) return;
+    const i = Number(b.dataset.rm);
+    const a = state.attachments[i];
+    if(a && a.previewUrl){ try{ URL.revokeObjectURL(a.previewUrl); }catch(err){} }
+    state.attachments.splice(i, 1);
+    attachPreviewRender();
+    $("input").focus();
+  }
+
+  function onFilesPicked(ev){
+    const input = ev.target;
+    const files = Array.from(input.files || []);
+    input.value = "";
+    if(!files.length) return;
+
+    const accepted = [];
+    for(const f of files){
+      if(f.size > MAX_FILE){ toast(`${f.name} · ${fmtSize(f.size)} — 5MB 이하만 올릴 수 있어요`); continue; }
+      accepted.push(f);
+    }
+    if(!accepted.length) return;
+
+    if(attachMode === "files"){ uploadToLibrary(accepted); return; }
+
+    for(const f of accepted){
+      const isImg = isImageFile(f);
+      state.attachments.push({
+        file:f, name:f.name, type:f.type || guessType(f.name), size:f.size, isImage:isImg,
+        previewUrl: isImg ? URL.createObjectURL(f) : null
+      });
+    }
+    attachPreviewRender();
+    if(accepted.some(f => f.size > WARN_FILE)) toast("1.5MB를 넘는 파일이 있어요 · 대외비는 드라이브 링크로 공유해 주세요");
+    $("input").focus();
+  }
+
+  async function uploadToLibrary(files){
+    const sender = state.sender;
+    const senderName = sender === "ceo" ? PEOPLE.ceo.full : PEOPLE[sender].full;
+    for(const f of files){
+      toast(`${f.name} 올리는 중…`);
+      try{
+        await uploadFile(f, { sender, senderName, room:"files" });
+        toast(`${f.name} 올렸어요`);
+      }catch(err){
+        toast(`${f.name} 업로드가 안 됐어요 · 연결을 확인해 주세요`);
+      }
+    }
+    renderFiles();
+  }
+
+  /* ── 말풍선 안의 첨부 ──────────────────────────────────── */
+  function attachmentHtml(m){
+    if(!m.attachmentId && !m.localPreview) return "";
+    const name = m.fileName || "첨부파일";
+    if(m.isImage){
+      const src = m.localPreview || "";
+      return `<button class="att-img" type="button" data-open="${escapeHtml(m.attachmentId || "")}" aria-label="${escapeHtml(name)} 크게 보기">${
+        src ? `<img src="${escapeHtml(src)}" alt="${escapeHtml(name)}" />` : `<span class="att-ph">이미지 불러오는 중…</span>`
+      }</button>`;
+    }
+    return `<div class="att-file" data-open="${escapeHtml(m.attachmentId || "")}">
+      <span class="att-ico">${escapeHtml(fileGlyph(m.fileType, name))}</span>
+      <span class="att-meta"><b>${escapeHtml(name)}</b><i>${escapeHtml(fmtSize(m.fileSize))}</i></span>
+      <button class="att-dl" type="button" data-dl-id="${escapeHtml(m.attachmentId || "")}">받기</button>
+    </div>`;
+  }
+  function hydrateThread(root){
+    root.querySelectorAll(".att-img[data-open]").forEach(el => {
+      const fid = el.dataset.open;
+      if(!fid || el.querySelector("img")) return;
+      loadFile(fid).then(f => {
+        if(!el.isConnected) return;
+        if(!f){ el.innerHTML = `<span class="att-ph">파일이 삭제됐어요</span>`; return; }
+        const src = f.thumb || f.dataUrl || "";
+        if(!src){ el.innerHTML = `<span class="att-ph">미리보기를 못 불러왔어요</span>`; return; }
+        el.innerHTML = `<img src="${escapeHtml(src)}" alt="${escapeHtml(f.name || "")}" loading="lazy" />`;
+      });
+    });
+  }
+  function onThreadClick(e){
+    const dl = e.target.closest("[data-dl-id]");
+    if(dl){
+      if(dl.dataset.dlId) downloadFile(dl.dataset.dlId);
+      else toast("아직 올라가는 중이에요");
+      return;
+    }
+    const op = e.target.closest("[data-open]");
+    if(!op) return;
+    if(op.dataset.open) openViewer(op.dataset.open);
+  }
+
+  /* ── 보기 · 다운로드 ───────────────────────────────────── */
+  function dataUrlToText(dataUrl){
+    try{
+      const s = String(dataUrl || "");
+      const i = s.indexOf(",");
+      if(i < 0) return "";
+      const meta = s.slice(0, i), b64 = s.slice(i + 1);
+      if(!/;base64/i.test(meta)) return decodeURIComponent(b64);
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for(let k = 0; k < bin.length; k++) bytes[k] = bin.charCodeAt(k);
+      return new TextDecoder("utf-8").decode(bytes);
+    }catch(e){ return ""; }
+  }
+  async function openViewer(id){
+    const f = await loadFile(id);
+    if(!f){ toast("파일을 찾을 수 없어요"); return; }
+    const name = f.name || "첨부 파일";
+    const type = f.type || guessType(name);
+    $("vwName").textContent = name;
+    $("vwDl").href = f.dataUrl || "#";
+    $("vwDl").setAttribute("download", name);
+    const body = $("vwBody");
+    if(!f.dataUrl){
+      body.innerHTML = `<div class="empty" style="color:#EADFD2"><div class="big">📎</div><b>${escapeHtml(name)}</b><span>파일 내용을 불러오지 못했어요</span></div>`;
+    } else if(isImageFile({ name, type })){
+      body.innerHTML = `<img src="${escapeHtml(f.dataUrl)}" alt="${escapeHtml(name)}" />`;
+    } else if(type === "application/pdf" || /\.pdf$/i.test(name)){
+      body.innerHTML = `<iframe src="${escapeHtml(f.dataUrl)}" title="PDF 미리보기"></iframe>`;
+    } else if(/^text\//.test(type) || /\.(txt|md|csv|json|log)$/i.test(name)){
+      body.innerHTML = `<pre>${escapeHtml(dataUrlToText(f.dataUrl))}</pre>`;
+    } else {
+      body.innerHTML = `<div class="empty" style="color:#EADFD2"><div class="big">${escapeHtml(fileGlyph(type, name))}</div><b>${escapeHtml(name)}</b><span>이 형식은 미리보기를 지원하지 않아요 · 다운로드해 주세요</span></div>`;
+    }
+    $("viewer").classList.add("on");
+    document.body.style.overflow = "hidden";
+  }
+  function closeViewer(){
+    $("viewer").classList.remove("on");
+    $("vwBody").innerHTML = "";
+    if(!$("scrim").classList.contains("on")) document.body.style.overflow = "";
+  }
+  async function downloadFile(id, fallbackName){
+    const f = await loadFile(id);
+    if(!f || !f.dataUrl){ toast("파일을 찾을 수 없어요"); return; }
+    const a = document.createElement("a");
+    a.href = f.dataUrl;
+    a.download = f.name || fallbackName || "download";
+    a.rel = "noopener";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  }
+
+  /* ── 자료실 ─────────────────────────────────────────────── */
+  function ensureFiles(){
+    stream("files", "files", (d) => { state.files = (d && typeof d === "object") ? d : {}; });
+  }
+  function fileList(){
+    const obj = state.files;
+    if(!obj || typeof obj !== "object") return [];
+    return Object.entries(obj)
+      .map(([id, f]) => (f && typeof f === "object") ? Object.assign({ id }, f) : null)
+      .filter(Boolean)
+      .sort((a, b) => {
+        const ta = a.ts ? Date.parse(a.ts) : 0, tb = b.ts ? Date.parse(b.ts) : 0;
+        return tb - ta;
+      });
+  }
+  function renderFiles(){
+    const grid = $("filesGrid");
+    if(!grid) return;
+    const loaded = !!(streams.files && streams.files.loaded);
+    const list = fileList();
+    $("filesCount").textContent = loaded ? `파일 ${list.length}개 · 최신순` : "불러오는 중…";
+    if(!list.length){
+      grid.innerHTML = `<div class="empty" style="grid-column:1/-1">
+        <div class="big">${loaded ? "📁" : "⌛"}</div>
+        <b>${loaded ? "아직 올린 파일이 없어요" : "자료실을 불러오는 중…"}</b>
+        <span>${loaded ? "위의 ‘파일 올리기’로 첫 파일을 올려보세요." : "잠시만 기다려 주세요."}</span>
+      </div>`;
+      return;
+    }
+    grid.innerHTML = list.map(f => {
+      const isImg = /^image\//.test(f.type || "") || isImageFile({ name:f.name, type:f.type });
+      const src = f.thumb || (isImg ? f.dataUrl : "");
+      const thumb = src
+        ? `<img src="${escapeHtml(src)}" alt="${escapeHtml(f.name || "")}" loading="lazy" />`
+        : `<span class="big">${escapeHtml(fileGlyph(f.type, f.name))}</span>`;
+      const meta = [fmtSize(f.size), f.senderName, timeLabel(f.ts)].filter(Boolean).map(x => escapeHtml(x)).join(" · ");
+      return `<div class="file-card" data-fid="${escapeHtml(f.id)}">
+        <button class="fc-thumb" type="button" data-prev="${escapeHtml(f.id)}" aria-label="${escapeHtml(f.name || "파일")} 미리보기">${thumb}</button>
+        <div class="fc-body">
+          <div class="fc-name">${escapeHtml(f.name || "이름 없는 파일")}</div>
+          <div class="fc-meta">${meta}</div>
+          <div class="fc-acts">
+            <button class="fc-btn" type="button" data-prev="${escapeHtml(f.id)}">미리보기</button>
+            <button class="fc-btn" type="button" data-dl="${escapeHtml(f.id)}">다운로드</button>
+            <button class="fc-btn danger" type="button" data-del="${escapeHtml(f.id)}">삭제</button>
+          </div>
+        </div>
+      </div>`;
+    }).join("");
+  }
+  let delArm = null;
+  function armDelete(btn){
+    const id = btn.dataset.del;
+    if(delArm && delArm.id === id && delArm.btn === btn){
+      clearTimeout(delArm.t);
+      delArm = null;
+      deleteFile(id);
+      return;
+    }
+    if(delArm){
+      clearTimeout(delArm.t);
+      if(delArm.btn && delArm.btn.isConnected){
+        delArm.btn.textContent = "삭제";
+        delArm.btn.classList.remove("confirm");
+      }
+    }
+    btn.textContent = "정말 삭제?";
+    btn.classList.add("confirm");
+    delArm = { id, btn, t: setTimeout(() => {
+      if(btn.isConnected){ btn.textContent = "삭제"; btn.classList.remove("confirm"); }
+      delArm = null;
+    }, 3000) };
+  }
+  async function deleteFile(id){
+    const rec = state.files && state.files[id];
+    const nm = (rec && rec.name) ? rec.name : "파일";
+    try{
+      const r = await fetch(OFFICE + "/files/" + encodeURIComponent(id) + ".json", { method:"DELETE" });
+      if(!r.ok) throw new Error("HTTP " + r.status);
+      fileCache.delete(id);
+      if(state.files && state.files[id]) delete state.files[id];
+      renderFiles();
+      renderThread();
+      toast(nm + " 삭제했어요");
+    }catch(err){
+      toast("삭제가 안 됐어요 · 연결을 확인해 주세요");
+    }
+  }
+  function onFilesGridClick(e){
+    const prev = e.target.closest("[data-prev]");
+    if(prev){ openViewer(prev.dataset.prev); return; }
+    const dl = e.target.closest("[data-dl]");
+    if(dl){ downloadFile(dl.dataset.dl); return; }
+    const del = e.target.closest("[data-del]");
+    if(del){ armDelete(del); return; }
   }
 
   /* ── 프롬프트 ───────────────────────────────────────────── */
@@ -1063,8 +1608,8 @@ curl '${OFFICE}/messages.json'
     $("tabClaude").setAttribute("aria-selected", String(promptTab === "claude"));
     $("promptText").textContent = PROMPTS[promptTab];
     const rows = promptTab === "muse"
-      ? [["상태", "/office/status/muse.json"], ["채팅방", "/office/messages.json"], ["콘텐츠팀", "/office/rooms/content/messages.json"]]
-      : [["상태", "/office/status/claude.json"], ["채팅방", "/office/messages.json"], ["재무·일정", "/office/rooms/finance/messages.json"]];
+      ? [["상태", "/office/status/muse.json"], ["채팅방", "/office/messages.json"], ["콘텐츠팀", "/office/rooms/content/messages.json"], ["자료실", "/office/files.json"]]
+      : [["상태", "/office/status/claude.json"], ["채팅방", "/office/messages.json"], ["재무·일정", "/office/rooms/finance/messages.json"], ["자료실", "/office/files.json"]];
     $("endpoints").innerHTML = rows.map(([k,v]) =>
       `<div class="end-row"><code>${escapeHtml(k)}</code><code>${escapeHtml(BASE + v)}</code></div>`
     ).join("");
@@ -1079,7 +1624,7 @@ curl '${OFFICE}/messages.json'
   }
   function closeDrawer(){
     $("scrim").classList.remove("on");
-    document.body.style.overflow = "";
+    if(!$("viewer").classList.contains("on")) document.body.style.overflow = "";
   }
   async function copyPrompt(){
     const text = PROMPTS[promptTab];
@@ -1111,6 +1656,7 @@ curl '${OFFICE}/messages.json'
       raf = null;
       renderBoard();
       if(state.view === "floor") renderFloor();
+      else if(state.view === "files") renderFiles();
       else renderThread();
     });
   }
@@ -1122,6 +1668,15 @@ curl '${OFFICE}/messages.json'
     buildSenders();
     buildChips();
     $("sendBtn").addEventListener("click", send);
+    $("attachBtn").addEventListener("click", () => { attachMode = "chat"; $("fileInput").click(); });
+    $("fileInput").addEventListener("change", onFilesPicked);
+    $("attachPreview").addEventListener("click", onAttachPreviewClick);
+    $("filesUploadBtn").addEventListener("click", () => { attachMode = "files"; $("fileInput").click(); });
+    $("filesGrid").addEventListener("click", onFilesGridClick);
+    $("thread").addEventListener("click", onThreadClick);
+    $("vwClose").addEventListener("click", closeViewer);
+    $("viewer").addEventListener("click", (e) => { if(e.target === $("viewer")) closeViewer(); });
+    document.addEventListener("keydown", (e) => { if(e.key === "Escape") closeViewer(); });
     $("input").addEventListener("input", autoGrow);
     $("input").addEventListener("keydown", (e) => {
       if(e.key === "Enter" && !e.shiftKey && !e.isComposing){ e.preventDefault(); send(); }
