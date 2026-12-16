@@ -286,7 +286,8 @@
   .sheet-topbar{display:flex;align-items:center;justify-content:space-between;padding:8px 20px 6px;flex:0 0 auto;}
   .sheet-topbar-label{font-size:12.5px;font-weight:800;color:var(--muted);}
   .sheet-close{font-size:13.5px;font-weight:800;color:var(--text);background:var(--line-soft);border-radius:999px;padding:7px 13px;}
-  .sheet-body{overflow-y:auto;padding:4px 20px 16px;-webkit-overflow-scrolling:touch;}
+  .sheet-body{overflow-y:auto;padding:4px 20px 16px;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+  .sheet-body::-webkit-scrollbar{display:none;}
   .sheet-badges{display:flex;align-items:center;gap:6px;}
   .sheet-title{margin:8px 0 0;font-size:22px;font-weight:800;letter-spacing:-.04em;line-height:1.3;}
   .sheet-region{display:flex;align-items:center;gap:4px;margin-top:5px;font-size:12.5px;font-weight:700;color:var(--muted);}
@@ -351,7 +352,7 @@
       <div class="search-row">
         <div class="search-wrap">
           <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <input class="search-input" id="searchInput" type="search" placeholder="시설명, 지역, 키워드로 검색해 보세요" autocomplete="off" enterkeyhint="search" aria-label="시설명, 지역, 키워드로 검색해 보세요">
+          <input class="search-input" id="searchInput" type="search" placeholder="시설명, 지역, 키워드 검색" autocomplete="off" enterkeyhint="search" aria-label="시설명, 지역, 키워드 검색">
           <button class="search-clear" id="searchClear" type="button" aria-label="검색어 지우기" hidden>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
           </button>
@@ -593,17 +594,17 @@ const DATA = {"meta": {"appTitle": "찜콩", "updated": "2026.12", "count": 35},
   const COND_META = {
     tired: {
       label: "피곤해요",
-      pool: [22, 32, 13, 17, 26, 28, 10, 33, 12, 19],
+      pool: [22, 13, 17, 26, 28, 10, 33, 12, 25, 31],
       closing: "몸을 따뜻하게 녹이고 푹 쉬기 좋아요."
     },
     stress: {
       label: "스트레스 풀래요",
-      pool: [19, 27, 29, 13, 12, 18, 25, 16, 7, 34],
+      pool: [29, 13, 12, 18, 25, 16, 7, 28, 31, 15],
       closing: "땀을 쫙 빼고 머리를 비우기 좋아요."
     },
     quiet: {
       label: "조용히 쉴래요",
-      pool: [1, 2, 3, 4, 30, 34, 21, 8, 20, 11],
+      pool: [1, 2, 3, 4, 30, 21, 8, 20, 11, 6],
       closing: "말 걸릴 일 없이 조용히 나만의 시간을 보내기 좋아요."
     },
     light: {
