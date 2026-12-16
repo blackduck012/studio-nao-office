@@ -236,7 +236,8 @@
   .sheet-close{width:36px;height:36px;border-radius:50%;background:#F2F4F6;display:grid;place-items:center;color:#4E5968;transition:background .15s;}
   .sheet-close:hover{background:#E8EBEF;}
   .sheet-close svg{width:17px;height:17px;}
-  .sheet-body{overflow-y:auto;overscroll-behavior:contain;padding:8px 20px 20px;flex:1 1 auto;-webkit-overflow-scrolling:touch;}
+  .sheet-body{overflow-y:auto;overscroll-behavior:contain;padding:8px 20px 20px;flex:1 1 auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none;}
+  .sheet-body::-webkit-scrollbar{display:none;width:0;height:0;}
   .sheet-title-row{margin-bottom:10px;}
   .sheet-title{margin:0;font-size:23px;font-weight:800;letter-spacing:-.04em;line-height:1.28;word-break:keep-all;}
   .sheet-region{display:flex;align-items:center;gap:4px;margin-top:7px;font-size:13px;font-weight:600;color:var(--muted);letter-spacing:-.01em;}
@@ -681,7 +682,6 @@ const DATA = {"meta":{"appTitle":"핫한 사우나·찜질방","subtitle":"인�
     activeSheetId = id;
     el.sheetBody.innerHTML = sheetHtml(f);
     el.sheetBody.scrollTop = 0;
-    el.sheetTopBadge.textContent = f.category;
 
     syncSheetFav(id);
     const first = (f.links || [])[0];
