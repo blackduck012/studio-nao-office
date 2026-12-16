@@ -1741,6 +1741,17 @@
   /* ── 자료실 ─────────────────────────────────────────────── */
   function ensureFiles(){
     stream("files", "files", (d) => { state.files = (d && typeof d === "object") ? d : {}; });
+    // 실시간 연결이 늦게 잡히는 경우가 있어, 첫 진입에 한 번만 직접 읽어 바로 채우기
+    if((streams.files && streams.files.loaded) || ensureFiles._once) return;
+    ensureFiles._once = true;
+    fetch(OFFICE + "/files.json", { cache:"no-store" })
+      .then(r => r.ok ? r.json() : null)
+      .then(d => {
+        if(streams.files && streams.files.loaded) return;
+        state.files = (d && typeof d === "object") ? d : {};
+        renderFiles();
+      })
+      .catch(() => {});
   }
   function fileList(){
     const obj = state.files;
@@ -1899,11 +1910,12 @@
     if(!grid) return;
     const loaded = !!(streams.files && streams.files.loaded);
     const all = fileList();
+    const ready = loaded || all.length > 0;
     const list = visibleFiles();
     const linkCnt = all.filter(isLinkItem).length;
     const fileCnt = all.length - linkCnt;
     if($("filesCount")){
-      $("filesCount").textContent = loaded
+      $("filesCount").textContent = ready
         ? (list.length === all.length
             ? `총 ${all.length}개 · 파일 ${fileCnt} · 링크 ${linkCnt}`
             : `총 ${all.length}개 중 ${list.length}개`)
@@ -1912,9 +1924,9 @@
     syncFileFilters(all);
     if(!all.length){
       const html = `<div class="empty" style="grid-column:1/-1">
-        <div class="big">${loaded ? "📁" : "⌛"}</div>
-        <b>${loaded ? "아직 올린 자료가 없어요" : "자료실을 불러오는 중…"}</b>
-        <span>${loaded ? "위의 ‘파일 올리기’·‘링크 올리기’로 첫 자료를 남겨보세요." : "잠시만 기다려 주세요."}</span>
+        <div class="big">${ready ? "📁" : "⌛"}</div>
+        <b>${ready ? "아직 올린 자료가 없어요" : "자료실을 불러오는 중…"}</b>
+        <span>${ready ? "위의 ‘파일 올리기’·‘링크 올리기’로 첫 자료를 남겨보세요." : "잠시만 기다려 주세요."}</span>
       </div>`;
       paintFiles(html);
       return;
