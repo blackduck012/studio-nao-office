@@ -237,6 +237,8 @@
     box-shadow:0 6px 16px rgba(233,113,28,.24);
   }
   .msg-time{font-size:10px;color:#A79A8E;margin:5px 3px 0;font-weight:600}
+  .msg.pending .bubble{opacity:.62}
+  .msg.pending .msg-time{color:var(--orange-deep)}
 
   .empty{
     display:flex;flex-direction:column;align-items:center;justify-content:center;
@@ -387,6 +389,7 @@
     font-family:ui-monospace,Menlo,monospace;font-size:10px;background:rgba(36,31,28,.06);
     padding:3px 7px;border-radius:6px;color:#4A4038;overflow-wrap:anywhere;
   }
+  .end-row code:first-child{flex:none;white-space:nowrap;background:transparent;padding:0;color:var(--muted);font-family:inherit;font-weight:700}
 
   .toast{
     position:fixed;left:50%;bottom:26px;transform:translate(-50%,16px);
@@ -713,6 +716,7 @@
     lounge: {},          // office/messages
     rooms: {},           // office/rooms
     view: "lounge",
+    pending: [],
     sender: store.get("nao.sender") || "ceo"
   };
 
@@ -854,11 +858,15 @@
     return room.path;
   }
   function currentMessages(){
-    if(state.view === "lounge"){
-      return messageList(state.lounge);
-    }
-    const room = state.rooms[state.view];
-    return messageList(room && room.messages);
+    const base = state.view === "lounge"
+      ? messageList(state.lounge)
+      : messageList(state.rooms[state.view] && state.rooms[state.view].messages);
+    const pend = state.pending.filter(p => p.room === state.view).map(p => Object.assign({}, p));
+    return base.concat(pend).sort((a,b) => {
+      const ta = a.ts ? Date.parse(a.ts) : 0, tb = b.ts ? Date.parse(b.ts) : 0;
+      if(ta !== tb) return ta - tb;
+      return String(a.id).localeCompare(String(b.id));
+    });
   }
   function messageList(obj){
     if(!obj || typeof obj !== "object") return [];
@@ -896,12 +904,12 @@
       if(dk !== curDay){ curDay = dk; html += `<div class="dayline"><span>${escapeHtml(dayLabel(m.ts))}</span></div>`; }
       const p = PEOPLE[m.sender] || PEOPLE.ceo;
       const me = m.sender === "ceo";
-      html += `<div class="msg${me ? " me" : ""}">
+      html += `<div class="msg${me ? " me" : ""}${m.pending ? " pending" : ""}">
         <div class="avatar" style="background:linear-gradient(150deg,${hexA(p.color,.85)},${p.color})">${escapeHtml(p.initial)}</div>
         <div class="msg-body">
           <div class="msg-name">${escapeHtml(m.name || p.full)}${m.sender !== "ceo" ? " · " + escapeHtml(p.role || "") : ""}</div>
           <div class="bubble">${escapeHtml(m.text)}</div>
-          <div class="msg-time">${escapeHtml(timeLabel(m.ts))}</div>
+          <div class="msg-time">${m.pending ? "보내는 중…" : escapeHtml(timeLabel(m.ts))}</div>
         </div>
       </div>`;
     }
@@ -951,29 +959,34 @@
     const input = $("input");
     const text = input.value.trim();
     if(!text) return;
-    const btn = $("sendBtn");
-    btn.disabled = true;
     const sender = state.sender;
-    const payload = {
+    const pend = {
+      id: "local-" + Date.now(),
+      room: state.view,
       sender,
       name: sender === "ceo" ? "이나현 대표" : PEOPLE[sender].full,
       text,
-      ts: new Date().toISOString()
+      ts: new Date().toISOString(),
+      pending: true
     };
+    state.pending.push(pend);
+    input.value = "";
+    autoGrow();
+    renderThread();
     try{
       const r = await fetch(OFFICE + "/" + currentPath() + ".json", {
         method:"POST",
-        body: JSON.stringify(payload)
+        body: JSON.stringify({ sender: pend.sender, name: pend.name, text: pend.text, ts: pend.ts })
       });
       if(!r.ok) throw new Error("HTTP " + r.status);
-      input.value = "";
-      autoGrow();
-      toast("메모를 남겼어요");
-      setTimeout(renderThread, 250);
+      state.pending = state.pending.filter(p => p !== pend);
+      renderThread();
     }catch(err){
+      state.pending = state.pending.filter(p => p !== pend);
+      input.value = text;
+      autoGrow();
+      renderThread();
       toast("전송이 안 됐어요 · 연결을 확인해 주세요");
-    }finally{
-      btn.disabled = false;
     }
   }
   function autoGrow(){
