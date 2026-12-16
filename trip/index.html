@@ -156,15 +156,21 @@
   .b-tip b{color:var(--ink-2);font-weight:500}
 
   /* ---------- directory ---------- */
-  .filters{position:sticky;top:48px;z-index:30;background:rgba(250,247,242,.95);
+  .filters{position:sticky;top:48px;z-index:30;background:rgba(250,247,242,.96);
     backdrop-filter:saturate(140%) blur(8px);-webkit-backdrop-filter:saturate(140%) blur(8px);
-    padding:12px 0 10px;border-bottom:1px solid var(--line-soft);margin-bottom:6px}
+    padding:9px 0 8px;border-bottom:1px solid var(--line-soft);margin-bottom:2px}
+  .filters .bar{display:flex;align-items:center;gap:10px}
+  .filters .bar .count{flex:0 0 auto;padding:0;white-space:nowrap}
+  .filters .chip-row{flex:1;min-width:0}
+  .filter-sub{padding:12px 0 2px}
+  .filter-sub .count{padding-top:6px}
   .chip-row{display:flex;gap:6px;flex-wrap:wrap;padding-bottom:6px}
   .chip-row#dayChips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .chip-row#areaChips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
   .chip-row::-webkit-scrollbar{display:none}
   .chip{
     flex:0 0 auto;border:1px solid var(--line);background:transparent;color:var(--ink-2);
-    font-family:"Noto Sans KR",sans-serif;font-size:12.5px;padding:6px 11px;border-radius:999px;cursor:pointer;
+    font-family:"Noto Sans KR",sans-serif;font-size:12.5px;padding:5px 11px;border-radius:999px;cursor:pointer;
     white-space:nowrap;transition:.15s;
   }
   .chip[aria-pressed="true"]{background:var(--ink);color:#FBF8F2;border-color:var(--ink)}
@@ -300,15 +306,19 @@
   <section class="panel" id="panel-food">
     <div class="route-head" style="margin-bottom:10px">
       <span class="label">Directory</span>
-      <span class="count" id="foodCount"></span>
     </div>
     <div class="filters">
-      <div class="chip-row" id="dayChips">
-        <button class="chip dayf" data-day="fri" aria-pressed="false">금 1/15</button>
-        <button class="chip dayf" data-day="sat" aria-pressed="false">토 1/16</button>
-        <button class="chip dayf" data-day="sun" aria-pressed="false">일 1/17</button>
-        <button class="chip dayf" data-day="mon" aria-pressed="false">월 1/18</button>
+      <div class="bar">
+        <span class="count" id="foodCount"></span>
+        <div class="chip-row" id="dayChips">
+          <button class="chip dayf" data-day="fri" aria-pressed="false">금 1/15</button>
+          <button class="chip dayf" data-day="sat" aria-pressed="false">토 1/16</button>
+          <button class="chip dayf" data-day="sun" aria-pressed="false">일 1/17</button>
+          <button class="chip dayf" data-day="mon" aria-pressed="false">월 1/18</button>
+        </div>
       </div>
+    </div>
+    <div class="filter-sub">
       <div class="chip-row" id="areaChips">
         <button class="chip" data-area="all" aria-pressed="true">전체</button>
         <button class="chip" data-area="교토" aria-pressed="false">교토</button>
