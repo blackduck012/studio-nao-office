@@ -1073,11 +1073,20 @@
   function fitViewport(){
     const wrapEl = document.querySelector(".wrap");
     if(!wrapEl) return;
-    if(!isMobile()){ wrapEl.style.height = ""; wrapEl.style.top = ""; return; }
+    if(!isMobile()){ wrapEl.style.height = ""; wrapEl.style.top = ""; syncComposerCopy(); return; }
+    syncComposerCopy();
     const vv = window.visualViewport;
     const h = (vv && vv.height) ? vv.height : window.innerHeight;
     wrapEl.style.height = Math.round(h) + "px";
     wrapEl.style.top = Math.round((vv && vv.offsetTop) || 0) + "px";
+  }
+  /* 모바일 입력창은 한 줄에 들어오는 안내문으로 */
+  function syncComposerCopy(){
+    const t = $("input");
+    if(!t) return;
+    t.placeholder = isMobile()
+      ? "협업 메모를 남기세요"
+      : "선택한 직원/대표님 이름으로 협업 메모를 남기세요";
   }
 
   function selectView(id, doScroll){
