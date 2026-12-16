@@ -1768,7 +1768,20 @@
   ];
   const filesFilter = { sender:"all", kind:"all" };
 
-  function isLinkItem(f){ return !!f && f.kind === "link"; }
+  function isLinkItem(f){
+    if(!f) return false;
+    if(f.kind === "link") return true;
+    // kind 없이 올라온 링크도 읽히게 (뮤즈·클로드가 직접 POST한 경우 등)
+    if(!f.dataUrl && !/^image\//.test(f.type || "") && /^https?:\/\//i.test(String(f.url || f.link || f.href || ""))) return true;
+    return false;
+  }
+  function itemUrl(f){
+    return (f && (f.url || f.link || f.href)) || "";
+  }
+  function itemName(f){
+    const n = (f && (f.name || f.title)) || "";
+    return String(n).trim();
+  }
   function linkHost(url){
     try{ return new URL(String(url || "")).hostname.replace(/^www\./i, ""); }
     catch(e){ return "링크"; }
@@ -1833,13 +1846,15 @@
   }
   function linkCardHtml(f){
     const id = escapeHtml(f.id);
-    const url = normUrl(f.url);
-    const host = linkHost(f.url);
+    const rawUrl = itemUrl(f);
+    const url = normUrl(rawUrl);
+    const host = linkHost(rawUrl);
     const who = f.senderName || senderLabel(f.sender);
+    const title = itemName(f) || host;
     const meta = ["🔗 링크", who, timeLabel(f.ts)].filter(Boolean).map(x => escapeHtml(x)).join(" · ");
     const openAttrs = `href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer"`;
     const thumb = url
-      ? `<a class="fc-thumb" ${openAttrs} aria-label="${escapeHtml(f.name || host)} · 새 탭에서 열기"><span class="lk-ico">🔗</span><span class="lk-dom">${escapeHtml(host)}</span></a>`
+      ? `<a class="fc-thumb" ${openAttrs} aria-label="${escapeHtml(title)} · 새 탭에서 열기"><span class="lk-ico">🔗</span><span class="lk-dom">${escapeHtml(host)}</span></a>`
       : `<span class="fc-thumb"><span class="lk-ico">🔗</span><span class="lk-dom">${escapeHtml(host)}</span></span>`;
     const openBtn = url
       ? `<a class="fc-btn" ${openAttrs}>열기</a>`
@@ -1847,7 +1862,7 @@
     return `<div class="file-card is-link" data-fid="${id}">
       ${thumb}
       <div class="fc-body">
-        <div class="fc-name">${escapeHtml(f.name || host)}</div>
+        <div class="fc-name">${escapeHtml(title)}</div>
         <div class="fc-meta">${meta}</div>
         <div class="fc-acts">
           ${openBtn}
@@ -1999,7 +2014,7 @@
   }
   async function copyLink(id){
     const rec = state.files && state.files[id];
-    const url = rec ? normUrl(rec.url) : "";
+    const url = rec ? normUrl(itemUrl(rec)) : "";
     if(!url){ toast("링크 주소를 찾지 못했어요"); return; }
     try{
       if(navigator.clipboard && navigator.clipboard.writeText) await navigator.clipboard.writeText(url);
@@ -2038,7 +2053,7 @@
   }
   async function deleteFile(id){
     const rec = state.files && state.files[id];
-    const nm = (rec && rec.name) ? rec.name : "파일";
+    const nm = (rec && itemName(rec)) || "파일";
     try{
       const r = await fetch(OFFICE + "/files/" + encodeURIComponent(id) + ".json", { method:"DELETE" });
       if(!r.ok) throw new Error("HTTP " + r.status);
