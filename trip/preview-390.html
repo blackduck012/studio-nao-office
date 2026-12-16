@@ -6,22 +6,23 @@
 <title>390 preview — trip</title>
 <style>
   html,body{margin:0;padding:0;background:#E7E2D8}
-  .wrap{width:390px;margin:10px auto}
-  iframe{display:block;width:390px;height:900px;border:0;background:#FAF7F2;box-shadow:0 8px 30px rgba(0,0,0,.12)}
+  .frame{width:390px;height:900px;overflow:hidden;margin:10px auto;background:#FAF7F2;
+         box-shadow:0 8px 30px rgba(0,0,0,.12);position:relative}
+  iframe{display:block;width:390px;border:0;background:#FAF7F2}
 </style>
 </head>
 <body>
-<div class="wrap"><iframe id="pv" src="./index.html" width="390" height="900"></iframe></div>
+<div class="frame"><iframe id="pv" src="./index.html" width="390" height="7000" scrolling="no"></iframe></div>
 <script>
 (function(){
   var q = new URLSearchParams(location.search);
-  var view = q.get('view');           // plan | food | ready | luggage
-  var route = q.get('route');         // A | B | C
+  var view = q.get('view');
+  var route = q.get('route');
+  var day = q.get('day');
   var y = Number(q.get('y')||0);
-  var day = q.get('day');             // fri | sat | sun | mon
   var fr = document.getElementById('pv');
   fr.addEventListener('load', function(){
-    var d = fr.contentDocument, w = fr.contentWindow;
+    var d = fr.contentDocument;
     try{
       if(view){
         var t = d.querySelector('nav.tabs button[data-panel="'+view+'"]');
@@ -35,8 +36,11 @@
         var c = d.querySelector('#dayChips .chip[data-day="'+day+'"]');
         if(c) c.click();
       }
-      w.scrollTo(0, y);
-    }catch(e){ document.title = 'ERR '+e.message; }
+    }catch(e){ document.title='ERR '+e.message; }
+    fr.style.marginTop = (-y) + 'px';
+    // report height for tooling
+    var h = d.documentElement.scrollHeight;
+    document.title = 'preview h=' + h;
   });
 })();
 </script>

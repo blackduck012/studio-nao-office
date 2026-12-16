@@ -27,6 +27,7 @@
   html{-webkit-text-size-adjust:100%}
   body{
     margin:0;
+    overflow-x:hidden;
     background:var(--washi);
     color:var(--ink);
     font-family:"Noto Sans KR",-apple-system,BlinkMacSystemFont,"Hiragino Sans","Apple SD Gothic Neo",sans-serif;
@@ -55,15 +56,16 @@
   }
   h1.title .thin{font-weight:300;color:var(--ink-2)}
   .subtitle{font-size:14px;color:var(--ink-2);letter-spacing:.01em}
-  .stairs{display:flex;gap:18px;align-items:flex-start;justify-content:space-between}
+  .stairs{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+  .stairs > div:first-child{min-width:0}
   .vertical{
-    writing-mode:vertical-rl;font-family:"Noto Serif KR",serif;font-size:11px;
-    letter-spacing:.42em;color:var(--ink-3);padding-top:4px;white-space:nowrap;
+    writing-mode:vertical-rl;font-family:"Noto Serif KR",serif;font-size:10px;
+    letter-spacing:.34em;color:var(--ink-3);padding-top:3px;white-space:nowrap;
   }
   .stamp{
-    width:38px;height:38px;flex:0 0 38px;border:1.5px solid var(--vermilion);border-radius:3px;
+    width:34px;height:34px;flex:0 0 34px;border:1.4px solid var(--vermilion);border-radius:3px;
     display:flex;align-items:center;justify-content:center;
-    color:var(--vermilion);font-family:"Noto Serif KR",serif;font-size:17px;font-weight:600;
+    color:var(--vermilion);font-family:"Noto Serif KR",serif;font-size:15px;font-weight:600;
     line-height:1;transform:rotate(-2deg);opacity:.9;
   }
 
@@ -114,8 +116,8 @@
   }
 
   /* ---------- day ---------- */
-  .day{margin-top:38px}
-  .day-head{display:flex;align-items:flex-end;justify-content:space-between;border-bottom:1px solid var(--ink);padding-bottom:9px}
+  .day{margin-top:44px}
+  .day-head{display:flex;align-items:flex-end;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;border-bottom:1px solid var(--ink);padding-bottom:9px}
   .day-date{display:flex;align-items:baseline;gap:12px}
   .day-num{font-family:"Noto Serif KR",serif;font-size:13px;letter-spacing:.16em;color:var(--vermilion);font-weight:600}
   .day-title{font-family:"Noto Serif KR",serif;font-size:21px;font-weight:600;letter-spacing:-0.01em}
@@ -158,7 +160,8 @@
   .filters{position:sticky;top:47px;z-index:30;background:rgba(250,247,242,.95);
     backdrop-filter:saturate(140%) blur(8px);-webkit-backdrop-filter:saturate(140%) blur(8px);
     padding:12px 0 10px;border-bottom:1px solid var(--line-soft);margin-bottom:6px}
-  .chip-row{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:6px}
+  .chip-row{display:flex;gap:6px;flex-wrap:wrap;padding-bottom:6px}
+  .chip-row#dayChips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
   .chip-row::-webkit-scrollbar{display:none}
   .chip{
     flex:0 0 auto;border:1px solid var(--line);background:transparent;color:var(--ink-2);
@@ -172,14 +175,15 @@
   .plist{display:grid;gap:10px;margin-top:14px}
   .place{
     background:var(--card);border:1px solid var(--line-soft);border-radius:3px;
-    padding:16px 16px 14px;box-shadow:var(--shadow);
+    padding:18px 17px 16px;box-shadow:var(--shadow);
   }
   .place .p-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
   .p-name{font-family:"Noto Serif KR",serif;font-size:16.5px;font-weight:600;line-height:1.45;letter-spacing:-0.01em}
   .p-kind{font-size:10.5px;letter-spacing:.1em;color:var(--matcha);text-transform:uppercase;margin-top:3px}
   .p-area{font-size:11px;color:var(--ink-3);white-space:nowrap;padding-top:4px}
-  .p-grid{margin-top:10px;display:grid;gap:4px;font-size:13px;color:var(--ink-2);line-height:1.62}
-  .p-grid .k{color:var(--ink-3);font-size:10.5px;letter-spacing:.1em;display:inline-block;min-width:52px;vertical-align:1px}
+  .p-grid{margin-top:11px;display:grid;gap:5px;font-size:13px;color:var(--ink-2);line-height:1.62}
+  .p-grid > div{display:grid;grid-template-columns:42px 1fr;gap:10px;align-items:baseline}
+  .p-grid .k{color:var(--ink-3);font-size:10.5px;letter-spacing:.1em;white-space:nowrap}
   .p-days{display:flex;gap:4px;margin-top:11px;flex-wrap:wrap}
   .d{font-size:10.5px;letter-spacing:.04em;padding:3px 7px;border-radius:2px;border:1px solid var(--line);color:var(--ink-3)}
   .d.on{border-color:var(--matcha);color:var(--matcha);background:rgba(79,109,84,.06)}
