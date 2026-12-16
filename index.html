@@ -647,7 +647,7 @@
           else { data = Object.assign({}, s.data || {}); setIn(data, m.path, m.data); }
           s.data = data; s.fails = 0; setLink(true);
           s.listeners.forEach(fn => { try{ fn(s.data); }catch(e){} });
-          s.loaded = true; renderAll();
+          markLoaded(s); renderAll();
         }catch(e){ console.error(e); }
       });
       es.addEventListener("patch", (ev) => {
@@ -663,7 +663,7 @@
           }
           s.data = data; s.fails = 0; setLink(true);
           s.listeners.forEach(fn => { try{ fn(s.data); }catch(e){} });
-          s.loaded = true; renderAll();
+          markLoaded(s); renderAll();
         }catch(e){ console.error(e); }
       });
       es.onopen = () => { s.fails = 0; setLink(true); };
@@ -671,12 +671,18 @@
         s.fails++;
         if(s.fails >= 2 && s.es){ try{ s.es.close(); }catch(e){} s.es = null; startPolling(s); }
       };
+      // 스트림이 열렸는데 데이터가 안 오면(프록시·모바일망에서 흔함) 4초 뒤 직접 읽기로 보완
+      s.watchdog = setTimeout(() => { if(!s.loaded) startPolling(s); }, 4000);
     }catch(e){ startPolling(s); }
+  }
+  function markLoaded(s){
+    if(s.watchdog){ clearTimeout(s.watchdog); s.watchdog = null; }
+    s.loaded = true;
   }
   function startPolling(s){
     if(s.poll) return;
     pollingMode = true;
-    setLink(true, true);
+    setLink(true);
     const tick = async () => {
       try{
         const r = await fetch(OFFICE + "/" + s.path + ".json", { cache:"no-store" });
@@ -684,7 +690,7 @@
         s.data = await r.json();
         setLink(true);
         s.listeners.forEach(fn => { try{ fn(s.data); }catch(e){} });
-        s.loaded = true; renderAll();
+        markLoaded(s); renderAll();
       }catch(e){ setLink(false); }
     };
     tick();
@@ -752,12 +758,14 @@
   function renderBoard(){
     const st = state.status || {};
     const working = AGENT_KEYS.filter(k => st[k] && st[k].state === "working").length;
-    $("statWorking").textContent = working + "/3";
+    const stLoaded = !!(streams.status && streams.status.loaded);
+    $("statWorking").textContent = stLoaded ? working + "/3" : "—/3";
 
     const today = todayMessages();
     const agentsToday = today.filter(m => m.sender !== "ceo").length;
-    $("statToday").textContent = String(agentsToday);
-    $("statMemo").textContent = String(today.length);
+    const msgLoaded = !!(streams.lounge && streams.lounge.loaded) && !!(streams.rooms && streams.rooms.loaded);
+    $("statToday").textContent = msgLoaded ? String(agentsToday) : "—";
+    $("statMemo").textContent = msgLoaded ? String(today.length) : "—";
 
     const pills = $("pills");
     pills.innerHTML = AGENT_KEYS.map(k => {
@@ -889,10 +897,11 @@
     const nearBottom = thread.scrollHeight - thread.scrollTop - thread.clientHeight < 140;
 
     if(!list.length){
+      const loaded = !!(streams.lounge && streams.lounge.loaded);
       thread.innerHTML = `<div class="empty">
-        <div class="big">🍊</div>
-        <b>아직 메모가 없어요</b>
-        <span>아래에서 이름을 고르고 첫 협업 메모를 남겨보세요.</span>
+        <div class="big">${loaded ? "🍊" : "⏳"}</div>
+        <b>${loaded ? "아직 메모가 없어요" : "오피스를 불러오는 중…"}</b>
+        <span>${loaded ? "아래에서 이름을 고르고 첫 협업 메모를 남겨보세요." : "잠시만 기다려 주세요."}</span>
       </div>`;
       return;
     }
