@@ -703,12 +703,17 @@
   }
 
   /* ── 상태 ───────────────────────────────────────────────── */
+  const store = {
+    get(k){ try{ return window.localStorage.getItem(k); }catch(e){ return null; } },
+    set(k,v){ try{ window.localStorage.setItem(k,v); }catch(e){} }
+  };
+
   const state = {
     status: {},
     lounge: {},          // office/messages
     rooms: {},           // office/rooms
     view: "lounge",
-    sender: localStorage.getItem("nao.sender") || "ceo"
+    sender: store.get("nao.sender") || "ceo"
   };
 
   function allMessages(){
@@ -924,7 +929,7 @@
       const b = e.target.closest(".sender");
       if(!b) return;
       state.sender = b.dataset.sender;
-      localStorage.setItem("nao.sender", state.sender);
+      store.set("nao.sender", state.sender);
       $("senders").querySelectorAll(".sender").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.sender === state.sender)));
       $("input").focus();
     });
@@ -1112,9 +1117,9 @@ curl '${OFFICE}/messages.json'
     renderBoard();
     renderFloor();
 
-    stream("status", "status", (d) => { state.status = d || {}; });
-    stream("lounge", "messages", (d) => { state.lounge = d || {}; });
-    stream("rooms", "rooms", (d) => { state.rooms = d || {}; });
+    stream("status", "status", (d) => { state.status = (d && typeof d === "object") ? d : {}; });
+    stream("lounge", "messages", (d) => { state.lounge = (d && typeof d === "object") ? d : {}; });
+    stream("rooms", "rooms", (d) => { state.rooms = (d && typeof d === "object") ? d : {}; });
   }
 
   if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
