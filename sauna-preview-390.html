@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>390 mobile preview</title>
+<style>
+  html,body{margin:0;padding:0;background:#ffffff;overflow:hidden;}
+  iframe{display:block;width:390px;height:844px;border:0;}
+</style>
+</head>
+<body>
+<iframe id="mobileFrame" src="./sauna/?v=p0-20261216a" title="찜콩 P0 390px 미리보기"></iframe>
+<script>
+  var frame = document.getElementById("mobileFrame");
+  frame.addEventListener("load", function () {
+    try {
+      var doc = frame.contentDocument;
+      if (!doc) return;
+      var style = doc.createElement("style");
+      style.textContent = "html{scrollbar-width:none;-ms-overflow-style:none;} html::-webkit-scrollbar{display:none;width:0;height:0;}";
+      doc.head.appendChild(style);
+    } catch (e) {}
+  });
+</script>
+</body>
+</html>
