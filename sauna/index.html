@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#FFFFFF">
-<meta name="description" content="찜콩 — 오늘은 어디서 땀 뺄까요? 사우나·찜질방 54곳을 조건으로 찾고, 오늘의 탕 운세와 땀 기록·도장 콩으로 재미있게 남겨요.">
+<meta name="description" content="찜콩 — 오늘은 어디서 땀 뺄까요? 사우나·찜질방 54곳을 조건으로 찾고, 오늘의 탕 운세와 땀 기록, 장소별 콩 도장 컬렉션으로 재미있게 남겨요.">
 <title>찜콩 | 오늘은 어디서 땀 뺄까요?</title>
 <link rel="icon" href="logo-600x600.png">
 <style>
@@ -174,7 +174,11 @@
   .strip-head{display:flex;align-items:center;justify-content:space-between;margin:3px 0 2px;}
   .strip-label{font-size:11.5px;font-weight:800;color:var(--muted);letter-spacing:0;}
   .strip-clear{padding:4px 9px;border-radius:999px;background:var(--blue-50);color:var(--blue-700);font-size:11px;font-weight:800;}
-  .theme-strip{display:flex;gap:6px;overflow-x:auto;padding:0 20px 0;margin:0 -20px;scrollbar-width:none;-webkit-overflow-scrolling:touch;}
+  .theme-strip{
+    display:flex;gap:6px;overflow-x:auto;padding:0 34px 0 20px;margin:0 -20px;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+    -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent 100%);
+    mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent 100%);
+  }
   .theme-strip::-webkit-scrollbar{display:none;}
   .chip-t{
     flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;height:27px;padding:0 9px;border-radius:999px;
@@ -228,7 +232,24 @@
   .fav-btn.on{color:var(--orange);}
   .fav-btn.on svg{fill:var(--orange);}
   .card-open{display:block;width:100%;text-align:left;}
-  .card-name{display:block;margin-top:2px;font-size:16px;font-weight:800;letter-spacing:-.008em;line-height:1.32;word-break:keep-all;}
+  .card-title-row{display:flex;align-items:center;gap:6px;margin-top:2px;min-width:0;}
+  .card-name{flex:1;min-width:0;font-size:16px;font-weight:800;letter-spacing:-.008em;line-height:1.32;word-break:keep-all;}
+  .card-seal{
+    flex:0 0 auto;display:inline-flex;align-items:center;gap:3px;padding:2px 7px 2px 5px;border-radius:999px;
+    background:#FFF3EA;border:1.5px solid #FFD2AF;color:var(--orange-700);
+    font-size:9.5px;font-weight:800;letter-spacing:0;transform:rotate(-4deg);
+  }
+  .card-seal svg{width:13px;height:13px;color:var(--orange);flex:0 0 auto;}
+  .card-seal.pop{animation:stampIn .5s cubic-bezier(.2,1.3,.4,1) both;}
+  .card-stamp{
+    flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;height:29px;padding:0 11px 0 9px;border-radius:999px;
+    border:1.5px solid var(--orange);background:#fff;color:var(--orange-700);
+    font-size:11.5px;font-weight:800;letter-spacing:0;transition:background .15s,color .15s,border-color .15s,transform .1s;
+  }
+  .card-stamp svg{width:14px;height:14px;color:var(--orange);}
+  .card-stamp:active{transform:scale(.95);}
+  .card-stamp.on{background:var(--orange);border-color:var(--orange);color:#fff;}
+  .card-stamp.on svg{color:#fff;}
   .card-score{
     display:inline-flex;align-items:center;gap:3px;margin-top:5px;padding:2px 7px 2px 6px;border-radius:999px;
     background:var(--orange-50);color:var(--orange-700);font-size:10.5px;font-weight:800;letter-spacing:0;
@@ -350,24 +371,38 @@
   .result-total strong{font-size:15.5px;font-weight:800;color:var(--blue-700);}
   .result-level{margin:7px 0 0;font-size:11px;font-weight:800;color:var(--blue-700);}
 
-  .stamp-card{margin:14px 20px 0;padding:15px 15px 16px;border-radius:20px;border:1px solid var(--line);background:#fff;box-shadow:var(--shadow);}
+  .stamp-card{margin:14px 20px 0;padding:15px 15px 14px;border-radius:20px;border:1px solid var(--line);background:#fff;box-shadow:var(--shadow);}
   .stamp-head{display:flex;align-items:center;gap:7px;}
   .stamp-head h3{margin:0;font-size:14.5px;font-weight:800;letter-spacing:-.006em;}
   .stamp-count{margin-left:auto;padding:4px 9px;border-radius:999px;background:var(--orange-50);color:var(--orange-700);font-size:11.5px;font-weight:800;}
-  .stamp-line{margin:9px 0 0;font-size:14px;font-weight:800;letter-spacing:-.006em;color:var(--ink);}
-  .stamp-bar{height:8px;margin-top:8px;border-radius:999px;background:var(--line-soft);overflow:hidden;}
-  .stamp-bar span{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#FFA45C,var(--orange));transition:width .35s;}
-  .stamp-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;margin-top:11px;}
-  .stamp-cell{aspect-ratio:1/1;border-radius:7px;background:var(--line-soft);display:flex;align-items:center;justify-content:center;color:#DDE2E8;}
-  .stamp-cell svg{width:74%;height:74%;}
-  .stamp-cell.on{background:var(--orange-50);color:var(--orange);}
-  .stamp-cell.new{animation:stampIn .55s cubic-bezier(.2,1.3,.4,1) both;}
+  .stamp-line{margin:8px 0 0;font-size:14px;font-weight:800;letter-spacing:-.006em;color:var(--ink);word-break:keep-all;}
+  .stamp-line b{color:var(--orange-700);font-weight:800;}
+  /* 내 장소별 콩 도장 컬렉션 */
+  .stamp-collection{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:11px;}
+  .stamp-item{
+    position:relative;display:flex;flex-direction:column;padding:10px 10px 9px;border-radius:15px;text-align:left;overflow:hidden;
+    border:1px solid var(--orange-100);background:linear-gradient(155deg,#FFF9F3 0%,#FFEFE2 100%);transition:transform .1s;
+  }
+  .stamp-item:active{transform:scale(.98);}
+  .stamp-item.new{animation:stampIn .6s cubic-bezier(.2,1.3,.4,1) both;}
+  .si-seal{position:absolute;right:7px;top:7px;width:27px;height:27px;color:var(--orange);transform:rotate(-9deg);opacity:.95;}
+  .si-seal svg{width:100%;height:100%;}
+  .si-name{
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+    padding-right:25px;font-size:12.5px;font-weight:800;line-height:1.32;letter-spacing:-.004em;color:var(--ink);word-break:keep-all;
+  }
+  .si-region{display:flex;align-items:center;gap:2px;margin-top:3px;font-size:10.5px;font-weight:700;color:#A9714A;white-space:nowrap;overflow:hidden;}
+  .si-region svg{width:10px;height:10px;flex:0 0 auto;}
+  .si-region span{overflow:hidden;text-overflow:ellipsis;}
+  .si-date{margin-top:5px;font-size:10px;font-weight:800;color:var(--orange-700);letter-spacing:0;}
+  .stamp-empty{margin-top:10px;padding:8px 6px 4px;text-align:center;}
+  .stamp-empty-art{width:74px;height:74px;margin:0 auto;}
+  .stamp-empty p{margin:6px 0 0;font-size:12px;font-weight:700;color:var(--muted);line-height:1.5;word-break:keep-all;}
   @keyframes stampIn{
-    0%{transform:scale(2.1) rotate(-16deg);opacity:.15;}
-    62%{transform:scale(.92) rotate(4deg);opacity:1;}
+    0%{transform:scale(1.9) rotate(-15deg);opacity:.1;}
+    62%{transform:scale(.94) rotate(3deg);opacity:1;}
     100%{transform:scale(1) rotate(0deg);}
   }
-  .stamp-sub{margin:9px 0 0;font-size:11px;font-weight:600;color:var(--muted);line-height:1.5;}
 
   .sub-card{margin:14px 20px 0;padding:15px;border-radius:20px;border:1px solid var(--line);background:#fff;box-shadow:var(--shadow);}
   .sub-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;}
@@ -440,6 +475,21 @@
   .sheet-price{margin-top:12px;padding:13px 14px;border-radius:16px;background:var(--surface);}
   .price-big{font-size:13.5px;font-weight:800;line-height:1.5;color:var(--ink);word-break:keep-all;}
   .price-note{margin-top:5px;font-size:10.5px;font-weight:600;color:var(--muted);line-height:1.5;}
+  .sheet-stamp-wrap{margin-top:12px;}
+  .sheet-stamp{
+    display:flex;align-items:center;gap:9px;width:100%;padding:10px 12px;border-radius:16px;text-align:left;
+    border:1.5px dashed var(--orange-100);background:var(--orange-50);transition:background .18s,border-color .18s,transform .1s;
+  }
+  .sheet-stamp:active{transform:scale(.99);}
+  .ss-seal{flex:0 0 auto;width:32px;height:32px;border-radius:50%;background:#fff;border:1.5px solid var(--orange-100);display:flex;align-items:center;justify-content:center;color:var(--orange);transition:transform .2s;}
+  .ss-seal svg{width:20px;height:20px;}
+  .ss-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;}
+  .ss-title{font-size:13.5px;font-weight:800;color:var(--orange-700);letter-spacing:-.004em;}
+  .ss-sub{font-size:10.5px;font-weight:600;color:#A9714A;line-height:1.4;word-break:keep-all;}
+  .sheet-stamp.on{border-style:solid;border-color:var(--orange);background:var(--orange);}
+  .sheet-stamp.on .ss-seal{background:#fff;border-color:#fff;transform:rotate(-8deg);}
+  .sheet-stamp.on .ss-title{color:#fff;}
+  .sheet-stamp.on .ss-sub{color:rgba(255,255,255,.9);}
   .cmp{margin-top:12px;border:1px solid var(--line);border-radius:14px;overflow:hidden;}
   .cmp-row{display:grid;grid-template-columns:80px 1fr;border-top:1px solid var(--line-soft);}
   .cmp-row:first-child{border-top:0;}
@@ -735,8 +785,21 @@
   <main id="viewRecord" class="view" hidden>
     <section class="page-hero">
       <span class="kicker blue"><svg aria-hidden="true"><use href="#i-bean"/></svg>찜콩 기록</span>
-      <h2>오늘 뺀 땀을 남겨 보세요</h2>
-      <p>다녀온 곳과 머문 시간, 땀 강도를 고르면 오늘의 땀을 재미있게 계산해 드려요.</p>
+      <h2>다녀온 곳에 콩 도장을 찍어 보세요</h2>
+      <p>찍은 곳은 콩 도장 컬렉션으로 쌓이고, 머문 시간과 땀 강도를 더하면 오늘 뺀 땀도 계산해 드려요.</p>
+    </section>
+
+    <section class="stamp-card" aria-label="내 콩 도장 컬렉션">
+      <div class="stamp-head">
+        <h3>내 콩 도장</h3>
+        <span class="stamp-count" id="stampCount">0곳</span>
+      </div>
+      <p class="stamp-line" id="stampLine" aria-live="polite">아직 콩 도장을 찍은 곳이 없어요</p>
+      <div class="stamp-collection" id="stampCollection"></div>
+      <div class="stamp-empty" id="stampEmpty">
+        <svg class="stamp-empty-art" aria-hidden="true"><use href="#i-empty"/></svg>
+        <p>탐색에서 다녀온 곳에 콩 도장을 찍어 보세요</p>
+      </div>
     </section>
 
     <section class="panel" aria-label="땀 기록 입력">
@@ -778,17 +841,6 @@
       <p class="result-note">실제 땀 배출량과는 달라요. 재미로만 봐 주세요.</p>
       <div class="result-total"><span>누적 총 땀</span><strong id="resTotal">0.00 L</strong></div>
       <p class="result-level" id="resLevel"></p>
-    </section>
-
-    <section class="stamp-card" aria-label="도장 콩 깨기">
-      <div class="stamp-head">
-        <h3>도장 콩 깨기</h3>
-        <span class="stamp-count" id="stampCount">0/54</span>
-      </div>
-      <p class="stamp-line" id="stampLine">아직 도장 콩이 없어요</p>
-      <div class="stamp-bar" id="stampBar" role="progressbar" aria-valuemin="0" aria-valuemax="54" aria-valuenow="0" aria-label="도장 콩 깨기 진행률"><span id="stampFill"></span></div>
-      <div class="stamp-grid" id="stampGrid" aria-hidden="true"></div>
-      <p class="stamp-sub" id="stampSub">다녀온 곳을 기록하면 도장 콩이 하나씩 열려요.</p>
     </section>
 
     <section class="sub-card" aria-label="내 콩점">
@@ -896,6 +948,7 @@ const DATA = {"meta": {"appTitle": "찜콩", "updated": "2026.12", "count": 54, 
   const FAV_KEY = "jjimkong-favs-v1";
   const REC_KEY = "jjimkong-records-v1";
   const RATE_KEY = "jjimkong-ratings-v1";
+  const STAMP_KEY = "jjimkong-stamps-v1";
   const LOC_KEY = "jjimkong-loc-v1";
   const RADIUS_KEY = "jjimkong-radius-v1";
   const SWEAT_RATES = { light: 300, sweat: 600, full: 900 };
@@ -984,6 +1037,8 @@ const DATA = {"meta": {"appTitle": "찜콩", "updated": "2026.12", "count": 54, 
   const state = { cat: "all", theme: null, query: "", favOnly: false, jjimOnly: false, open24: false, sleep: false };
   let favs = loadFavs();
   let records = loadRecords();
+  let stamps = loadStamps();
+  if (stamps === null) { stamps = migrateStamps(); saveStamps(); }
   let ratings = loadRatings();
   let base = loadBase();
   let radius = loadRadius();
@@ -1014,7 +1069,7 @@ const DATA = {"meta": {"appTitle": "찜콩", "updated": "2026.12", "count": 54, 
     condGrid: $("condGrid"), fortuneResult: $("fortuneResult"), frTitle: $("frTitle"), frReason: $("frReason"), frMeta: $("frMeta"), frDetail: $("frDetail"), frCopy: $("frCopy"),
     recPlace: $("recPlace"), recCustom: $("recCustom"), recRateWrap: $("recRateWrap"), recTime: $("recTime"), recLevel: $("recLevel"), recSubmit: $("recSubmit"),
     recResult: $("recResult"), resHeadline: $("resHeadline"), resSikhye: $("resSikhye"), resEgg: $("resEgg"), resTotal: $("resTotal"), resLevel: $("resLevel"),
-    stampCount: $("stampCount"), stampLine: $("stampLine"), stampBar: $("stampBar"), stampFill: $("stampFill"), stampGrid: $("stampGrid"), stampSub: $("stampSub"),
+    stampCount: $("stampCount"), stampLine: $("stampLine"), stampCollection: $("stampCollection"), stampEmpty: $("stampEmpty"),
     favListCount: $("favListCount"), favList: $("favList"), favEmpty: $("favEmpty"),
     scoreCount: $("scoreCount"), scoreList: $("scoreList"), scoreEmpty: $("scoreEmpty"),
     histCount: $("histCount"), recHistory: $("recHistory"), histEmpty: $("histEmpty"),
@@ -1078,6 +1133,7 @@ const DATA = {"meta": {"appTitle": "찜콩", "updated": "2026.12", "count": 54, 
           minutes: Number(r.minutes) || 60,
           level: LEVEL_LABEL[r.level] ? r.level : "sweat",
           ml: Math.max(0, Math.round(Number(r.ml) || 0)),
+          src: r.src === "stamp" ? "stamp" : "",
           ts: r.ts
         };
       });
@@ -1085,6 +1141,107 @@ const DATA = {"meta": {"appTitle": "찜콩", "updated": "2026.12", "count": 54, 
   }
   function saveRecords() {
     try { localStorage.setItem(REC_KEY, JSON.stringify(records)); } catch (e) {}
+  }
+
+  /* ===== 장소별 콩 도장 ===== */
+  function loadStamps() {
+    try {
+      var raw = localStorage.getItem(STAMP_KEY);
+      if (raw === null) return null;
+      var obj = JSON.parse(raw);
+      if (!obj || typeof obj !== "object" || Array.isArray(obj)) return {};
+      var out = {};
+      Object.keys(obj).forEach(function (k) {
+        var id = Number(k);
+        if (!byId.has(id)) return;
+        var ts = typeof obj[k] === "string" ? obj[k] : "";
+        out[id] = isNaN(new Date(ts).getTime()) ? new Date().toISOString() : ts;
+      });
+      return out;
+    } catch (e) { return null; }
+  }
+  function saveStamps() {
+    try { localStorage.setItem(STAMP_KEY, JSON.stringify(stamps)); } catch (e) {}
+  }
+  /* 도장 저장소가 없던 시절의 땀 기록에서 장소별 도장을 한 번만 옮겨 담는다. */
+  function migrateStamps() {
+    var out = {};
+    records.forEach(function (r) {
+      if (r.placeId == null || !byId.has(r.placeId)) return;
+      var prev = out[r.placeId];
+      if (!prev || new Date(r.ts).getTime() > new Date(prev).getTime()) out[r.placeId] = r.ts;
+    });
+    return out;
+  }
+  function kstDayKey(d) {
+    try {
+      return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
+    } catch (e) { return d.toISOString().slice(0, 10); }
+  }
+  function fmtStampDay(ts) {
+    var d = new Date(ts);
+    if (isNaN(d.getTime())) return "";
+    try {
+      var parts = new Intl.DateTimeFormat("ko-KR", { timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(d);
+      var o = {};
+      parts.forEach(function (p) { o[p.type] = p.value; });
+      return o.year + "." + o.month + "." + o.day;
+    } catch (e) { return d.toISOString().slice(0, 10).replace(/-/g, "."); }
+  }
+  function stampCount() { return Object.keys(stamps).length; }
+  function stampListSorted() {
+    return Object.keys(stamps).map(function (k) { return { id: Number(k), ts: stamps[k] }; })
+      .filter(function (x) { return byId.has(x.id); })
+      .sort(function (a, b) { return new Date(b.ts).getTime() - new Date(a.ts).getTime(); });
+  }
+  function stampPlace(id) {
+    if (!byId.has(id) || stamps[id]) return false;
+    stamps[id] = new Date().toISOString();
+    saveStamps();
+    return true;
+  }
+  /* 도장을 찍으면 오늘 땀 기록도 기본값으로 함께 남긴다(이미 있으면 건너뜀). */
+  function addStampRecord(f) {
+    var today = kstDayKey(new Date());
+    var dup = records.some(function (r) {
+      return r.placeId === f.id && r.src === "stamp" && kstDayKey(new Date(r.ts)) === today;
+    });
+    if (dup) return false;
+    records.push({
+      id: "r_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+      placeId: f.id, placeName: f.name, minutes: 60, level: "sweat",
+      ml: SWEAT_RATES.sweat, ts: new Date().toISOString(), src: "stamp"
+    });
+    saveRecords();
+    return true;
+  }
+  function removeTodayStampRecord(id) {
+    var today = kstDayKey(new Date());
+    var before = records.length;
+    records = records.filter(function (r) {
+      return !(r.placeId === id && r.src === "stamp" && kstDayKey(new Date(r.ts)) === today);
+    });
+    if (records.length === before) return false;
+    saveRecords();
+    return true;
+  }
+  function toggleStamp(id) {
+    var f = byId.get(id);
+    if (!f) return;
+    if (stamps[id]) {
+      delete stamps[id];
+      saveStamps();
+      var removed = removeTodayStampRecord(id);
+      toast("콩 도장을 해제했어요" + (removed ? " · 오늘 땀 기록도 함께 지웠어요" : ""));
+    } else {
+      stampPlace(id);
+      var added = addStampRecord(f);
+      pendingStampId = id;
+      toast(f.name + " 콩 도장!" + (added ? " 오늘 땀 600ml도 함께 남겼어요" : ""));
+    }
+    syncCardStamp(id);
+    syncSheetStamp(id);
+    renderRecordUI();
   }
 
   /* ===== 내 콩점 ===== */
@@ -1152,6 +1309,45 @@ const DATA = {"meta": {"appTitle": "찜콩", "updated": "2026.12", "count": 54, 
     return head +
       '<div class="rate" role="group" aria-label="내 콩점 매기기">' + btns + '</div>' +
       '<p class="rate-note">' + (isRec ? "콩을 눌러 1콩부터 5콩까지 매길 수 있어요." : "콩을 눌러 1콩부터 5콩까지 매길 수 있어요. 이 기기에만 저장돼요.") + '</p>';
+  }
+
+  /* ===== 콩 도장 UI ===== */
+  function sheetStampInner(f) {
+    var ts = stamps[f.id] || null;
+    return '<button class="sheet-stamp' + (ts ? " on" : "") + '" type="button" data-stamp-sheet="' + f.id + '" aria-pressed="' + (!!ts) + '" aria-label="' + (ts ? "콩 도장 해제: " : "이 곳에 콩 도장 찍기: ") + esc(f.name) + '">' +
+      '<span class="ss-seal" aria-hidden="true">' + beanFaceIcon() + '</span>' +
+      '<span class="ss-txt">' +
+        '<span class="ss-title">' + (ts ? "콩 도장 완료" : "이 곳에 콩 도장 찍기") + '</span>' +
+        '<span class="ss-sub">' + (ts ? esc(fmtStampDay(ts)) + "에 찍었어요 · 다시 누르면 해제돼요" : "다녀왔으면 한 번에 도장을 남겨요") + '</span>' +
+      '</span>' +
+    '</button>';
+  }
+  function syncSheetStamp(id) {
+    if (activeSheetId !== id) return;
+    var wrap = el.sheetBody.querySelector("[data-stamp-wrap]");
+    var f = byId.get(id);
+    if (wrap && f) wrap.innerHTML = sheetStampInner(f);
+  }
+  function syncCardStamp(id) {
+    var f = byId.get(id);
+    if (!f) return;
+    var on = !!stamps[id];
+    Array.prototype.forEach.call(document.querySelectorAll('.card[data-id="' + id + '"]'), function (art) {
+      var btn = art.querySelector("[data-stamp]");
+      var label = art.querySelector("[data-stamp-label]");
+      var seal = art.querySelector(".card-seal");
+      if (btn) {
+        btn.classList.toggle("on", on);
+        btn.setAttribute("aria-pressed", String(on));
+        btn.setAttribute("aria-label", f.name + (on ? " 콩 도장 해제" : " 콩 도장 찍기"));
+      }
+      if (label) label.textContent = on ? "도장 완료" : "콩 도장";
+      if (seal) {
+        seal.hidden = !on;
+        seal.classList.remove("pop");
+        if (on) { void seal.offsetWidth; seal.classList.add("pop"); }
+      }
+    });
   }
 
   /* ===== 기준 위치 · 반경 ===== */
@@ -1398,6 +1594,7 @@ const DATA = {"meta": {"appTitle": "찜콩", "updated": "2026.12", "count": 54, 
       ? (d != null ? '<span class="dist">' + icon("i-pin") + fmtDist(d) + '</span>' : "")
       : (catDup ? "" : '<span class="card-cat">' + esc(f.category) + '</span>');
     var unknown = String(f.priceShort).indexOf("미확인") !== -1;
+    var stamped = !!stamps[f.id];
     return '<article class="card" data-id="' + f.id + '">' +
       '<div class="card-top">' +
         '<span class="badge badge-' + esc(f.group) + '">' + esc(f.groupLabel) + '</span>' + sub +
@@ -1405,13 +1602,21 @@ const DATA = {"meta": {"appTitle": "찜콩", "updated": "2026.12", "count": 54, 
         '<button class="fav-btn' + (on ? " on" : "") + '" type="button" data-fav="' + f.id + '" aria-pressed="' + on + '" aria-label="' + (on ? "찜 해제: " : "찜하기: ") + esc(f.name) + '">' + icon("i-heart") + '</button>' +
       '</div>' +
       '<button class="card-open" type="button" data-open="' + f.id + '" aria-label="' + esc(f.name) + ' 상세 정보 보기">' +
-        '<span class="card-name">' + esc(f.name) + '</span>' +
+        '<span class="card-title-row">' +
+          '<span class="card-name">' + esc(f.name) + '</span>' +
+          '<span class="card-seal"' + (stamped ? "" : " hidden") + ' aria-hidden="true">' + beanFaceIcon() + '<b>도장 콩</b></span>' +
+        '</span>' +
         (score ? '<span class="card-score"><span class="score-label">내 콩점</span>' + beansHtml(score) + '<b>' + score + '콩</b></span>' : "") +
         '<span class="price-row"><span class="price-label">대표 요금</span>' +
           '<span class="price-val' + (unknown ? " unknown" : "") + '">' + esc(f.priceShort) + '</span></span>' +
         '<span class="card-flags">' + flagsHtml(f) + '</span>' +
       '</button>' +
-      '<div class="card-foot"><span class="checked">확인 ' + esc(f.verifiedAt) + '</span><span class="more">자세히</span></div>' +
+      '<div class="card-foot">' +
+        '<span class="checked">확인 ' + esc(f.verifiedAt) + '</span>' +
+        '<button class="card-stamp' + (stamped ? " on" : "") + '" type="button" data-stamp="' + f.id + '" aria-pressed="' + stamped + '" aria-label="' + esc(f.name) + (stamped ? ' 콩 도장 해제' : ' 콩 도장 찍기') + '">' +
+          beanFaceIcon() + '<span data-stamp-label>' + (stamped ? "도장 완료" : "콩 도장") + '</span>' +
+        '</button>' +
+      '</div>' +
     '</article>';
   }
 
@@ -1566,6 +1771,7 @@ const DATA = {"meta": {"appTitle": "찜콩", "updated": "2026.12", "count": 54, 
         '<div class="price-big">' + esc(f.price) + '</div>' +
         '<div class="price-note">조사 시점 공개 정보 기준이에요. 방문 전 공식 채널에서 최신 정보를 확인해 주세요.</div>' +
       '</div>' +
+      '<div class="sheet-stamp-wrap" data-stamp-wrap="' + f.id + '">' + sheetStampInner(f) + '</div>' +
       '<div class="rate-wrap" data-rate-for="' + f.id + '" style="margin-top:14px">' + rateWidgetHtml(f.id, f.name, "sheet") + '</div>' +
       '<div class="cmp">' + cmp + '</div>' +
       '<div class="detail-block"><div class="detail-label">소개</div><p class="detail-text">' + esc(f.concept) + '</p></div>' +
@@ -1729,22 +1935,30 @@ const DATA = {"meta": {"appTitle": "찜콩", "updated": "2026.12", "count": 54, 
     }
     el.recRateWrap.innerHTML = rateWidgetHtml(f.id, f.name, "rec");
   }
-  function renderStampGrid(stamped) {
-    var html = "";
-    FAC.forEach(function (f) {
-      var on = stamped.has(f.id);
-      var isNew = on && pendingStampId === f.id;
-      html += '<span class="stamp-cell' + (on ? " on" : "") + (isNew ? " new" : "") + '">' + (on ? beanFaceIcon() : beanIcon()) + '</span>';
-    });
-    el.stampGrid.innerHTML = html;
+  function renderStampCollection() {
+    var list = stampListSorted();
+    var n = list.length;
+    el.stampCount.textContent = n + "곳";
+    el.stampLine.innerHTML = n === 0
+      ? "아직 콩 도장을 찍은 곳이 없어요"
+      : "지금까지 <b>" + n + "곳</b>에 콩 도장을 찍었어요";
+    el.stampCollection.hidden = n === 0;
+    el.stampEmpty.hidden = n !== 0;
+    el.stampCollection.innerHTML = list.map(function (x) {
+      var f = byId.get(x.id);
+      var isNew = pendingStampId === x.id;
+      return '<button class="stamp-item' + (isNew ? " new" : "") + '" type="button" data-open="' + f.id + '" aria-label="' + esc(f.name) + ' 콩 도장 · ' + esc(fmtStampDay(x.ts)) + ' · 상세 정보 보기">' +
+        '<span class="si-seal" aria-hidden="true">' + beanFaceIcon() + '</span>' +
+        '<span class="si-name">' + esc(f.name) + '</span>' +
+        '<span class="si-region">' + icon("i-pin") + '<span>' + esc(f.region) + '</span></span>' +
+        '<span class="si-date">' + esc(fmtStampDay(x.ts)) + ' 콩 도장</span>' +
+      '</button>';
+    }).join("");
     pendingStampId = null;
   }
   function renderRecordUI() {
     var totalMl = records.reduce(function (sum, r) { return sum + r.ml; }, 0);
-    var stamped = new Set();
-    records.forEach(function (r) {
-      if (r.placeId != null && byId.has(r.placeId)) stamped.add(r.placeId);
-    });
+    var n = stampCount();
     var latest = records.length ? records[records.length - 1] : null;
     if (latest) {
       el.recResult.hidden = false;
@@ -1753,33 +1967,12 @@ const DATA = {"meta": {"appTitle": "찜콩", "updated": "2026.12", "count": 54, 
       el.resEgg.textContent = "맥반석 계란 " + josa(fmtQty(latest.ml / EGG_ML) + "개", "과", "와") + " 비슷해요";
       el.resTotal.textContent = (totalMl / 1000).toFixed(2) + " L";
       var temp = (36.5 + Math.min(totalMl / 1000, 4) * 0.7).toFixed(1);
-      el.resLevel.textContent = "오늘의 온도 " + temp + "℃ · 찜질 레벨 " + levelFor(stamped.size);
+      el.resLevel.textContent = "오늘의 온도 " + temp + "℃ · 찜질 레벨 " + levelFor(n);
     } else {
       el.recResult.hidden = true;
     }
 
-    var n = stamped.size;
-    el.stampCount.textContent = n + "/" + TOTAL_PLACES;
-    el.stampFill.style.width = (n / TOTAL_PLACES * 100) + "%";
-    el.stampBar.setAttribute("aria-valuenow", String(n));
-    var latestStampName = null;
-    for (var i = records.length - 1; i >= 0; i--) {
-      if (records[i].placeId != null && byId.has(records[i].placeId)) {
-        latestStampName = byId.get(records[i].placeId).name;
-        break;
-      }
-    }
-    if (n === 0 || !latestStampName) {
-      el.stampLine.textContent = "아직 도장 콩이 없어요";
-    } else if (n >= TOTAL_PLACES) {
-      el.stampLine.textContent = TOTAL_PLACES + "곳 도장 콩 완성!";
-    } else {
-      el.stampLine.textContent = latestStampName + " 도장 콩!";
-    }
-    el.stampSub.textContent = n === 0
-      ? "다녀온 곳을 기록하면 도장 콩이 하나씩 열려요."
-      : (n >= TOTAL_PLACES ? TOTAL_PLACES + "곳 도장 콩을 모두 깼어요!" : "남은 도장 콩 " + (TOTAL_PLACES - n) + "개를 깨 보세요.");
-    renderStampGrid(stamped);
+    renderStampCollection();
 
     // 내 콩점 목록
     var scored = Object.keys(ratings).filter(function (k) { return k.indexOf("p:") === 0; })
@@ -1806,7 +1999,7 @@ const DATA = {"meta": {"appTitle": "찜콩", "updated": "2026.12", "count": 54, 
     favs.forEach(function (id) {
       var f = byId.get(id);
       if (!f) return;
-      var isStamped = stamped.has(id);
+      var isStamped = !!stamps[id];
       var r = getRating(id);
       favHtml += '<li class="fav-item">' +
         '<button class="fav-open" type="button" data-open="' + f.id + '" aria-label="' + esc(f.name) + ' 상세 정보 보기">' +
@@ -1814,7 +2007,7 @@ const DATA = {"meta": {"appTitle": "찜콩", "updated": "2026.12", "count": 54, 
           '<span class="fav-sub">' + esc(f.groupLabel) + ' · ' + esc(f.region) + '</span>' +
         '</button>' +
         (r ? '<span class="fav-beans" aria-label="내 콩점 ' + r + '콩">' + beansHtml(r) + '</span>' : '') +
-        (isStamped ? '<span class="fav-stamp">도장</span>' : '') +
+        (isStamped ? '<span class="fav-stamp">콩 도장</span>' : '') +
         '<button class="fav-remove" type="button" data-unfav="' + f.id + '" aria-label="찜 해제: ' + esc(f.name) + '">찜 해제</button>' +
       '</li>';
     });
@@ -1861,8 +2054,9 @@ const DATA = {"meta": {"appTitle": "찜콩", "updated": "2026.12", "count": 54, 
       placeId: placeId, placeName: placeName, minutes: recTime, level: recLevel, ml: ml,
       ts: new Date().toISOString()
     });
-    if (placeId != null) pendingStampId = placeId;
+    if (placeId != null && stampPlace(placeId)) pendingStampId = placeId;
     saveRecords();
+    if (placeId != null) syncCardStamp(placeId);
     renderRecordUI();
     toast("오늘 땀 기록을 저장했어요");
     el.recPlace.value = "";
@@ -2000,10 +2194,16 @@ const DATA = {"meta": {"appTitle": "찜콩", "updated": "2026.12", "count": 54, 
   });
 
   el.cards.addEventListener("click", function (e) {
+    var stampBtn = e.target.closest("[data-stamp]");
+    if (stampBtn) { e.stopPropagation(); toggleStamp(Number(stampBtn.dataset.stamp)); return; }
     var favBtn = e.target.closest(".fav-btn");
     if (favBtn) { e.stopPropagation(); toggleFav(Number(favBtn.dataset.fav)); return; }
     var openBtn = e.target.closest("[data-open]");
     if (openBtn) { openSheet(Number(openBtn.dataset.open)); return; }
+  });
+  el.stampCollection.addEventListener("click", function (e) {
+    var open = e.target.closest("[data-open]");
+    if (open) openSheet(Number(open.dataset.open));
   });
   el.scoreList.addEventListener("click", function (e) {
     var open = e.target.closest("[data-open]");
@@ -2016,6 +2216,8 @@ const DATA = {"meta": {"appTitle": "찜콩", "updated": "2026.12", "count": 54, 
     if (open) openSheet(Number(open.dataset.open));
   });
   el.sheetBody.addEventListener("click", function (e) {
+    var sheetStampBtn = e.target.closest("[data-stamp-sheet]");
+    if (sheetStampBtn && activeSheetId !== null) { toggleStamp(activeSheetId); return; }
     var copyBtn = e.target.closest("[data-copy]");
     if (copyBtn) { copyText(copyBtn.dataset.copy || "", "주소를 복사했어요", "주소를 복사하지 못했어요"); return; }
     var rateBtn = e.target.closest("[data-rate]");
