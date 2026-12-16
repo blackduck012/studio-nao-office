@@ -3,4 +3,14 @@
 <style>html,body{margin:0;padding:0;background:#fff}iframe{width:390px;height:844px;border:0;display:block}</style>
 </head><body>
 <iframe id="f" src="sauna/index.html?v=20261216qa2"></iframe>
+<script>
+function applyScroll() {
+  var m = location.hash.match(/scroll=(\d+)/);
+  var f = document.getElementById('f');
+  if (!f || !f.contentWindow) return;
+  f.contentWindow.scrollTo(0, m ? +m[1] : 0);
+}
+window.addEventListener('load', function () { applyScroll(); setTimeout(applyScroll, 300); });
+window.addEventListener('hashchange', applyScroll);
+</script>
 </body></html>
