@@ -251,7 +251,7 @@
   .fac-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 6px;margin-top:2px;}
   .fac-price b{font-size:15px;font-weight:800;color:var(--ink);letter-spacing:-0.01em;}
   .fac-price b.unknown{font-size:13.5px;font-weight:600;color:var(--muted);}
-  .fac-cond{font-size:12px;color:var(--muted);line-height:1.4;}
+  .fac-cond{font-size:12px;color:var(--muted);line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
   .fac-tags{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-top:2px;font-size:12px;line-height:1.4;}
   .fac-tag{display:inline-flex;align-items:center;gap:3px;color:var(--text);font-weight:600;}
   .fac-tag .ic{width:12px;height:12px;color:var(--primary);stroke-width:2.6;}
@@ -295,6 +295,7 @@
     background:#F3ECE4;border:1px solid var(--line-soft);
   }
   .map-svg{position:absolute;inset:0;width:100%;height:100%;}
+  .map-svg text{paint-order:stroke;stroke:#F3ECE4;stroke-width:3px;stroke-linejoin:round;}
   .map-markers{position:absolute;inset:0;}
   .map-dot{
     position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;display:flex;align-items:center;justify-content:center;
@@ -594,7 +595,7 @@
     flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;
     background:var(--sand-2);color:var(--sand);
   }
-  .stamp-btn.on .stamp-seal{background:var(--primary);color:#fff;}
+  .stamp-btn.on .stamp-seal{background:var(--primary-soft);color:var(--primary);}
   .stamp-seal .ic{width:24px;height:24px;}
   .ss-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;}
   .ss-title{font-size:14px;font-weight:700;color:var(--ink);line-height:1.35;}
@@ -2061,7 +2062,11 @@ const DATA = {"meta": {"appTitle": "찜콩", "updated": "2026.12", "count": 54, 
     if (f.jjim === "가능") out += '<span class="fac-tag">' + icon("i-check") + '찜질 가능</span>';
     if (f.open24 === true) out += '<span class="fac-tag">' + icon("i-check") + '24시간</span>';
     if (f.sleep === "가능") out += '<span class="fac-tag">' + icon("i-check") + '야간 취침</span>';
-    restrictions(f).forEach(function (r) { out += '<span class="fac-limit">' + esc(r) + '</span>'; });
+    var cond = condOnly(f);
+    restrictions(f).forEach(function (r) {
+      if (cond.indexOf(r) !== -1 || cond.indexOf(r.split(" ")[0]) !== -1) return;
+      out += '<span class="fac-limit">' + esc(r) + '</span>';
+    });
     var score = getRating(f.id);
     if (score) out += '<span class="fac-score">' + beansHtml(score) + score + '콩</span>';
     return out;
@@ -2423,19 +2428,17 @@ const DATA = {"meta": {"appTitle": "찜콩", "updated": "2026.12", "count": 54, 
       '<div class="d-type">' + esc(groupLine) + '</div>';
 
     var priceHtml = '<div class="d-price-main">' + esc(f.priceShort) + '</div>' +
-      (f.priceCond ? '<p class="d-price-cond">' + esc(f.priceCond) + '</p>' : '');
+      (condOnly(f) ? '<p class="d-price-cond">' + esc(condOnly(f)) + '</p>' : '');
 
     var detailPriceHtml = '<p class="d-price-detail">' + esc(f.price || f.priceShort) + '</p>';
 
     var hours = hoursHints(f);
     var openCls = f.open24 === true ? "on" : (f.open24 === false ? "" : "muted");
     var hoursHtml = '<div class="kv"><span class="k">24시간 영업</span><span class="v ' + openCls + '">' +
-        esc(f.open24 === true ? "24시간 영업" : (f.open24 === false ? "24시간 영업 아님" : "미확인")) + '</span></div>';
+        esc(f.open24 === true ? "24시간 운영해요" : (f.open24 === false ? "24시간은 아니에요" : "미확인")) + '</span></div>';
     if (hours.length) {
       hoursHtml += '<ul class="d-hours">' + hours.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join("") + '</ul>';
-    } else if (f.open24 === true) {
-      hoursHtml += '<p class="d-hours-note">24시간 운영으로 공개 안내에 적혀 있어요.</p>';
-    } else {
+    } else if (f.open24 !== true) {
       hoursHtml += '<p class="d-hours-note">시간 안내는 아래 이용 방법·주의사항의 공개 자료를 확인해 주세요.</p>';
     }
 
