@@ -6,42 +6,29 @@
 <title>390 preview — trip</title>
 <style>
   html,body{margin:0;padding:0;background:#E7E2D8}
-  .frame{width:390px;height:900px;overflow:hidden;margin:10px auto;background:#FAF7F2;
-         box-shadow:0 8px 30px rgba(0,0,0,.12);position:relative}
-  iframe{display:block;width:390px;border:0;background:#FAF7F2}
+  .frame{width:390px;height:844px;overflow:hidden;margin:10px auto;background:#FAF7F2;
+         box-shadow:0 8px 30px rgba(0,0,0,.14);position:relative}
+  iframe{display:block;width:390px;height:844px;border:0;background:#FAF7F2}
 </style>
 </head>
 <body>
-<div class="frame"><iframe id="pv" width="390" height="7000" scrolling="no"></iframe></div>
+<div class="frame"><iframe id="pv" width="390" height="844" scrolling="no"></iframe></div>
 <script>
 (function(){
   var q = new URLSearchParams(location.search);
-  var view = q.get('view');
-  var route = q.get('route');
-  var day = q.get('day');
+  var view = q.get('view'), route = q.get('route'), day = q.get('day');
   var y = Number(q.get('y')||0);
   var fr = document.getElementById('pv');
   fr.src = './index.html?cb=' + Date.now();
   fr.addEventListener('load', function(){
-    var d = fr.contentDocument;
+    var d = fr.contentDocument, w = fr.contentWindow;
     try{
-      if(view){
-        var t = d.querySelector('nav.tabs button[data-panel="'+view+'"]');
-        if(t) t.click();
-      }
-      if(route){
-        var r = d.querySelector('#routeBtns button[data-route="'+route+'"]');
-        if(r) r.click();
-      }
-      if(day){
-        var c = d.querySelector('#dayChips .chip[data-day="'+day+'"]');
-        if(c) c.click();
-      }
+      if(view){ var t = d.querySelector('nav.tabs button[data-panel="'+view+'"]'); if(t) t.click(); }
+      if(route){ var r = d.querySelector('#routeBtns button[data-route="'+route+'"]'); if(r) r.click(); }
+      if(day){ var c = d.querySelector('#dayChips .chip[data-day="'+day+'"]'); if(c) c.click(); }
+      setTimeout(function(){ w.scrollTo(0, y); }, 60);
     }catch(e){ document.title='ERR '+e.message; }
-    fr.style.marginTop = (-y) + 'px';
-    // report height for tooling
-    var h = d.documentElement.scrollHeight;
-    document.title = 'preview h=' + h;
+    setTimeout(function(){ document.title = 'preview h=' + d.documentElement.scrollHeight; }, 200);
   });
 })();
 </script>
