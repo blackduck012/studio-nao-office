@@ -184,11 +184,12 @@
   .p-grid{margin-top:11px;display:grid;gap:5px;font-size:13px;color:var(--ink-2);line-height:1.62}
   .p-grid > div{display:grid;grid-template-columns:42px 1fr;gap:10px;align-items:baseline}
   .p-grid .k{color:var(--ink-3);font-size:10.5px;letter-spacing:.1em;white-space:nowrap}
-  .p-days{display:flex;gap:4px;margin-top:11px;flex-wrap:wrap}
+  .p-days{display:flex;gap:4px;margin-top:11px;flex-wrap:wrap;align-items:center}
+  .p-days .all{font-size:11px;letter-spacing:.04em;color:var(--matcha)}
   .d{font-size:10.5px;letter-spacing:.04em;padding:3px 7px;border-radius:2px;border:1px solid var(--line);color:var(--ink-3)}
   .d.on{border-color:var(--matcha);color:var(--matcha);background:rgba(79,109,84,.06)}
   .d.off{border-color:#E0C9C4;color:#B2664F;text-decoration:line-through;background:rgba(198,75,56,.05)}
-  .p-tip{margin-top:10px;font-size:12.5px;color:var(--ink-2);background:var(--washi-2);padding:9px 11px;border-radius:2px;line-height:1.6}
+  .p-tip{margin-top:10px;font-size:13px;color:var(--ink-2);background:var(--washi-2);padding:10px 12px;border-radius:2px;line-height:1.66}
   .p-tip b{font-weight:600}
   .mapbtn{
     display:inline-flex;align-items:center;gap:5px;margin-top:12px;font-size:12px;color:var(--ink);
@@ -559,7 +560,7 @@ const PLACES = [
 const COMMON_HEAD = [
   {t:"09:10", ty:"fixed", h:"인천 출발", d:"제주항공 7C1303 · 11:00 간사이(KIX) 도착", tag:"확정"},
   {t:"11:00", ty:"fixed", h:"간사이공항 도착", d:"제주항공은 <b>제2터미널(T2)</b> 사용. 입국·수하물 약 40분."},
-  {t:"11:45", ty:"move", h:"교토로 이동", mv:["JR 特急はるか · 간사이공항 → 교토역 · 약 75분 · 자유석 3,110엔","약 12:10 출발 → 13:25 도착 (30분 간격)"], tip:"캐리어 배송을 쓰려면 T1으로 무료 셔틀(7~9분) 후 12:30 전 접수."}
+  {t:"11:45", ty:"move", h:"교토로 이동", mv:["JR 特急はるか · 간사이공항 → 교토역 · 약 75분 · 자유석 3,110엔","30분 간격 · 13:30 전후 교토역 도착"], tip:"캐리어 배송을 쓰려면 T1으로 무료 셔틀(7~9분) 후 12:30 전 접수."}
 ];
 
 const S = {
@@ -598,15 +599,15 @@ const S = {
         {t:"14:30", ty:"food", h:"혼자 방문 — 치이카와 라멘", d:"신사이바시 PARCO B2F. 나머지 세 분은 호텔·카페에서 쉬기.", mv:["지하철 미도스지선 · 梅田 → 心斎橋 · 약 9분"], tip:"무료 QR 정리권 필요."},
         {t:"17:16", ty:"move", h:"GUTS로", mv:["도보 6분 → 東梅田 · 다니마치선 → 谷町六丁目 · 16분 · 240엔"], tip:"17:32 도착, 3번출구 도보 1분."},
         {t:"18:00", ty:"fixed", h:"야키니쿠 GUTS ~離れ~", d:"4인 확정. 18:00–20:00.", tag:"확정"},
-        {t:"20:15", ty:"food", h:"2차 — WWW.W", d:"그랜프론트 2층 위스키 다이닝. 호텔 도보 4분.", mv:["도보 13분 → 호텔 방향"], tip:"일요일 22:00까지."},
+        {t:"20:15", ty:"food", h:"2차 — WWW.W", d:"그랜프론트 2층 위스키 다이닝. 호텔 도보 4분.", mv:["다니마치선 · 谷町六丁目 → 東梅田 · 8분 + 도보 6분"], tip:"일요일 22:00까지."},
         {t:"22:00", ty:"stay", h:"호텔", d:""}
       ]},
       {d:"1/18", w:"월", title:"고베 → 귀국", meta:"우메다 점심 → 三宮 → UKB", items:[
         {t:"09:00", ty:"stay", h:"조식 · 짐 정리", d:"10:00 체크아웃, 캐리어는 함께."},
         {t:"11:00", ty:"food", h:"점심 — 이즈모 루쿠아", d:"11:00 오픈런. 호텔 도보 4분, JR 직결이라 짐 끌고 들어가기 편함.", mv:["도보 4분"], tip:"18석뿐 — 10:50 도착."},
         {t:"12:15", ty:"move", h:"오사카 → 산노미야", mv:["JR 고베선 신쾌속 · 大阪 → 三ノ宮 · 21분 · 420엔"], tip:"12:36 도착."},
-        {t:"12:45", ty:"move", h:"짐 보관", d:"야마토 神戸フラワーロード営業所 (9:00–19:00, 1,000엔/개).", mv:["도보 7분"]},
-        {t:"13:00", ty:"see", h:"고베 산책 — 모토마치·메리켄파크", d:"구거류지 → 하버랜드 방향으로 바닷바람. 평지 위주로 60분.", mv:["도보 20분 권"]},
+        {t:"12:45", ty:"move", h:"짐 보관", d:"야마토 神戸フラワーロード営業所 (9:00–19:00, 1,000엔/개).", mv:["산노미야역 도보 7분 (0.5km)"]},
+        {t:"13:00", ty:"see", h:"고베 산책 — 모토마치·메리켄파크", d:"구거류지 → 하버랜드 방향으로 바닷바람. 평지 위주로 60분.", mv:["도보로 20분 거리"]},
         {t:"14:20", ty:"move", h:"고베공항으로", mv:["도보 5분 → 三宮(포트라이너) → 神戸空港 · 18분 · 340엔","14:28 승차 → 14:46 역 → 도보 14:53 터미널"]},
         {t:"16:10", ty:"fixed", h:"고베공항 출발", d:"제주항공 7C1622 · 18:15 인천 도착.", tag:"확정"}
       ]}
@@ -650,14 +651,14 @@ const S = {
         {t:"15:30", ty:"see", h:"신사이바시 · 아메리카무라", d:"혼자만의 오후 — 빈티지숍과 카페. 16:40에 우메다로 복귀.", mv:["지하철 미도스지선 · 心斎橋 → 梅田 · 약 7분"]},
         {t:"17:16", ty:"move", h:"GUTS로", mv:["도보 6분 → 東梅田 · 다니마치선 → 谷町六丁目 · 16분 · 240엔"]},
         {t:"18:00", ty:"fixed", h:"야키니쿠 GUTS ~離れ~", d:"4인 확정. 지하 금연석 요청.", tag:"확정"},
-        {t:"20:15", ty:"food", h:"2차 — WWW.W", d:"위스키 다이닝, 호텔 도보 4분.", mv:["도보 13분"]},
+        {t:"20:15", ty:"food", h:"2차 — WWW.W", d:"위스키 다이닝, 호텔 도보 4분.", mv:["다니마치선 · 谷町六丁目 → 東梅田 · 8분 + 도보 6분"]},
         {t:"22:00", ty:"stay", h:"호텔", d:""}
       ]},
       {d:"1/18", w:"월", title:"고베 → 귀국", meta:"우메다 점심 → 三宮 → UKB", items:[
         {t:"10:00", ty:"stay", h:"체크아웃", d:"캐리어 함께."},
         {t:"10:30", ty:"food", h:"점심 — 유카리", d:"11:00 오픈, 호텔 도보 13분. 예약 가능.", mv:["도보 13분"]},
         {t:"12:15", ty:"move", h:"오사카 → 산노미야", mv:["JR 고베선 신쾌속 · 21분 · 420엔"]},
-        {t:"12:45", ty:"move", h:"짐 보관", d:"야마토 神戸フラワーロード営業所, 1,000엔/개.", mv:["도보 7분"]},
+        {t:"12:45", ty:"move", h:"짐 보관", d:"야마토 神戸フラワーロード営業所, 1,000엔/개.", mv:["산노미야역 도보 7분 (0.5km)"]},
         {t:"13:00", ty:"see", h:"고베 산책 — 구거류지·모토마치", d:"이진칸 거리 입구까지만 올라가고 내려오는 코스.", mv:["도보 20분"]},
         {t:"14:20", ty:"move", h:"고베공항으로", mv:["도보 5분 → 三宮(포트라이너) → 神戸空港 · 18분 · 340엔","14:28 → 14:46 역 → 14:53 터미널"]},
         {t:"16:10", ty:"fixed", h:"고베공항 출발", d:"7C1622 · 18:15 인천.", tag:"확정"}
@@ -703,17 +704,17 @@ const S = {
         {t:"16:00", ty:"see", h:"오사카성 공원 들르기", d:"환승역 森ノ宮에서 내려 성벽 아래만 산책해도 좋음.", mv:["JR 순환선 1정거장"]},
         {t:"17:16", ty:"move", h:"GUTS로", mv:["JR → 大阪 · 도보 6분 → 東梅田 · 다니마치선 → 谷町六丁目 · 16분"]},
         {t:"18:00", ty:"fixed", h:"야키니쿠 GUTS ~離れ~", d:"4인 확정 · 지하 금연석.", tag:"확정"},
-        {t:"20:15", ty:"food", h:"2차 — WWW.W", d:"위스키 한 잔으로 마무리.", mv:["도보 13분"]},
+        {t:"20:15", ty:"food", h:"2차 — WWW.W", d:"위스키 한 잔으로 마무리.", mv:["다니마치선 · 谷町六丁目 → 東梅田 · 8분 + 도보 6분"]},
         {t:"22:00", ty:"stay", h:"호텔", d:""}
       ]},
       {d:"1/18", w:"월", title:"아베노 → 고베 → 귀국", meta:"하코즈시 → 三宮 → UKB", items:[
         {t:"08:00", ty:"food", h:"(선택) 아침 라멘 KURUMU", d:"08:00–15:00, 요츠바시. 스프 소진 시 종료.", mv:["지하철 四ツ橋 · 약 13분"], tip:"부정휴 — 인스타 확인."},
         {t:"10:00", ty:"stay", h:"체크아웃", d:"캐리어 함께."},
-        {t:"10:30", ty:"move", h:"아베노로", mv:["지하철 미도스지선 → 天王寺 → 다니마치선 → 文の里 · 약 22분"], tip:"빡빡한 일정 — 아버님과 함께면 A/B 권장."},
+        {t:"10:30", ty:"move", h:"아베노로", mv:["다니마치선 · 東梅田 → 文の里 · 25분 · 290엔 (10:28 → 10:53)"], tip:"번잡한 일정 — 아버님과 함께면 A·B 루트를 권합니다."},
         {t:"11:00", ty:"food", h:"점심 — 마츠스시 후미노사토", d:"하코즈시. <b>현금만</b>, 11:00 오픈.", mv:["文の里 7번출구 도보 3분"], tip:"06-6621-1752. 45분 안에."},
-        {t:"11:55", ty:"move", h:"산노미야로", mv:["文の里 → 天王寺 → JR 신쾌속 → 三ノ宮 · 약 45분"], tip:"12:40 도착 목표."},
-        {t:"12:45", ty:"move", h:"짐 보관", d:"야마토 神戸フラワーロード営業所, 1,000엔/개.", mv:["도보 7분"]},
-        {t:"13:00", ty:"see", h:"고베 산책 — 메리켄파크", d:"항구 쪽으로 40분. 짧게라도 바다 보고 가기.", mv:["도보 15분"]},
+        {t:"11:50", ty:"move", h:"산노미야로", mv:["다니마치선 → 東梅田 → JR 신쾌속 · 약 55분 · 710엔","11:56 출발 → 12:51 三ノ宮 도착"], tip:"이 루트는 고베 산책이 30분으로 줄어듭니다."},
+        {t:"12:55", ty:"move", h:"짐 보관", d:"야마토 神戸フラワーロード営業所, 1,000엔/개.", mv:["三ノ宮역 도보 7분 (0.5km)"]},
+        {t:"13:10", ty:"see", h:"고베 산책 — 메리켄파크", d:"항구 쪽으로 30분. 짧게라도 바다 보고 가기.", mv:["도보 12분"]},
         {t:"14:20", ty:"move", h:"고베공항으로", mv:["도보 5분 → 三宮(포트라이너) → 神戸空港 · 18분 · 340엔"]},
         {t:"16:10", ty:"fixed", h:"고베공항 출발", d:"7C1622 · 18:15 인천.", tag:"확정"}
       ]}
@@ -774,10 +775,11 @@ function openOn(p, dayKey){
   return v !== false;
 }
 function placeCard(p){
-  const days = ['fri','sat','sun','mon'].map(d => {
-    const on = openOn(p,d);
-    return `<span class="d ${on?'on':'off'}">${DAYNAME[d]}</span>`;
-  }).join('');
+  const keys = ['fri','sat','sun','mon'];
+  const closed = keys.filter(d => !openOn(p,d));
+  const dayRow = closed.length === 0
+    ? `<span class="all">금 · 토 · 일 · 월 모두 영업</span>`
+    : keys.map(d => `<span class="d ${openOn(p,d)?'on':'off'}">${DAYNAME[d]}${openOn(p,d)?'':' 휴무'}</span>`).join('');
   const q = encodeURIComponent(p.q + ' 京都 大阪');
   return `<article class="place" data-days="${['fri','sat','sun','mon'].filter(d=>openOn(p,d)).join(',')}" data-area="${p.area}">
     <div class="p-top">
@@ -789,7 +791,7 @@ function placeCard(p){
       <div><span class="k">휴무</span>${p.closed}</div>
       ${p.dist ? `<div><span class="k">거리</span>${p.dist}</div>` : ''}
     </div>
-    <div class="p-days">${days}</div>
+    <div class="p-days">${dayRow}</div>
     ${p.tip ? `<div class="p-tip">${p.tip}</div>` : ''}
     <a class="mapbtn" href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">Google Maps</a>
   </article>`;
