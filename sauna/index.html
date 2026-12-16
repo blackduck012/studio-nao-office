@@ -2349,7 +2349,10 @@ const DATA = {"meta": {"appTitle": "찜콩", "updated": "2026.12", "count": 54, 
       });
     }
     Object.keys(regs).forEach(function (rn) {
-      var arr = regs[rn], cx = 0, top = Infinity, bottom = -Infinity;
+      // 확대했을 때 화면 밖으로 밀려난 권역은 라벨을 그리지 않는다
+      var arr = regs[rn].filter(function (p) { return p.x >= 0 && p.x <= canvasW && p.y >= 0 && p.y <= canvasH; });
+      if (!arr.length) return;
+      var cx = 0, top = Infinity, bottom = -Infinity;
       arr.forEach(function (p) { cx += p.x; if (p.y < top) top = p.y; if (p.y > bottom) bottom = p.y; });
       cx /= arr.length;
       var hw = rn.length * 7 + 6;
