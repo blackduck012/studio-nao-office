@@ -787,10 +787,10 @@
     ).join("");
     $("tabs").addEventListener("click", (e) => {
       const b = e.target.closest(".tab");
-      if(b) selectView(b.dataset.view);
+      if(b) selectView(b.dataset.view, true);
     });
   }
-  function selectView(id){
+  function selectView(id, doScroll){
     state.view = id;
     document.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-selected", String(t.dataset.view === id)));
     $("floorView").classList.toggle("on", id === "floor");
@@ -802,7 +802,7 @@
       $("chHash").textContent = id === "lounge" ? "#" : "▣";
       $("chHash").classList.toggle("dept", id !== "lounge");
       renderThread();
-      window.scrollTo({ top: Math.max(0, $("chatView").offsetTop - 12), behavior: "smooth" });
+      if(doScroll) window.scrollTo({ top: Math.max(0, $("chatView").offsetTop - 12), behavior: "smooth" });
     } else {
       renderFloor();
     }
@@ -839,7 +839,7 @@
       </button>`;
     }).join("");
     $("floor").querySelectorAll(".room").forEach(b => {
-      b.addEventListener("click", () => selectView(b.dataset.room));
+      b.addEventListener("click", () => selectView(b.dataset.room, true));
     });
   }
   function hexA(hex, a){
@@ -1113,7 +1113,7 @@ curl '${OFFICE}/messages.json'
     window.addEventListener("online", () => setLink(true));
     window.addEventListener("offline", () => setLink(false));
 
-    selectView("lounge");
+    selectView("lounge", false);
     renderBoard();
     renderFloor();
 
