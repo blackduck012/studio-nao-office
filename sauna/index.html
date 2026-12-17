@@ -347,10 +347,14 @@
   .rate-filter{display:flex;align-items:center;gap:8px;margin:2px 0 0;min-width:0;}
   .rf-label{flex:0 0 auto;display:inline-flex;align-items:center;gap:3px;font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:0.02em;}
   .rf-label .ic{width:12px;height:12px;color:var(--primary);}
-  .rf-row{display:flex;gap:6px;overflow-x:auto;padding:2px 0;min-width:0;scrollbar-width:none;-webkit-overflow-scrolling:touch;}
+  .rf-row{
+    display:flex;gap:6px;overflow-x:auto;padding:2px 0;min-width:0;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+    mask-image:linear-gradient(90deg,#000 0,#000 92%,rgba(0,0,0,.25) 100%);
+    -webkit-mask-image:linear-gradient(90deg,#000 0,#000 92%,rgba(0,0,0,.25) 100%);
+  }
   .rf-row::-webkit-scrollbar{display:none;}
   .rf-chip{
-    flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:0 11px;border-radius:999px;
+    flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:0 10px;border-radius:999px;
     background:var(--surface);border:1px solid var(--line);color:var(--text);font-size:12px;font-weight:700;white-space:nowrap;
   }
   .rf-chip .n{font-size:11px;font-weight:700;color:var(--faint);}
@@ -1991,11 +1995,13 @@ const PHOTOS = {
       return '<div class="rs-score">' + beanFaceIcon() + '<b>아직 콩점 없음</b></div>' +
         '<div class="rs-side"><p class="rs-meta">첫 콩점을 남겨 보세요. 1~5콩이 익명으로 모여 평균과 참여 인원이 돼요.</p></div>';
     }
-    var who = st.others ? (st.others + '명이 남긴 콩점') : '아직 이웃 콩점은 없어요';
     var mine = st.mine ? ('내 콩점 ' + st.mine + '콩') : '내 콩점은 아직 안 매겼어요';
+    var meta = st.others
+      ? (st.count + '명 참여 · ' + mine)
+      : ('아직 이웃 콩점은 없어요 · ' + (st.mine ? mine + '이 첫 콩점이에요' : mine));
     return '<div class="rs-score">' + beanFaceIcon() + '<b>' + fmtAvg(st.avg) + '</b><span class="unit">콩</span></div>' +
       '<div class="rs-side"><span class="rs-beans" aria-hidden="true">' + beansHtml(Math.round(st.avg)) + '</span>' +
-        '<p class="rs-meta">' + who + ' · ' + st.count + '명 참여 · ' + mine + '</p></div>';
+        '<p class="rs-meta">' + meta + '</p></div>';
   }
   function rateSummaryHtml(id) {
     var st = rateStats(id);
