@@ -3382,23 +3382,26 @@ const PHOTOS = {
       for (var i = 0; i < groups.length; i++) {
         if (groups[i].p.distanceTo(p) < 46) { found = groups[i]; break; }
       }
-      if (!found) { found = { p: p, items: [] }; groups.push(found); }
+      if (!found) { found = { p: p, items: [], lat: 0, lng: 0 }; groups.push(found); }
       found.items.push(f);
+      found.lat += f.lat;
+      found.lng += f.lng;
     });
     leaflet.markers.clearLayers();
     groups.forEach(function (g) {
+      var lat = g.lat / g.items.length, lng = g.lng / g.items.length;
       if (g.items.length === 1) {
         var f = g.items[0];
         window.L.marker([f.lat, f.lng], { icon: pinIcon(f), title: f.name, keyboard: true })
           .bindPopup(popupNode(f), { closeButton: true, autoPanPadding: [16, 16] })
           .addTo(leaflet.markers);
       } else {
-        var c = window.L.marker(g.p, { icon: clusterIcon(g.items[0], g.items.length) });
+        var c = window.L.marker([lat, lng], { icon: clusterIcon(g.items[0], g.items.length) });
         c.on("click", function () {
           var lats = g.items.map(function (x) { return x.lat; });
           var lngs = g.items.map(function (x) { return x.lng; });
           var b = window.L.latLngBounds([Math.min.apply(null, lats), Math.min.apply(null, lngs)], [Math.max.apply(null, lats), Math.max.apply(null, lngs)]);
-          if (g.items.length === 1 || b.getNorthEast().equals(b.getSouthWest())) map.setView(g.p, Math.min(map.getZoom() + 2, 17));
+          if (b.getNorthEast().equals(b.getSouthWest())) map.setView([lat, lng], Math.min(map.getZoom() + 2, 17));
           else map.fitBounds(b.pad(0.35), { maxZoom: 17 });
         });
         c.addTo(leaflet.markers);
