@@ -79,9 +79,9 @@
   }
   nav.tabs .row{display:flex;max-width:760px;margin:0 auto;padding:0 8px;gap:2px}
   nav.tabs button{
-    flex:1;background:none;border:0;padding:14px 4px 12px;position:relative;
-    font-family:"Noto Sans KR",sans-serif;font-size:13.5px;font-weight:500;color:var(--ink-3);
-    letter-spacing:.02em;cursor:pointer;
+    flex:1;background:none;border:0;padding:14px 2px 12px;position:relative;
+    font-family:"Noto Sans KR",sans-serif;font-size:12.5px;font-weight:500;color:var(--ink-3);
+    letter-spacing:0;cursor:pointer;white-space:nowrap;
   }
   nav.tabs button[aria-selected="true"]{color:var(--ink);font-weight:700}
   nav.tabs button[aria-selected="true"]::after{
@@ -294,6 +294,55 @@
   .ok{color:var(--matcha);font-weight:600}
   .no{color:var(--vermilion);font-weight:600}
 
+  /* ---------- budget / ledger ---------- */
+  .bud-sum{
+    margin-top:18px;background:var(--card);border:1px solid var(--ink);border-radius:3px;
+    padding:17px 16px 15px;position:relative;box-shadow:0 14px 34px -22px rgba(31,36,45,.35);
+  }
+  .bud-sum::after{content:"";position:absolute;inset:4px;border:1px solid var(--line);border-radius:1px;pointer-events:none}
+  .bud-sum > *{position:relative;z-index:1}
+  .bud-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  .bud-big{
+    font-family:"Noto Serif KR",serif;font-size:33px;font-weight:600;letter-spacing:-0.025em;
+    line-height:1.12;margin:7px 0 0;font-variant-numeric:tabular-nums;
+  }
+  .bud-big small{font-family:"Noto Sans KR",sans-serif;font-size:12.5px;font-weight:500;color:var(--ink-2);letter-spacing:.02em;margin-left:6px}
+  .bud-cap{font-size:11.5px;color:var(--ink-3);line-height:1.55;margin-top:5px}
+  .bud-split{display:grid;grid-template-columns:1fr 1fr;margin-top:13px;border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)}
+  .bud-cell{padding:10px 12px 11px 0}
+  .bud-cell + .bud-cell{border-left:1px solid var(--line-soft);padding-left:14px;padding-right:0}
+  .bud-cell .bk{display:block;font-size:9px;letter-spacing:.16em;color:var(--vermilion);font-weight:700;line-height:1.3}
+  .bud-cell .bv{display:block;font-family:"Noto Serif KR",serif;font-size:15.5px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-0.01em;margin-top:3px;line-height:1.35}
+  .bud-cell .bs{display:block;font-size:10.5px;color:var(--ink-3);margin-top:2px;line-height:1.5}
+  .bud-total{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+  .bud-total .tk{font-size:10.5px;letter-spacing:.12em;color:var(--ink-3)}
+  .bud-total .tv{font-family:"Noto Serif KR",serif;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink)}
+
+  .ledger{
+    margin-top:26px;background:var(--card);border:1px solid var(--line-soft);border-radius:3px;
+    padding:17px 16px 12px;box-shadow:var(--shadow);
+  }
+  .ledger-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding-bottom:9px;border-bottom:1px solid var(--ink)}
+  .led-h{font-family:"Noto Serif KR",serif;font-size:16px;font-weight:600;letter-spacing:-0.01em;line-height:1.4}
+  .led-h .cnt{display:block;font-family:"Noto Sans KR",sans-serif;font-size:10.5px;font-weight:400;color:var(--ink-3);letter-spacing:.06em;margin-top:2px}
+  .led-tag{flex:0 0 auto;font-size:9.5px;font-weight:700;letter-spacing:.08em;padding:2px 7px;border-radius:2px;line-height:1.4;background:var(--vermilion);color:#FFF8F1;margin-top:2px}
+  .led-tag.soft{background:transparent;border:1px solid var(--gold);color:#8F6B26}
+  .lrow{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:baseline;padding:11px 0 10px;border-bottom:1px dashed var(--line-soft)}
+  .lrow:last-of-type{border-bottom:0}
+  .lrow .ln{font-size:14px;font-weight:500;line-height:1.5;min-width:0}
+  .lrow .ln small{display:block;font-size:11.5px;color:var(--ink-3);font-weight:400;margin-top:2px;line-height:1.55}
+  .lrow .la{text-align:right;white-space:nowrap}
+  .lrow .la b{font-family:"Noto Serif KR",serif;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-0.01em;color:var(--ink)}
+  .lrow .la b.fre{color:var(--matcha)}
+  .lrow .la em{display:block;font-style:normal;font-size:11px;color:var(--ink-3);font-variant-numeric:tabular-nums;margin-top:1px;letter-spacing:.01em}
+  .led-foot{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:4px;padding-top:10px;border-top:1px solid var(--line)}
+  .led-foot .fk{font-size:10px;letter-spacing:.14em;color:var(--ink-3);text-transform:uppercase}
+  .led-foot .fv{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .led-foot .fv b{font-family:"Noto Serif KR",serif;font-size:14.5px;font-weight:600;color:var(--ink);letter-spacing:-0.01em}
+  .led-foot .fv span{display:block;font-size:11px;color:var(--ink-3);margin-top:1px}
+  .bud-note{margin-top:14px;font-size:12px;color:var(--ink-3);line-height:1.75;border-left:2px solid var(--line);padding:1px 0 1px 11px}
+  .bud-note b{color:var(--ink-2);font-weight:600}
+
   footer{margin-top:56px;border-top:1px solid var(--line);padding:22px 0 40px;font-size:11px;color:var(--ink-3);line-height:1.8}
   footer .f-t{font-family:"Noto Serif KR",serif;font-size:13px;color:var(--ink-2)}
 
@@ -306,6 +355,11 @@
     ol.tl li::after{left:49px}
     ol.tl li .body::before{left:-10px}
     .p-grid{font-size:12.5px}
+    nav.tabs button{font-size:11.5px;padding:13px 1px 11px}
+    .bud-big{font-size:30px}
+    .lrow{grid-template-columns:1fr auto;gap:10px}
+    .lrow .ln{font-size:13.5px}
+    .lrow .la b{font-size:14px}
   }
 </style>
 </head>
@@ -368,6 +422,7 @@
     <button role="tab" aria-selected="true" data-panel="plan">일정</button>
     <button role="tab" aria-selected="false" data-panel="food">맛집 · 야경</button>
     <button role="tab" aria-selected="false" data-panel="ready">예약 · 준비</button>
+    <button role="tab" aria-selected="false" data-panel="budget">가계부</button>
     <button role="tab" aria-selected="false" data-panel="luggage">짐 · 이동</button>
   </div>
 </nav>
@@ -430,6 +485,109 @@
     <div class="progress"><i id="ckBar"></i></div>
     <div id="checklists"></div>
     <footer>체크 상태는 이 기기에만 저장됩니다 (localStorage). 가족과 링크를 공유해도 서로의 체크는 섞이지 않습니다.</footer>
+  </section>
+
+  <!-- ================= 가계부 ================= -->
+  <section class="panel" id="panel-budget">
+    <div class="route-head"><span class="label">Budget &amp; Expense</span><span class="label">4인 기준</span></div>
+
+    <section class="bud-sum" aria-label="1인당 경비 요약">
+      <div class="bud-top">
+        <div>
+          <div class="v-kicker">Per Person · 1인당</div>
+          <div class="bud-big">약 ₩681,500<small>/ 1인</small></div>
+          <p class="bud-cap">항공 + 숙소 + 고정 교통·체험 합계.<br>현장 식비 · 쇼핑 · 시내교통은 별도입니다.</p>
+        </div>
+        <div class="v-seal serif">計</div>
+      </div>
+      <div class="bud-split">
+        <div class="bud-cell">
+          <span class="bk">KRW · 사전 결제</span>
+          <span class="bv">₩2,531,976</span>
+          <span class="bs">1인 ₩632,994 · 항공권 4인 + 숙소 4객실</span>
+        </div>
+        <div class="bud-cell">
+          <span class="bk">JPY · 고정 · 예상</span>
+          <span class="bv">¥20,660</span>
+          <span class="bs">1인 ¥5,165 · 약 ₩48,500</span>
+        </div>
+      </div>
+      <div class="bud-total">
+        <span class="tk">4인 합계 (현장 식비·쇼핑 제외)</span>
+        <span class="tv">약 ₩2,726,200</span>
+      </div>
+    </section>
+
+    <div class="ledger">
+      <div class="ledger-head">
+        <div class="led-h">사전 결제 확정<span class="cnt">4인 기준 · 교통 · 숙소 · 입장</span></div>
+        <span class="led-tag">결제 완료</span>
+      </div>
+      <div class="lrow">
+        <div class="ln">제주항공 왕복 항공권<small>1/15 ICN→KIX · 1/18 UKB→ICN · 4인</small></div>
+        <div class="la"><b>₩1,492,400</b><em>1인 ₩373,100</em></div>
+      </div>
+      <div class="lrow">
+        <div class="ln">교토 우메코지 카덴쇼<small>1/15–16 · 1박 · 2객실</small></div>
+        <div class="la"><b>₩303,623</b></div>
+      </div>
+      <div class="lrow">
+        <div class="ln">호텔 한큐 그랑 레스피어 오사카<small>1/16–18 · 2박 · 2객실</small></div>
+        <div class="la"><b>₩735,953</b></div>
+      </div>
+      <div class="lrow">
+        <div class="ln">Airporter 캐리어 당일 배송<small>1/15 · KIX → 교토 카덴쇼 · 위탁 3개</small></div>
+        <div class="la"><b>¥7,260</b><em>약 ₩68,200</em></div>
+      </div>
+      <div class="lrow">
+        <div class="ln">아사히 맥주 뮤지엄<small>1/17 · 4인 입장</small></div>
+        <div class="la"><b>¥4,000</b><em>약 ₩37,600</em></div>
+      </div>
+      <div class="lrow">
+        <div class="ln">산토리 야마자키 위스키관<small>1/16 · 4인 · 사전 예약</small></div>
+        <div class="la"><b class="fre">무료</b><em>¥0</em></div>
+      </div>
+      <div class="lrow">
+        <div class="ln">치이카와 라멘 豚 정리권<small>1/17 · 2인 · 식사비 별도</small></div>
+        <div class="la"><b class="fre">무료</b><em>¥0</em></div>
+      </div>
+      <div class="led-foot">
+        <span class="fk">소계</span>
+        <span class="fv"><b>₩2,531,976</b><span>1인 ₩632,994</span><span>엔화 ¥11,260 · 약 ₩105,800</span></span>
+      </div>
+    </div>
+
+    <div class="ledger">
+      <div class="ledger-head">
+        <div class="led-h">현장 지출 예상<span class="cnt">4인 기준 · 현장 결제</span></div>
+        <span class="led-tag soft">예상</span>
+      </div>
+      <div class="lrow">
+        <div class="ln">카덴쇼 입욕세<small>1/15 체크인 · 현장 현금 · 150엔 × 4인</small></div>
+        <div class="la"><b>¥600</b><em>약 ₩5,600</em></div>
+      </div>
+      <div class="lrow">
+        <div class="ln">하루카 특급 (간사이공항 → 교토)<small>1인 약 ¥2,200 × 4인 · 정상 자유석(1인 ¥3,110) 기준이면 4인 약 ¥12,440</small></div>
+        <div class="la"><b>약 ¥8,800</b><em>약 ₩82,700</em></div>
+      </div>
+      <div class="lrow">
+        <div class="ln">1/17 야키니쿠 GUTS · 기타 식사 · 간식 · 대중교통<small>4인 · 현장 실비 (정해진 금액 없음)</small></div>
+        <div class="la"><b>실비</b><em>현장 결제</em></div>
+      </div>
+      <div class="led-foot">
+        <span class="fk">확정분 소계</span>
+        <span class="fv"><b>¥9,400</b><span>약 ₩88,300 · 4인</span></span>
+      </div>
+    </div>
+
+    <p class="bud-note">
+      <b>환율</b> — 100엔 = 940원 기준으로 환산했습니다. 실제 결제·환전 시점 환율에 따라 달라집니다.<br>
+      <b>포함</b> — 왕복 항공권 4인 · 숙소 4객실 · 공항 배송 · 확정 입장 3건 · 입욕세 · 하루카.<br>
+      <b>별도</b> — 현장 식비(야키니쿠 GUTS 포함) · 쇼핑 · 시내 대중교통 · 택시 · 짐 보관.<br>
+      <b>기준</b> — 예약·결제 확인서 금액, 2026-12-17 확인. 인원·객실이 바뀌면 금액도 달라집니다.
+    </p>
+
+    <footer>이 가계부는 예약·결제 금액만 정리한 것입니다. 이름·예약 번호·카드 정보는 넣지 않았습니다. 지출을 직접 적고 싶으면 이 화면을 캡처해 두거나 말씀해 주세요 — 현장 지출 기록 칸을 만들어 드립니다.</footer>
   </section>
 
   <!-- ================= 짐·이동 ================= -->
