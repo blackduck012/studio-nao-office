@@ -17,8 +17,8 @@
 | --- | --- | --- | --- |
 | `/office/messages`·`files`·`rooms`·`status`·`office_control`·`reports` | 공개 | 공개 | AI 오피스(기존 그대로) |
 | `/office/sauna/ratings` | 공개 | 공개 | 사용자 앱 콩점 집계 |
-| `/office/sauna/reports` | **관리자만** | 새 제보 만들기만(수정·삭제 불가) | 사용자 앱 '정보 수정 제보' |
-| `/office/sauna/submissions` | **관리자만** | 새 요청 만들기만 | 사용자 앱 '신규 등록 제보' |
+| `/office/sauna/reports` | **관리자만** | 누구나 새 제보 만들기 / 수정·삭제는 관리자만 | 사용자 앱 '정보 수정 제보' |
+| `/office/sauna/submissions` | **관리자만** | 누구나 새 요청 만들기 / 수정·삭제는 관리자만 | 사용자 앱 '신규 등록 제보' |
 | `/office/sauna/overrides` | 공개 | **관리자만** | 관리자 승인 결과 → 앱이 읽어 반영 |
 | `/office/sauna/history` | **관리자만** | **관리자만** | 변경 전/후 이력 |
 | `/office/sauna/backups` | **관리자만** | **관리자만** | 반영본 스냅샷·복구 |

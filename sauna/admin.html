@@ -831,6 +831,8 @@ function diffOf(base, after) {
     const av = after[k];
     if (av === undefined) return;
     const bv = base ? base[k] : undefined;
+    /* 비어 있는 선택 항목은 '값 없음'과 같게 본다(빈 문자열 떄문에 패치가 생기지 않게). */
+    if (av === "" && (bv === undefined || bv === null)) return;
     const same = JSON.stringify(bv === undefined ? null : bv) === JSON.stringify(av === undefined ? null : av);
     if (!same) { b[k] = bv; a[k] = av; }
   });

@@ -16,12 +16,12 @@
 
         "reports": {
           ".read": "auth != null && auth.token.email_verified == true && (auth.token.email == 'blackduck0822@gmail.com' || auth.token.email == 'studionaolab@gmail.com')",
-          "$id": { ".write": "!data.exists() && newData.exists()" }
+          "$id": { ".write": "(!data.exists() && newData.exists()) || (auth != null && auth.token.email_verified == true && (auth.token.email == 'blackduck0822@gmail.com' || auth.token.email == 'studionaolab@gmail.com'))" }
         },
 
         "submissions": {
           ".read": "auth != null && auth.token.email_verified == true && (auth.token.email == 'blackduck0822@gmail.com' || auth.token.email == 'studionaolab@gmail.com')",
-          "$id": { ".write": "!data.exists() && newData.exists()" }
+          "$id": { ".write": "(!data.exists() && newData.exists()) || (auth != null && auth.token.email_verified == true && (auth.token.email == 'blackduck0822@gmail.com' || auth.token.email == 'studionaolab@gmail.com'))" }
         },
 
         "overrides": {
