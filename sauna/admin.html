@@ -935,9 +935,6 @@ async function saveEdit() {
 }
 
 /* ── 이벤트 ────────────────────────────────────────────── */
-/* 진단용(임시): 로그인 계정의 클레임과 경로별 읽기 상태만 반환한다. 토큰 값은 출력하지 않는다. */
-window.__diag = async function () {
-  const res = { email: null, email_verified: null, provider: null, tests: [] };
   try {
     const r = await USER.getIdTokenResult();
     res.email = r.claims.email;
