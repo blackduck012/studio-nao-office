@@ -2115,23 +2115,28 @@ const PHOTOS = {
       if (activeSheetId !== null) refreshSheetRate(activeSheetId);
     }, 80);
   }
+  function remoteVoteTotals() {
+    var votes = 0, places = 0;
+    Object.keys(remoteRatings).forEach(function (id) {
+      var node = remoteRatings[id];
+      if (!node) return;
+      var n = Object.keys(node).length;
+      if (n) { votes += n; places++; }
+    });
+    return { votes: votes, places: places };
+  }
   function renderRateSummary() {
     if (!el.rateSummary) return;
-    var votes = 0, places = 0;
-    FAC.forEach(function (f) {
-      var st = rateStats(f.id);
-      votes += st.count;
-      if (st.count) places++;
-    });
+    var t = remoteVoteTotals();
     var head = beanFaceIcon();
-    if (remoteState === "loading" && !votes) {
+    if (!t.votes && remoteState === "loading") {
       el.rateSummary.innerHTML = head + '<span>이웃 콩점을 불러오는 중…</span>';
-    } else if (remoteState === "error" && !votes) {
+    } else if (!t.votes && remoteState === "error") {
       el.rateSummary.innerHTML = head + '<span>이웃 콩점을 불러오지 못했어요 · 내 콩점은 이 기기에 남아 있어요</span>';
-    } else if (!votes) {
+    } else if (!t.votes) {
       el.rateSummary.innerHTML = head + '<span>아직 콩점을 남긴 곳이 없어요 · <b>첫 콩점</b>의 주인공이 되어 보세요</span>';
     } else {
-      el.rateSummary.innerHTML = head + '<span>모인 콩점 <b>' + votes + '개</b> · ' + places + '곳에 쌓였어요</span>';
+      el.rateSummary.innerHTML = head + '<span>모인 콩점 <b>' + t.votes + '개</b> · ' + t.places + '곳에 쌓였어요</span>';
     }
   }
   function currentRateFilter() {
