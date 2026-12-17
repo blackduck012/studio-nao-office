@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>trip 390 미리보기</title>
+<style>
+  html,body{margin:0;padding:0;background:#DCE1E7;}
+  .wrap{width:390px;margin:12px auto;}
+  .frame{width:390px;height:844px;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 8px 30px rgba(0,0,0,.12);}
+  iframe{display:block;width:390px;height:844px;border:0;}
+</style>
+</head>
+<body>
+<div class="wrap"><div class="frame"><iframe id="pv" width="390" height="844" title="trip 390 미리보기"></iframe></div></div>
+<script>
+(function(){
+  var q = new URLSearchParams(location.search);
+  var view = q.get('view') || 'plan';
+  var y = q.get('y') || '0';
+  var pv = document.getElementById('pv');
+  pv.src = './index.html?v=' + encodeURIComponent(q.get('v') || Date.now());
+  pv.addEventListener('load', function(){
+    try {
+      var d = pv.contentDocument;
+      var b = d.querySelector('nav.tabs button[data-panel="' + view + '"]');
+      if (b) b.click();
+      if (y === 'panel') {
+        var p = d.querySelector('#panel-' + view);
+        pv.contentWindow.scrollTo(0, p ? Math.max(0, p.offsetTop - 46) : 0);
+      } else {
+        pv.contentWindow.scrollTo(0, Number(y) || 0);
+      }
+    } catch(e) {}
+  });
+})();
+</script>
+</body>
+</html>
