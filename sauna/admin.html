@@ -193,7 +193,7 @@
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import {
-  getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect,
+  getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult,
   onAuthStateChanged, signOut
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 /* ── 연결 정보 ─────────────────────────────────────────── */
@@ -308,7 +308,6 @@ async function doSignIn() {
   btn.disabled = true;
   try {
     const provider = new GoogleAuthProvider();
-    provider.setCustomParameters({ prompt: "select_account" });
     await signInWithPopup(auth, provider);
   } catch (e) {
     const code = (e && e.code) || "";
@@ -935,6 +934,11 @@ async function saveEdit() {
 
 /* ── 이벤트 ────────────────────────────────────────────── */
 $("signIn").addEventListener("click", doSignIn);
+/* 리디렉션으로 돌아왔을 때 결과(오류 포함)를 화면에 남긴다. */
+getRedirectResult(auth).catch(function (e) {
+  const code = (e && e.code) || "";
+  if (code && code !== "auth/no-auth-event") gateErr("로그인 결과를 받지 못했어요: " + (code || ((e && e.message) || "")));
+});
 $("signInRedirect").addEventListener("click", async function () {
   gateErr("");
   try {
