@@ -1663,8 +1663,110 @@ const PHOTOS = {
   36: "images/36.webp"
 };
 
-(function () {
+(async function () {
   "use strict";
+
+  /* ===== 승인된 수정본(overrides) 불러오기 =====
+     관리자 화면에서 승인한 수정이 있으면 기존 54곳 위에 덮어써요.
+     못 받으면(없음·실패·느림) 조용히 원래 데이터로 그립니다. */
+  const OVERRIDE_URL = "https://studio-nao-office-default-rtdb.asia-southeast1.firebasedatabase.app/office/sauna/overrides.json";
+  const BASE_SNAPSHOT = DATA.facilities ? JSON.parse(JSON.stringify(DATA.facilities)) : [];
+
+  function refreshSearchIndex(list) {
+    (list || DATA.facilities || []).forEach(function (f) {
+      f._search = [
+        f.name, f.groupLabel, f.category, f.region, f.address, f.tagline,
+        f.concept, f.price, f.priceShort, f.priceCond, f.tips, f.sourceText
+      ].join(" ").toLowerCase();
+    });
+  }
+
+  function makeNewFacility(id, p) {
+    return {
+      id: id,
+      name: p.name || "이름 미확인",
+      category: p.category || "사우나(목욕탕)",
+      group: p.group || "sauna",
+      groupLabel: p.groupLabel || "사우나·목욕탕",
+      region: p.region || "",
+      address: p.address || "",
+      tagline: p.tagline || "",
+      concept: p.concept || p.tagline || "",
+      price: p.price || "미확인",
+      priceShort: p.priceShort || p.price || "미확인",
+      priceCond: p.priceCond || "",
+      tips: p.tips || "",
+      verifiedAt: p.verifiedAt || "",
+      jjim: p.jjim || "미확인",
+      open24: p.open24 === true,
+      sleep: p.sleep || "미확인",
+      links: Array.isArray(p.links) ? p.links : [],
+      lat: (typeof p.lat === "number" && isFinite(p.lat)) ? p.lat : null,
+      lng: (typeof p.lng === "number" && isFinite(p.lng)) ? p.lng : null,
+      parking: p.parking || "미확인",
+      parkingNote: p.parkingNote || "",
+      genderRule: p.genderRule || "미확인",
+      genderNote: p.genderNote || "",
+      facilities: Array.isArray(p.facilities) ? p.facilities : [],
+      sourceType: p.sourceType || "제보",
+      sourceLabel: p.sourceLabel || "찜콩 확인",
+      sourceText: p.sourceText || "",
+      lastVerified: p.lastVerified || p.verifiedAt || "",
+      totalPrice: (typeof p.totalPrice === "number") ? p.totalPrice : null,
+      photoCredit: p.photoCredit || "찜콩 자체 일러스트",
+      photoRights: p.photoRights || "자체 제작"
+    };
+  }
+
+  /* 기본 54곳을 원본 스냅샷으로 되돌린 뒤 승인된 수정을 다시 얹는다(수정 취소도 바로 반영). */
+  function applyOverrideList(ov) {
+    var arr = DATA.facilities || (DATA.facilities = []);
+    arr.length = 0;
+    BASE_SNAPSHOT.forEach(function (b) { arr.push(JSON.parse(JSON.stringify(b))); });
+    var map = {};
+    arr.forEach(function (f) { map[f.id] = f; });
+    if (ov && typeof ov === "object") {
+      Object.keys(ov).forEach(function (k) {
+        var p = ov[k];
+        if (!p || typeof p !== "object") return;
+        var id = Number(p.id != null ? p.id : k);
+        if (!(id > 0)) return;
+        var target = map[id];
+        if (target) {
+          Object.keys(p).forEach(function (field) {
+            if (field === "id" || field.charAt(0) === "_") return;
+            target[field] = p[field];
+          });
+        } else {
+          var nf = makeNewFacility(id, p);
+          arr.push(nf);
+          map[id] = nf;
+        }
+      });
+    }
+    if (DATA.meta) DATA.meta.count = arr.length;
+    refreshSearchIndex(arr);
+  }
+
+  function fetchOverrides(timeoutMs) {
+    return new Promise(function (resolve) {
+      if (typeof fetch !== "function") { resolve(null); return; }
+      var settled = false;
+      var timer = setTimeout(function () { if (!settled) { settled = true; resolve(null); } }, timeoutMs || 2500);
+      fetch(OVERRIDE_URL, { cache: "no-store" }).then(function (r) {
+        if (!r.ok) return null;
+        return r.json();
+      }).then(function (ov) {
+        if (settled) return;
+        settled = true; clearTimeout(timer); resolve(ov);
+      }).catch(function () {
+        if (settled) return;
+        settled = true; clearTimeout(timer); resolve(null);
+      });
+    });
+  }
+
+  applyOverrideList(await fetchOverrides(2500));
 
   const FAC = DATA.facilities || [];
   const THEMES = DATA.themes || [];
@@ -4670,6 +4772,31 @@ const PHOTOS = {
     }, 150);
   });
 
+  /* ===== 승인된 수정본 실시간 반영 ===== */
+  function applyLiveOverrides() {
+    fetchOverrides(4000).then(function (ov) {
+      if (ov === null) return;
+      applyOverrideList(ov);
+      byId.clear();
+      FAC.forEach(function (f) { byId.set(f.id, f); });
+      if (typeof applyFilters === "function") applyFilters();
+      if (typeof renderCategories === "function") renderCategories();
+      if (typeof renderThemes === "function") renderThemes();
+      if (typeof renderNotice === "function") renderNotice();
+    });
+  }
+  function startOverrideStream() {
+    if (typeof EventSource !== "function") return;
+    try {
+      var es = new EventSource(OVERRIDE_URL);
+      var timer = null;
+      var schedule = function () { clearTimeout(timer); timer = setTimeout(applyLiveOverrides, 900); };
+      es.addEventListener("put", schedule);
+      es.addEventListener("patch", schedule);
+      /* 연결이 끊기면 EventSource가 스스로 다시 붙어요. */
+    } catch (e) {}
+  }
+
   /* ===== Init ===== */
   renderCategories();
   renderThemes();
@@ -4681,6 +4808,7 @@ const PHOTOS = {
   updateFortuneContext();
   initRatings();
   setView("explore");
+  startOverrideStream();
 })();
 
 </script>

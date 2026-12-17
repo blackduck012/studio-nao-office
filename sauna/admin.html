@@ -20,94 +20,113 @@
   body{
     font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
     color:var(--ink);font-size:14px;line-height:1.45;letter-spacing:-0.005em;-webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
   }
   button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;}
-  input,select,textarea{font:inherit;color:inherit;}
+  input,select,textarea{font:inherit;color:inherit;max-width:100%;}
   a{color:inherit;text-decoration:none;}
   svg{display:block;}
   [hidden]{display:none !important;}
   h1,h2,h3,p{margin:0;}
   .app{max-width:480px;margin:0 auto;min-height:100vh;background:var(--bg);}
   .top{
-    display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(12px + env(safe-area-inset-top)) 18px 10px;
+    display:flex;align-items:center;justify-content:space-between;gap:8px;padding:calc(12px + env(safe-area-inset-top)) 18px 10px;
     border-bottom:1px solid var(--line-soft);background:var(--bg);position:sticky;top:0;z-index:10;
   }
-  .brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:16px;letter-spacing:-0.02em;}
-  .brand .dot{width:26px;height:26px;border-radius:50%;background:var(--primary-soft);display:flex;align-items:center;justify-content:center;color:var(--primary);}
+  .brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:16px;letter-spacing:-0.02em;min-width:0;}
+  .brand .dot{width:26px;height:26px;border-radius:50%;background:var(--primary-soft);display:flex;align-items:center;justify-content:center;color:var(--primary);flex:0 0 auto;}
   .brand .dot svg{width:16px;height:16px;fill:currentColor;}
-  .who{font-size:11.5px;color:var(--muted);font-weight:600;}
+  .who-wrap{display:flex;align-items:center;gap:6px;min-width:0;}
+  .who{font-size:11px;color:var(--muted);font-weight:600;max-width:132px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .signout{font-size:11px;font-weight:700;color:var(--primary-700);background:var(--primary-tint);border-radius:8px;min-height:30px;padding:0 9px;flex:0 0 auto;}
   .pad{padding:0 18px;}
-  .gate{padding:44px 18px;}
-  .gate h1{font-size:21px;font-weight:800;letter-spacing:-0.02em;}
-  .gate p{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.55;word-break:keep-all;}
-  .gate input{
-    width:100%;height:48px;margin-top:18px;padding:0 14px;border-radius:12px;border:1px solid var(--line);
-    background:var(--surface);outline:none;
+  .gate{padding:34px 18px 40px;}
+  .gate h1{font-size:21px;font-weight:800;letter-spacing:-0.02em;line-height:1.3;}
+  .gate p{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.6;word-break:keep-all;}
+  .gate .err{color:var(--danger);font-size:12.5px;margin-top:10px;font-weight:700;word-break:keep-all;}
+  .gate .note{font-size:11.5px;color:var(--faint);margin-top:18px;line-height:1.6;}
+  .gbtn{
+    display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:50px;margin-top:20px;border-radius:12px;
+    background:var(--ink);color:#FAF8F5;font-weight:800;font-size:14.5px;
   }
-  .gate input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(201,112,63,.12);}
-  .gate button{
-    width:100%;height:48px;margin-top:10px;border-radius:12px;background:var(--primary);color:#fff;font-weight:800;font-size:14.5px;
-  }
-  .gate .err{color:var(--danger);font-size:12.5px;margin-top:8px;font-weight:700;}
-  .gate .note{font-size:11.5px;color:var(--faint);margin-top:16px;line-height:1.5;}
+  .gbtn svg{width:18px;height:18px;}
+  .gbtn[disabled]{opacity:.6;}
   .tabs{display:flex;gap:6px;padding:12px 18px 0;overflow-x:auto;scrollbar-width:none;}
   .tabs::-webkit-scrollbar{display:none;}
   .tab{
-    flex:0 0 auto;min-height:42px;padding:0 14px;border-radius:999px;background:var(--surface);border:1px solid var(--line);
+    flex:0 0 auto;min-height:42px;padding:0 13px;border-radius:999px;background:var(--surface);border:1px solid var(--line);
     font-size:13px;font-weight:700;color:var(--text);white-space:nowrap;
   }
   .tab[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#FAF8F5;}
   .tab .n{font-size:11px;color:var(--faint);margin-left:4px;font-weight:700;}
   .tab[aria-pressed="true"] .n{color:rgba(255,255,255,.75);}
   .toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 18px 0;}
-  .toolbar .hint{font-size:11.5px;color:var(--muted);}
-  .toolbar button.refresh{
-    min-height:38px;padding:0 12px;border-radius:10px;background:var(--sand-2);font-size:12.5px;font-weight:700;
-  }
+  .toolbar .hint{font-size:11.5px;color:var(--muted);word-break:keep-all;}
+  .toolbar button.refresh{min-height:38px;padding:0 12px;border-radius:10px;background:var(--sand-2);font-size:12.5px;font-weight:700;flex:0 0 auto;}
   .list{padding:12px 18px 40px;display:flex;flex-direction:column;gap:10px;}
-  .card{
-    border-radius:14px;background:var(--surface);border:1px solid var(--line-soft);padding:14px;
-  }
+  .card{border-radius:14px;background:var(--surface);border:1px solid var(--line-soft);padding:14px;}
   .card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;}
   .card-title{font-size:14.5px;font-weight:800;line-height:1.35;word-break:keep-all;}
-  .badge{
-    flex:0 0 auto;display:inline-flex;align-items:center;padding:2px 8px;border-radius:7px;font-size:11px;font-weight:800;
-    background:var(--primary-soft);color:var(--primary-700);
-  }
+  .badge{flex:0 0 auto;display:inline-flex;align-items:center;padding:2px 8px;border-radius:7px;font-size:11px;font-weight:800;background:var(--primary-soft);color:var(--primary-700);}
   .badge.new{background:#FBEADF;color:#A25626;}
   .badge.approved{background:#E7F0E8;color:var(--ok);}
   .badge.rejected{background:#F3E9E7;color:var(--danger);}
-  .card-meta{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.45;}
-  .card-body{font-size:13px;color:var(--text);margin-top:8px;white-space:pre-wrap;word-break:keep-all;line-height:1.5;}
+  .card-meta{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.5;word-break:keep-all;}
+  .card-body{font-size:13px;color:var(--text);margin-top:8px;white-space:pre-wrap;word-break:keep-all;line-height:1.55;}
   .card-src{font-size:11.5px;color:var(--faint);margin-top:6px;word-break:break-all;}
   .card-actions{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap;}
-  .btn{
-    min-height:40px;padding:0 13px;border-radius:10px;background:var(--sand-2);font-size:12.5px;font-weight:800;
-  }
+  .btn{min-height:40px;padding:0 13px;border-radius:10px;background:var(--sand-2);font-size:12.5px;font-weight:800;}
   .btn.ok{background:#E7F0E8;color:var(--ok);}
   .btn.no{background:#F3E9E7;color:var(--danger);}
   .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--muted);}
+  .btn.primary{background:var(--primary);color:#fff;}
   .btn:disabled{opacity:.5;}
-  .memo{
-    width:100%;margin-top:8px;padding:9px 11px;border-radius:10px;border:1px solid var(--line);background:var(--surface);
-    font-size:12.5px;min-height:44px;resize:vertical;
-  }
-  .empty{padding:30px 4px;text-align:center;color:var(--muted);font-size:13px;line-height:1.5;}
-  .foot{padding:0 18px 40px;}
-  .foot .note{font-size:11.5px;color:var(--faint);line-height:1.55;word-break:keep-all;}
-  .form{display:flex;flex-direction:column;gap:8px;border-radius:14px;background:var(--sand-3);padding:14px;margin-top:12px;}
-  .form label{font-size:12px;font-weight:700;color:var(--muted);}
-  .form input,.form textarea,.form select{
-    width:100%;min-height:44px;padding:9px 11px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-size:13px;
-  }
-  .form textarea{min-height:64px;resize:vertical;}
-  .form .row{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+  .memo{width:100%;margin-top:8px;padding:9px 11px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-size:12.5px;min-height:44px;resize:vertical;}
+  .empty{padding:30px 4px;text-align:center;color:var(--muted);font-size:13px;line-height:1.6;word-break:keep-all;}
+  .foot{padding:0 18px 44px;}
+  .foot .note{font-size:11.5px;color:var(--faint);line-height:1.6;word-break:keep-all;margin-top:10px;}
+  .panel{display:flex;flex-direction:column;gap:8px;border-radius:14px;background:var(--sand-3);padding:14px;margin-top:12px;}
+  .panel label{font-size:12px;font-weight:700;color:var(--muted);}
+  .panel input{width:100%;min-height:44px;padding:9px 11px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-size:13px;}
+  .diff{font-size:12px;color:var(--text);line-height:1.55;word-break:break-all;}
+  .diff b{font-weight:800;color:var(--muted);}
   .toast{
-    position:fixed;left:50%;bottom:24px;transform:translate(-50%,10px);z-index:50;max-width:calc(100% - 36px);
+    position:fixed;left:50%;bottom:24px;transform:translate(-50%,10px);z-index:80;max-width:calc(100% - 36px);
     padding:10px 16px;border-radius:12px;background:rgba(48,39,32,.94);color:#FAF8F5;font-size:13px;font-weight:600;
-    opacity:0;pointer-events:none;transition:opacity .2s, transform .2s;text-align:center;
+    opacity:0;pointer-events:none;transition:opacity .2s, transform .2s;text-align:center;line-height:1.45;
   }
   .toast.show{opacity:1;transform:translate(-50%,0);}
+
+  /* 편집 시트 */
+  .sheet{position:fixed;inset:0;z-index:60;background:rgba(48,39,32,.35);display:flex;justify-content:center;}
+  .sheet-inner{
+    width:100%;max-width:480px;background:var(--bg);display:flex;flex-direction:column;height:100%;
+  }
+  .sheet-head{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;padding:calc(12px + env(safe-area-inset-top)) 16px 10px;
+    border-bottom:1px solid var(--line-soft);background:var(--bg);position:sticky;top:0;
+  }
+  .sheet-head h2{font-size:15px;font-weight:800;letter-spacing:-0.02em;min-width:0;}
+  .sheet-head .x{width:36px;height:36px;border-radius:10px;background:var(--sand-2);display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700;color:var(--muted);flex:0 0 auto;}
+  .sheet-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px 16px 24px;}
+  .sheet-foot{display:flex;gap:8px;padding:10px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line-soft);background:var(--surface);}
+  .sheet-foot .btn{flex:1;min-height:48px;font-size:14px;}
+  .ref{background:var(--primary-tint);border:1px solid var(--primary-soft);border-radius:12px;padding:11px 12px;margin-bottom:12px;}
+  .ref .who-line{font-size:11.5px;font-weight:800;color:var(--primary-700);}
+  .ref .body{font-size:12.5px;color:var(--text);margin-top:5px;white-space:pre-wrap;word-break:keep-all;line-height:1.55;}
+  .fgroup{margin-bottom:14px;}
+  .fgroup h3{font-size:11.5px;font-weight:800;color:var(--primary-700);letter-spacing:.02em;margin-bottom:7px;}
+  .field{margin-bottom:9px;}
+  .field label{display:block;font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:4px;}
+  .field input,.field select,.field textarea{
+    width:100%;min-height:44px;padding:9px 11px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-size:13.5px;outline:none;
+  }
+  .field textarea{min-height:70px;resize:vertical;line-height:1.5;}
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(201,112,63,.12);}
+  .field .hint{font-size:11px;color:var(--faint);margin-top:3px;line-height:1.45;word-break:keep-all;}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+  .jsonbox{width:100%;min-height:180px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;line-height:1.5;}
+  .jsonrow{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap;}
 </style>
 </head>
 <body>
@@ -117,24 +136,30 @@
       <span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12.1 2.5c5.1 0 9.2 3.8 9.2 8.7 0 5.6-4.4 9.9-8.5 10.2-1 .1-1.9 0-2.6-.4C5.9 18.6 2.9 14.9 2.9 11.2c0-4.9 4.1-8.7 9.2-8.7Z"/></svg></span>
       찜콩 관리자
     </div>
-    <span class="who" id="who" hidden>검수 화면</span>
+    <div class="who-wrap">
+      <span class="who" id="who" hidden></span>
+      <button class="signout" id="signOut" type="button" hidden>로그아웃</button>
+    </div>
   </header>
 
   <section class="gate" id="gate">
-    <h1>데이터 검수 화면</h1>
-    <p>제보와 신규 등록 요청을 확인하고, 승인·반려와 수정 이력을 남기는 곳이에요. 관계자만 열어 주세요.</p>
-    <input id="pass" type="password" inputmode="text" autocomplete="current-password" placeholder="관리 비밀번호" aria-label="관리 비밀번호">
-    <button id="gateBtn" type="button">들어가기</button>
-    <p class="err" id="gateErr" hidden>비밀번호가 맞지 않아요.</p>
-    <p class="note">이 잠금은 실수로 열리는 것을 막는 정도예요. 제보·이력은 Firebase 실시간 DB의 공개 경로에 쌓이므로, 민감한 내용은 올리지 마세요. 접근을 더 단단히 막으려면 DB 보안 규칙에 관리자 인증을 붙이는 작업이 따로 필요해요(DATA_AUTOMATION.md 참고).</p>
+    <h1 id="gateTitle">관리자 로그인</h1>
+    <p id="gateDesc">대표님 Google 계정으로만 들어올 수 있어요. 로그인하면 승인·수정·백업 기록이 이 계정 이름으로 남습니다.</p>
+    <button class="gbtn" id="signIn" type="button">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.8-6.8C35.6 2.3 30.2 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.2 17.7 9.5 24 9.5Z"/><path fill="#4285F4" d="M46.1 24.6c0-1.6-.1-2.8-.4-4.1H24v8.2h12.5c-.3 2-1.7 5-4.7 7l7.7 6c4.5-4.2 6.6-10.3 6.6-17.1Z"/><path fill="#FBBC05" d="M10.5 28.5a14.5 14.5 0 0 1 0-9.2l-7.9-6.1a24 24 0 0 0 0 21.4l7.9-6.1Z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.5-5.8l-7.7-6c-2.1 1.4-4.8 2.4-7.8 2.4-6.3 0-11.6-3.7-13.5-9.1l-7.9 6.1C6.5 42.6 14.6 48 24 48Z"/></svg>
+      Google로 로그인
+    </button>
+    <p class="err" id="gateErr" hidden></p>
+    <p class="note">관리자 전용 화면이에요. 로그인하지 않은 사람은 제보·이력·승인된 수정본을 읽을 수도 없어요(Firebase 보안 규칙으로 막혀 있어요).</p>
   </section>
 
   <div id="panel" hidden>
     <nav class="tabs" aria-label="관리 항목">
       <button class="tab" type="button" data-tab="reports" aria-pressed="true">제보 <span class="n" id="nReports">0</span></button>
-      <button class="tab" type="button" data-tab="submissions" aria-pressed="false">신규 등록 <span class="n" id="nSubs">0</span></button>
-      <button class="tab" type="button" data-tab="history" aria-pressed="false">수정 이력 <span class="n" id="nHist">0</span></button>
-      <button class="tab" type="button" data-tab="add" aria-pressed="false">이력 추가</button>
+      <button class="tab" type="button" data-tab="submissions" aria-pressed="false">신규 <span class="n" id="nSubs">0</span></button>
+      <button class="tab" type="button" data-tab="overrides" aria-pressed="false">반영됨 <span class="n" id="nOv">0</span></button>
+      <button class="tab" type="button" data-tab="history" aria-pressed="false">이력 <span class="n" id="nHist">0</span></button>
+      <button class="tab" type="button" data-tab="backups" aria-pressed="false">백업 <span class="n" id="nBk">0</span></button>
     </nav>
 
     <div class="toolbar">
@@ -143,276 +168,847 @@
     </div>
 
     <div class="list" id="list"></div>
+    <div class="foot" id="foot"></div>
+  </div>
+</div>
 
-    <div class="foot">
-      <div class="form" id="addForm" hidden>
-        <label for="hPlace">시설명 / id</label>
-        <input id="hPlace" type="text" placeholder="예) 동궁스파 24시 사우나 (id 46)" autocomplete="off">
-        <div class="row">
-          <div>
-            <label for="hField">항목</label>
-            <input id="hField" type="text" placeholder="예) 가격" autocomplete="off">
-          </div>
-          <div>
-            <label for="hDate">확인일</label>
-            <input id="hDate" type="text" placeholder="2026.12.17" autocomplete="off">
-          </div>
-        </div>
-        <label for="hBefore">이전 값</label>
-        <input id="hBefore" type="text" placeholder="예) 주간 11,000원" autocomplete="off">
-        <label for="hAfter">바뀐 값</label>
-        <input id="hAfter" type="text" placeholder="예) 주간 13,000원" autocomplete="off">
-        <label for="hNote">메모 · 출처</label>
-        <textarea id="hNote" placeholder="예) 공식 홈페이지 요금표(2026.12.17) 기준"></textarea>
-        <button class="btn ok" id="hSubmit" type="button">이력 남기기</button>
-      </div>
-      <p class="note">승인해도 앱 데이터가 자동으로 바뀌지는 않아요. 승인은 '확인했다'는 기록이고, 실제 값은 index.html의 DATA를 고친 뒤 이력에 남겨 주세요. 제보·이력은 Firebase 실시간 DB <code>/office/sauna</code> 아래에 쌓여요.</p>
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-inner">
+    <div class="sheet-head">
+      <h2 id="sheetTitle">시설 정보 반영</h2>
+      <button class="x" id="sheetClose" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div class="sheet-body" id="sheetBody"></div>
+    <div class="sheet-foot">
+      <button class="btn ghost" id="sheetCancel" type="button">취소</button>
+      <button class="btn primary" id="sheetSave" type="button">승인하고 반영</button>
     </div>
   </div>
 </div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script>
-(function () {
-  "use strict";
-  var DB = "https://studio-nao-office-default-rtdb.asia-southeast1.firebasedatabase.app";
-  var P = { reports: "/office/sauna/reports", submissions: "/office/sauna/submissions", history: "/office/sauna/history" };
-  var PASS = "jjimkong2026";           /* 가벼운 잠금 — 배포본 소스를 보면 알 수 있어요 */
-  var KEY = "jjimkong-admin-v1";
-  var data = { reports: [], submissions: [], history: [] };
-  var tab = "reports";
-  var $ = function (id) { return document.getElementById(id); };
-  var toastTimer = null;
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {
+  getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect,
+  onAuthStateChanged, signOut
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 
-  function toast(msg) {
-    var t = $("toast");
-    t.textContent = msg;
-    t.classList.add("show");
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2400);
-  }
-  function esc(v) {
-    return String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
-  }
-  function fmtTime(iso) {
-    if (!iso) return "";
-    var d = new Date(iso);
-    if (isNaN(d.getTime())) return String(iso);
-    try {
-      return new Intl.DateTimeFormat("ko-KR", { timeZone: "Asia/Seoul", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(d);
-    } catch (e) { return d.toISOString().slice(5, 16).replace("T", " "); }
-  }
-  function rows(obj) {
-    if (!obj || typeof obj !== "object") return [];
-    return Object.keys(obj).map(function (k) {
-      var v = obj[k];
-      if (!v || typeof v !== "object") return null;
-      v._key = k;
-      return v;
-    }).filter(Boolean).sort(function (a, b) {
-      return String(b.createdAt || b.at || "").localeCompare(String(a.createdAt || a.at || ""));
-    });
-  }
-  function getJson(path) {
-    return fetch(DB + path + ".json", { cache: "no-store" }).then(function (r) {
-      if (!r.ok) throw new Error("HTTP " + r.status);
-      return r.json();
-    });
-  }
-  function patchJson(path, body) {
-    return fetch(DB + path + ".json", {
-      method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body)
-    }).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); });
-  }
-  function postJson(path, body) {
-    return fetch(DB + path + ".json", {
-      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body)
-    }).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); });
-  }
+/* ── 연결 정보 ─────────────────────────────────────────── */
+const FB = {
+  apiKey: "AIzaSyBundb1Tm5xapuWpjoWytuRS6RoLOdRqBs",
+  authDomain: "studio-nao-office.firebaseapp.com",
+  databaseURL: "https://studio-nao-office-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "studio-nao-office",
+  storageBucket: "studio-nao-office.firebasestorage.app",
+  messagingSenderId: "291946610105",
+  appId: "1:291946610105:web:834dc401d2cc7b5cfc0a68"
+};
+const DB = FB.databaseURL;
+const ADMIN_EMAILS = ["blackduck0822@gmail.com", "studionaolab@gmail.com"];
+const P = {
+  reports: "/office/sauna/reports",
+  submissions: "/office/sauna/submissions",
+  history: "/office/sauna/history",
+  overrides: "/office/sauna/overrides",
+  backups: "/office/sauna/backups"
+};
+const BASE_IDS_MAX = 54;
 
-  function load() {
-    $("listHint").textContent = "불러오는 중…";
-    Promise.all([getJson(P.reports), getJson(P.submissions), getJson(P.history)]).then(function (res) {
-      data.reports = rows(res[0]);
-      data.submissions = rows(res[1]);
-      data.history = rows(res[2]);
-      $("nReports").textContent = data.reports.length;
-      $("nSubs").textContent = data.submissions.length;
-      $("nHist").textContent = data.history.length;
-      render();
-    }).catch(function () {
-      $("listHint").textContent = "불러오지 못했어요";
-      $("list").innerHTML = '<p class="empty">연결이 안 돼요. 잠시 뒤 새로고침해 주세요.</p>';
-    });
-  }
+const app = initializeApp(FB);
+const auth = getAuth(app);
+const $ = function (id) { return document.getElementById(id); };
 
-  function statusBadge(s) {
-    if (s === "approved") return '<span class="badge approved">승인</span>';
-    if (s === "rejected") return '<span class="badge rejected">반려</span>';
-    return '<span class="badge new">새 제보</span>';
-  }
-  function render() {
-    var list = $("list");
-    var html = "";
-    if (tab === "reports") {
-      $("listHint").textContent = data.reports.length + "건 · 새 제보부터";
-      html = data.reports.map(function (r) {
-        return '<article class="card">' +
-          '<div class="card-top"><div><div class="card-title">' + esc(r.name || "(시설명 없음)") + '</div>' +
-            '<div class="card-meta">' + esc(r.type || "기타") + ' · ' + esc(r.region || "") + ' · id ' + esc(r.placeId || "-") + ' · ' + esc(fmtTime(r.createdAt)) + '</div></div>' +
-            statusBadge(r.status) + '</div>' +
-          '<div class="card-body">' + esc(r.body || "") + '</div>' +
-          (r.source ? '<div class="card-src">출처: ' + esc(r.source) + '</div>' : '') +
-          (r.note ? '<div class="card-src">메모: ' + esc(r.note) + '</div>' : '') +
-          '<textarea class="memo" data-memo="' + esc(r._key) + '" placeholder="검수 메모 (선택)">' + esc(r.note || "") + '</textarea>' +
-          '<div class="card-actions">' +
-            '<button class="btn ok" type="button" data-approve="' + esc(r._key) + '">승인</button>' +
-            '<button class="btn no" type="button" data-reject="' + esc(r._key) + '">반려</button>' +
-            '<button class="btn ghost" type="button" data-copy="' + esc((r.name || "") + " / " + (r.type || "") + " / " + (r.body || "")) + '">내용 복사</button>' +
-          '</div>' +
-        '</article>';
-      }).join("");
-    } else if (tab === "submissions") {
-      $("listHint").textContent = data.submissions.length + "건 · 새 요청부터";
-      html = data.submissions.map(function (r) {
-        return '<article class="card">' +
-          '<div class="card-top"><div><div class="card-title">' + esc(r.name || "(이름 없음)") + '</div>' +
-            '<div class="card-meta">' + esc(r.region || "") + (r.category ? " · " + esc(r.category) : "") + ' · ' + esc(fmtTime(r.createdAt)) + '</div></div>' +
-            statusBadge(r.status) + '</div>' +
-          (r.address ? '<div class="card-meta">주소: ' + esc(r.address) + '</div>' : '') +
-          (r.price ? '<div class="card-meta">요금: ' + esc(r.price) + '</div>' : '') +
-          (r.hours ? '<div class="card-meta">운영: ' + esc(r.hours) + '</div>' : '') +
-          (r.link ? '<div class="card-src">링크: <a href="' + esc(r.link) + '" target="_blank" rel="noopener noreferrer">' + esc(r.link) + '</a></div>' : '') +
-          (r.memo ? '<div class="card-body">' + esc(r.memo) + '</div>' : '') +
-          (r.note ? '<div class="card-src">메모: ' + esc(r.note) + '</div>' : '') +
-          '<textarea class="memo" data-memo="' + esc(r._key) + '" placeholder="검수 메모 (선택)">' + esc(r.note || "") + '</textarea>' +
-          '<div class="card-actions">' +
-            '<button class="btn ok" type="button" data-approve-sub="' + esc(r._key) + '">승인</button>' +
-            '<button class="btn no" type="button" data-reject-sub="' + esc(r._key) + '">반려</button>' +
-          '</div>' +
-        '</article>';
-      }).join("");
-    } else if (tab === "history") {
-      $("listHint").textContent = data.history.length + "건 · 최근 순";
-      html = data.history.map(function (r) {
-        return '<article class="card">' +
-          '<div class="card-top"><div><div class="card-title">' + esc(r.name || r.place || "(시설명 없음)") + '</div>' +
-            '<div class="card-meta">' + esc(r.field || "수정") + (r.verifiedAt || r.at ? " · " + esc(r.verifiedAt || fmtTime(r.at)) : "") + '</div></div>' +
-            '<span class="badge">' + esc(r.by || "검수") + '</span></div>' +
-          '<div class="card-body">' + (r.before ? esc(r.before) + " → " : "") + esc(r.after || r.value || "") + '</div>' +
-          (r.note ? '<div class="card-src">' + esc(r.note) + '</div>' : '') +
-        '</article>';
-      }).join("");
+let USER = null;
+let BASE = [];
+let BASE_ERR = false;
+let D = { reports: [], submissions: [], history: [], overrides: {}, backups: {} };
+let TAB = "reports";
+let EDIT = null;
+let BUSY = false;
+let toastTimer = null;
+
+/* ── 공통 유틸 ─────────────────────────────────────────── */
+function toast(msg) {
+  const t = $("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2600);
+}
+function esc(v) {
+  return String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+function fmtAt(iso) {
+  if (!iso) return "";
+  const d = new Date(iso);
+  if (isNaN(d.getTime())) return String(iso);
+  try {
+    return new Intl.DateTimeFormat("ko-KR", { timeZone: "Asia/Seoul", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(d);
+  } catch (e) { return d.toISOString().slice(5, 16).replace("T", " "); }
+}
+function emailOf() { return (USER && USER.email) || ""; }
+function nowISO() { return new Date().toISOString(); }
+function rows(obj) {
+  if (!obj || typeof obj !== "object") return [];
+  return Object.keys(obj).map(function (k) {
+    const v = obj[k];
+    if (!v || typeof v !== "object") return null;
+    v._key = k;
+    return v;
+  }).filter(Boolean).sort(function (a, b) {
+    return String(b.createdAt || b.at || b.reviewedAt || "").localeCompare(String(a.createdAt || a.at || a.reviewedAt || ""));
+  });
+}
+function keyRows(obj) {
+  if (!obj || typeof obj !== "object") return [];
+  return Object.keys(obj).map(function (k) {
+    const v = obj[k];
+    return { _key: k, v: (v && typeof v === "object") ? v : {} };
+  }).sort(function (a, b) { return String(b._key).localeCompare(String(a._key)); });
+}
+
+/* ── DB (ID 토큰 인증) ─────────────────────────────────── */
+async function dbFetch(path, opt) {
+  opt = opt || {};
+  async function once(force) {
+    const token = await USER.getIdToken(force);
+    let url = DB + path + ".json?auth=" + encodeURIComponent(token);
+    if (opt.shallow) url += "&shallow=true";
+    const init = { cache: "no-store", method: opt.method || "GET" };
+    if (opt.body !== undefined) {
+      init.headers = { "Content-Type": "application/json" };
+      init.body = JSON.stringify(opt.body);
     }
-    list.innerHTML = html || '<p class="empty">아직 없어요.</p>';
+    const r = await fetch(url, init);
+    const txt = await r.text();
+    if (r.status === 401) return { retry: true };
+    if (!r.ok) throw new Error("HTTP " + r.status + " " + (txt || "").slice(0, 120));
+    return { value: txt ? JSON.parse(txt) : null };
   }
+  let out = await once(false);
+  if (out.retry) out = await once(true);
+  if (out.retry) throw new Error("권한이 없어요(로그인 계정 확인 필요)");
+  return out.value;
+}
 
-  function memoOf(key) {
-    var el = document.querySelector('[data-memo="' + key + '"]');
-    return el ? el.value.trim() : "";
-  }
-
-  function approveReport(key) {
-    var r = data.reports.filter(function (x) { return x._key === key; })[0];
-    if (!r) return;
-    var note = memoOf(key);
-    patchJson(P.reports + "/" + key, { status: "approved", reviewedAt: new Date().toISOString(), note: note })
-      .then(function () {
-        return postJson(P.history, {
-          placeId: r.placeId || null, name: r.name || "", field: r.type || "제보", before: "", after: r.body || "",
-          note: note || ("제보 승인 · " + (r.source || "출처 없음")), by: "검수", at: new Date().toISOString()
-        });
-      })
-      .then(function () { toast("승인했어요. 수정 이력에 남겼어요"); load(); })
-      .catch(function () { toast("저장하지 못했어요"); });
-  }
-  function rejectReport(key) {
-    patchJson(P.reports + "/" + key, { status: "rejected", reviewedAt: new Date().toISOString(), note: memoOf(key) })
-      .then(function () { toast("반려로 표시했어요"); load(); })
-      .catch(function () { toast("저장하지 못했어요"); });
-  }
-  function approveSub(key) {
-    var r = data.submissions.filter(function (x) { return x._key === key; })[0];
-    if (!r) return;
-    var note = memoOf(key);
-    patchJson(P.submissions + "/" + key, { status: "approved", reviewedAt: new Date().toISOString(), note: note })
-      .then(function () {
-        return postJson(P.history, {
-          placeId: null, name: r.name || "", field: "신규 등록", before: "", after: [r.region, r.category, r.price, r.hours].filter(Boolean).join(" · "),
-          note: note || ("신규 등록 요청 승인 · " + (r.link || "링크 없음")), by: "검수", at: new Date().toISOString()
-        });
-      })
-      .then(function () { toast("승인했어요. 이력에 남겼어요"); load(); })
-      .catch(function () { toast("저장하지 못했어요"); });
-  }
-  function rejectSub(key) {
-    patchJson(P.submissions + "/" + key, { status: "rejected", reviewedAt: new Date().toISOString(), note: memoOf(key) })
-      .then(function () { toast("반려로 표시했어요"); load(); })
-      .catch(function () { toast("저장하지 못했어요"); });
-  }
-
-  $("list").addEventListener("click", function (e) {
-    var a = e.target.closest("[data-approve]");
-    if (a) { approveReport(a.dataset.approve); return; }
-    var r = e.target.closest("[data-reject]");
-    if (r) { rejectReport(r.dataset.reject); return; }
-    var as = e.target.closest("[data-approve-sub]");
-    if (as) { approveSub(as.dataset.approveSub); return; }
-    var rs = e.target.closest("[data-reject-sub]");
-    if (rs) { rejectSub(rs.dataset.rejectSub); return; }
-    var cp = e.target.closest("[data-copy]");
-    if (cp) {
-      var text = cp.getAttribute("data-copy") || "";
-      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(function () { toast("복사했어요"); }, function () { toast("복사하지 못했어요"); });
-      else toast("복사하지 못했어요");
-    }
-  });
-
-  document.querySelectorAll(".tab").forEach(function (b) {
-    b.addEventListener("click", function () {
-      tab = b.dataset.tab;
-      document.querySelectorAll(".tab").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
-      $("addForm").hidden = tab !== "add";
-      render();
-    });
-  });
-  $("refresh").addEventListener("click", load);
-
-  $("hSubmit").addEventListener("click", function () {
-    var name = $("hPlace").value.trim();
-    if (!name) { $("hPlace").focus(); toast("시설명을 적어 주세요"); return; }
-    var after = $("hAfter").value.trim();
-    if (!after) { $("hAfter").focus(); toast("바뀐 값을 적어 주세요"); return; }
-    postJson(P.history, {
-      placeId: null, name: name, field: $("hField").value.trim() || "수정", before: $("hBefore").value.trim(),
-      after: after, verifiedAt: $("hDate").value.trim(), note: $("hNote").value.trim(), by: "관리자", at: new Date().toISOString()
-    }).then(function () {
-      toast("이력을 남겼어요");
-      $("hPlace").value = ""; $("hField").value = ""; $("hBefore").value = ""; $("hAfter").value = ""; $("hNote").value = "";
-      load();
-    }).catch(function () { toast("저장하지 못했어요"); });
-  });
-
-  function unlock() {
-    $("gate").hidden = true;
-    $("panel").hidden = false;
-    $("who").hidden = false;
-    load();
-  }
-  if (localStorage.getItem(KEY) === "ok") unlock();
-  $("gateBtn").addEventListener("click", function () {
-    if ($("pass").value === PASS) {
-      try { localStorage.setItem(KEY, "ok"); } catch (e) {}
-      $("gateErr").hidden = true;
-      unlock();
+/* ── 인증 ──────────────────────────────────────────────── */
+function gateErr(msg) {
+  const e = $("gateErr");
+  if (!msg) { e.hidden = true; e.textContent = ""; return; }
+  e.hidden = false;
+  e.textContent = msg;
+}
+async function doSignIn() {
+  gateErr("");
+  const btn = $("signIn");
+  btn.disabled = true;
+  try {
+    const provider = new GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: "select_account" });
+    await signInWithPopup(auth, provider);
+  } catch (e) {
+    const code = (e && e.code) || "";
+    if (code === "auth/popup-blocked" || code === "auth/operation-not-supported-in-this-environment" || code === "auth/cancelled-popup-request") {
+      try { await signInWithRedirect(auth, new GoogleAuthProvider()); return; } catch (e2) { /* 아래 안내 */ }
+      gateErr("로그인 창을 열지 못했어요. 브라우저에서 팝업을 허용해 주세요.");
+    } else if (code === "auth/popup-closed-by-user") {
+      gateErr("로그인 창이 닫혔어요. 다시 시도해 주세요.");
+    } else if (code === "auth/unauthorized-domain") {
+      gateErr("이 주소가 Firebase 승인된 도메인에 없어요. 콘솔 > Authentication > 설정 > 승인된 도메인에 blackduck012.github.io 를 추가해 주세요.");
+    } else if (code === "auth/operation-not-allowed") {
+      gateErr("Google 로그인이 꺼져 있어요. 콘솔 > Authentication > 로그인 방법에서 사용 설정해 주세요.");
+    } else if (code === "auth/network-request-failed") {
+      gateErr("네트워크에 연결하지 못했어요. 잠시 뒤 다시 시도해 주세요.");
     } else {
-      $("gateErr").hidden = false;
-      $("pass").focus();
+      gateErr((e && (e.message || e.code)) || "로그인하지 못했어요.");
+    }
+  } finally {
+    btn.disabled = false;
+  }
+}
+onAuthStateChanged(auth, async function (u) {
+  USER = u;
+  if (!u) {
+    $("who").hidden = true;
+    $("signOut").hidden = true;
+    $("gate").hidden = false;
+    $("panel").hidden = true;
+    $("gateTitle").textContent = "관리자 로그인";
+    $("gateDesc").textContent = "대표님 Google 계정으로만 들어올 수 있어요. 로그인하면 승인·수정·백업 기록이 이 계정 이름으로 남습니다.";
+    return;
+  }
+  const email = (u.email || "").toLowerCase();
+  $("who").hidden = false;
+  $("who").textContent = email;
+  $("signOut").hidden = false;
+  if (ADMIN_EMAILS.indexOf(email) === -1) {
+    $("gate").hidden = false;
+    $("panel").hidden = true;
+    $("gateTitle").textContent = "관리자 계정이 아니에요";
+    $("gateDesc").textContent = "지금 로그인한 계정(" + email + ")으로는 데이터를 열 수 없어요. 대표님 계정으로 다시 로그인해 주세요.";
+    gateErr("");
+    return;
+  }
+  $("gate").hidden = true;
+  $("panel").hidden = false;
+  gateErr("");
+  await boot();
+});
+
+/* ── 기본 데이터(index.html의 DATA) 읽기 ───────────────── */
+async function loadBase() {
+  if (BASE.length) return BASE;
+  try {
+    const r = await fetch("index.html", { cache: "no-store" });
+    const txt = await r.text();
+    const m = txt.match(/const DATA = (\{[\s\S]*?\});/);
+    if (!m) throw new Error("no data");
+    const parsed = JSON.parse(m[1]);
+    BASE = parsed.facilities || [];
+    BASE_ERR = false;
+  } catch (e) {
+    BASE = [];
+    BASE_ERR = true;
+  }
+  return BASE;
+}
+function baseById(id) {
+  for (let i = 0; i < BASE.length; i++) if (Number(BASE[i].id) === Number(id)) return BASE[i];
+  return null;
+}
+function nextId() {
+  let max = BASE_IDS_MAX;
+  BASE.forEach(function (f) { if (Number(f.id) > max) max = Number(f.id); });
+  Object.keys(D.overrides || {}).forEach(function (k) {
+    const n = Number((D.overrides[k] && D.overrides[k].id) || k);
+    if (n > max) max = n;
+  });
+  return max + 1;
+}
+
+/* ── 데이터 불러오기 ───────────────────────────────────── */
+async function boot() {
+  await loadBase();
+  await loadAll();
+  $("listHint").textContent = BASE_ERR ? "기본 목록(index.html)을 못 읽었어요 · 새로고침" : "준비됐어요";
+}
+async function loadAll() {
+  $("listHint").textContent = "불러오는 중…";
+  try {
+    const res = await Promise.all([
+      dbFetch(P.reports), dbFetch(P.submissions), dbFetch(P.history),
+      dbFetch(P.overrides), dbFetch(P.backups)
+    ]);
+    D.reports = rows(res[0]);
+    D.submissions = rows(res[1]);
+    D.history = rows(res[2]);
+    D.overrides = res[3] || {};
+    D.backups = res[4] || {};
+    $("nReports").textContent = D.reports.filter(function (r) { return r.status !== "approved" && r.status !== "rejected"; }).length;
+    $("nSubs").textContent = D.submissions.filter(function (r) { return r.status !== "approved" && r.status !== "rejected"; }).length;
+    $("nOv").textContent = Object.keys(D.overrides).length;
+    $("nHist").textContent = D.history.length;
+    $("nBk").textContent = Object.keys(D.backups).length;
+    render();
+  } catch (e) {
+    $("listHint").textContent = "불러오지 못했어요";
+    $("list").innerHTML = '<p class="empty">' + esc((e && e.message) || "연결이 안 돼요") + '<br>잠시 뒤 새로고침해 주세요.</p>';
+  }
+}
+
+/* ── 렌더 ──────────────────────────────────────────────── */
+function statusBadge(s) {
+  if (s === "approved") return '<span class="badge approved">승인</span>';
+  if (s === "rejected") return '<span class="badge rejected">반려</span>';
+  return '<span class="badge new">새 제보</span>';
+}
+function render() {
+  const list = $("list");
+  const foot = $("foot");
+  let html = "";
+  foot.innerHTML = "";
+  document.querySelectorAll(".tab").forEach(function (b) {
+    b.setAttribute("aria-pressed", String(b.dataset.tab === TAB));
+  });
+
+  if (TAB === "reports") {
+    $("listHint").textContent = D.reports.length + "건 · 새 제보부터";
+    html = D.reports.map(function (r) {
+      return '<article class="card">' +
+        '<div class="card-top"><div><div class="card-title">' + esc(r.name || "(시설명 없음)") + '</div>' +
+          '<div class="card-meta">' + esc(r.type || "기타") + ' · ' + esc(r.region || "") + ' · id ' + esc(r.placeId || "-") + ' · ' + esc(fmtAt(r.createdAt)) + '</div></div>' +
+          statusBadge(r.status) + '</div>' +
+        '<div class="card-body">' + esc(r.body || "") + '</div>' +
+        (r.source ? '<div class="card-src">출처: ' + esc(r.source) + '</div>' : '') +
+        (r.note ? '<div class="card-src">메모: ' + esc(r.note) + '</div>' : '') +
+        '<textarea class="memo" data-memo="' + esc(r._key) + '" placeholder="검수 메모 (선택)">' + esc(r.note || "") + '</textarea>' +
+        '<div class="card-actions">' +
+          '<button class="btn ok" type="button" data-apply-report="' + esc(r._key) + '">승인 후 반영</button>' +
+          '<button class="btn no" type="button" data-reject-report="' + esc(r._key) + '">반려</button>' +
+          '<button class="btn ghost" type="button" data-del-report="' + esc(r._key) + '">삭제</button>' +
+        '</div>' +
+      '</article>';
+    }).join("");
+  } else if (TAB === "submissions") {
+    $("listHint").textContent = D.submissions.length + "건 · 새 요청부터";
+    html = D.submissions.map(function (r) {
+      return '<article class="card">' +
+        '<div class="card-top"><div><div class="card-title">' + esc(r.name || "(이름 없음)") + '</div>' +
+          '<div class="card-meta">' + esc(r.region || "") + (r.category ? " · " + esc(r.category) : "") + ' · ' + esc(fmtAt(r.createdAt)) + '</div></div>' +
+          statusBadge(r.status) + '</div>' +
+        (r.address ? '<div class="card-meta">주소: ' + esc(r.address) + '</div>' : '') +
+        (r.price ? '<div class="card-meta">요금: ' + esc(r.price) + '</div>' : '') +
+        (r.hours ? '<div class="card-meta">운영: ' + esc(r.hours) + '</div>' : '') +
+        (r.link ? '<div class="card-src">링크: ' + esc(r.link) + '</div>' : '') +
+        (r.memo ? '<div class="card-body">' + esc(r.memo) + '</div>' : '') +
+        '<textarea class="memo" data-memo="' + esc(r._key) + '" placeholder="검수 메모 (선택)">' + esc(r.note || "") + '</textarea>' +
+        '<div class="card-actions">' +
+          '<button class="btn ok" type="button" data-apply-sub="' + esc(r._key) + '">신규 등록 반영</button>' +
+          '<button class="btn no" type="button" data-reject-sub="' + esc(r._key) + '">반려</button>' +
+          '<button class="btn ghost" type="button" data-del-sub="' + esc(r._key) + '">삭제</button>' +
+        '</div>' +
+      '</article>';
+    }).join("");
+  } else if (TAB === "overrides") {
+    const ks = keyRows(D.overrides).sort(function (a, b) {
+      return String((b.v._meta && b.v._meta.at) || "").localeCompare(String((a.v._meta && a.v._meta.at) || ""));
+    });
+    $("listHint").textContent = ks.length + "곳 · 승인된 수정본";
+    html = ks.map(function (row) {
+      const ov = row.v;
+      const meta = ov._meta || {};
+      const base = baseById(row._key);
+      const name = ov.name || (base && base.name) || ("id " + row._key);
+      const fields = Object.keys(ov).filter(function (k) {
+        return k !== "id" && k !== "_meta" && k !== "themes" && k !== "themesAdded";
+      });
+      const preview = fields.slice(0, 6).map(function (k) {
+        const val = ov[k];
+        const shown = Array.isArray(val) ? val.map(function (x) { return (x && x.label) ? x.label : x; }).join(", ") : String(val == null ? "" : val);
+        return '<div class="diff"><b>' + esc(k) + '</b> ' + esc(shown.slice(0, 90)) + (shown.length > 90 ? "…" : "") + '</div>';
+      }).join("");
+      return '<article class="card">' +
+        '<div class="card-top"><div><div class="card-title">' + esc(name) + '</div>' +
+          '<div class="card-meta">id ' + esc(row._key) + (base ? "" : " · 신규") + ' · ' + esc(fmtAt(meta.at)) + ' · ' + esc(meta.by || "") + '</div></div>' +
+          (base ? '<span class="badge">수정</span>' : '<span class="badge new">신규</span>') + '</div>' +
+        (fields.length ? preview + (fields.length > 6 ? '<div class="card-src">외 ' + (fields.length - 6) + '개 항목</div>' : '') : '<div class="card-src">값 변화 없이 승인 기록만 남은 항목</div>') +
+        '<div class="card-actions">' +
+          '<button class="btn" type="button" data-edit-ov="' + esc(row._key) + '">다시 수정</button>' +
+          '<button class="btn ghost" type="button" data-undo-ov="' + esc(row._key) + '">반영 취소</button>' +
+        '</div>' +
+      '</article>';
+    }).join("");
+  } else if (TAB === "history") {
+    $("listHint").textContent = D.history.length + "건 · 최근 순";
+    html = D.history.map(function (r) {
+      let lines = "";
+      if (r.summary) lines = esc(r.summary);
+      else if (r.before && r.after) {
+        lines = Object.keys(r.after).map(function (k) {
+          const b = r.before[k], a = r.after[k];
+          return '<b>' + esc(k) + '</b> ' + esc(String(b == null ? "—" : (typeof b === "object" ? JSON.stringify(b).slice(0, 60) : b)).slice(0, 60)) +
+            " → " + esc(String(a == null ? "—" : (typeof a === "object" ? JSON.stringify(a).slice(0, 60) : a)).slice(0, 60));
+        }).join("<br>");
+      } else {
+        lines = esc(r.after || r.value || "");
+      }
+      return '<article class="card">' +
+        '<div class="card-top"><div><div class="card-title">' + esc(r.name || r.place || "(전체)") + '</div>' +
+          '<div class="card-meta">' + esc(r.field || "수정") + (r.placeId ? " · id " + esc(r.placeId) : "") + ' · ' + esc(fmtAt(r.at)) + '</div></div>' +
+          '<span class="badge">' + esc(r.by ? String(r.by).split("@")[0] : "관리자") + '</span></div>' +
+        '<div class="diff" style="margin-top:6px">' + lines + '</div>' +
+        (r.note ? '<div class="card-src">' + esc(r.note) + '</div>' : '') +
+      '</article>';
+    }).join("");
+  } else if (TAB === "backups") {
+    const ks = keyRows(D.backups);
+    $("listHint").textContent = ks.length + "개 · 최근 백업부터";
+    html = ks.map(function (row) {
+      const b = row.v;
+      const data = b.data || {};
+      const n = Object.keys(data).length;
+      return '<article class="card">' +
+        '<div class="card-top"><div><div class="card-title">' + esc(b.label || "백업") + '</div>' +
+          '<div class="card-meta">' + esc(fmtAt(b.at)) + ' · ' + n + '곳 · ' + esc(String(b.by || "").split("@")[0]) + '</div></div>' +
+          '<span class="badge">' + esc(row._key.slice(-6)) + '</span></div>' +
+        '<div class="card-actions">' +
+          '<button class="btn" type="button" data-restore="' + esc(row._key) + '">이 시점으로 복구</button>' +
+          '<button class="btn ghost" type="button" data-del-backup="' + esc(row._key) + '">삭제</button>' +
+        '</div>' +
+      '</article>';
+    }).join("");
+    foot.innerHTML = '<div class="panel">' +
+      '<label for="bkLabel">백업 이름</label>' +
+      '<input id="bkLabel" type="text" placeholder="예) 12월 정기 점검 전" autocomplete="off">' +
+      '<button class="btn primary" id="bkNow" type="button" style="margin-top:8px">지금 반영본 백업</button>' +
+      '<p class="note">반영할 때마다 그 직전 상태가 자동으로 한 번 더 백업돼요. 복구는 현재 반영본을 먼저 백업한 뒤 진행합니다.</p>' +
+      '</div>';
+  }
+
+  list.innerHTML = html || '<p class="empty">아직 없어요.</p>';
+  if (TAB === "backups") {
+    $("bkNow").addEventListener("click", async function () {
+      const label = ($("bkLabel").value || "").trim();
+      if (BUSY) return;
+      BUSY = true;
+      try {
+        const key = await makeBackup(label || "수동 백업");
+        toast("백업했어요 · " + key.slice(-6));
+        await loadAll();
+      } catch (e) { toast("백업하지 못했어요: " + ((e && e.message) || "")); }
+      BUSY = false;
+    });
+  }
+}
+
+/* ── 백업 ──────────────────────────────────────────────── */
+async function makeBackup(label) {
+  const ov = await dbFetch(P.overrides) || {};
+  const key = "b" + Date.now();
+  await dbFetch(P.backups + "/" + key, {
+    method: "PUT",
+    body: { at: nowISO(), by: emailOf(), label: label || "백업", count: Object.keys(ov).length, data: ov }
+  });
+  return key;
+}
+async function restoreBackup(key) {
+  const b = D.backups[key];
+  if (!b) { toast("백업을 찾지 못했어요"); return; }
+  const n = Object.keys(b.data || {}).length;
+  if (!window.confirm("「" + (b.label || key) + "」 시점(" + fmtAt(b.at) + ", " + n + "곳)으로 되돌릴까요?\n지금 반영본은 먼저 자동 백업해 둡니다.")) return;
+  if (BUSY) return;
+  BUSY = true;
+  try {
+    await makeBackup("자동(복구 전)");
+    await dbFetch(P.overrides, { method: "PUT", body: b.data || null });
+    await dbFetch(P.history, {
+      method: "POST",
+      body: {
+        placeId: null, name: "전체 반영본", field: "백업 복구", before: null,
+        after: { backup: key }, summary: "백업 " + key + "(" + (b.label || "") + ") 시점으로 복구 · " + n + "곳",
+        by: emailOf(), at: nowISO(), note: ""
+      }
+    });
+    toast("복구했어요. 앱 새로고침하면 바로 보여요");
+    await loadAll();
+  } catch (e) { toast("복구하지 못했어요: " + ((e && e.message) || "")); }
+  BUSY = false;
+}
+
+/* ── 제보·신규 처리 ────────────────────────────────────── */
+function memoOf(key) {
+  const el = document.querySelector('[data-memo="' + key + '"]');
+  return el ? el.value.trim() : "";
+}
+async function rejectReport(key) {
+  const note = memoOf(key);
+  if (!window.confirm("이 제보를 반려로 표시할까요?")) return;
+  try {
+    await dbFetch(P.reports + "/" + key, { method: "PATCH", body: { status: "rejected", reviewedAt: nowISO(), note: note } });
+    toast("반려로 표시했어요");
+    await loadAll();
+  } catch (e) { toast("저장하지 못했어요: " + ((e && e.message) || "")); }
+}
+async function rejectSub(key) {
+  const note = memoOf(key);
+  if (!window.confirm("이 신규 요청을 반려로 표시할까요?")) return;
+  try {
+    await dbFetch(P.submissions + "/" + key, { method: "PATCH", body: { status: "rejected", reviewedAt: nowISO(), note: note } });
+    toast("반려로 표시했어요");
+    await loadAll();
+  } catch (e) { toast("저장하지 못했어요: " + ((e && e.message) || "")); }
+}
+async function deleteRow(path, key, label) {
+  if (!window.confirm("이 " + label + "을(를) 완전히 지울까요? 되돌릴 수 없어요.")) return;
+  try {
+    await dbFetch(path + "/" + key, { method: "DELETE" });
+    toast("지웠어요");
+    await loadAll();
+  } catch (e) { toast("지우지 못했어요: " + ((e && e.message) || "")); }
+}
+async function undoOverride(id) {
+  const ov = D.overrides[id];
+  const base = baseById(id);
+  const name = (ov && ov.name) || (base && base.name) || ("id " + id);
+  if (!window.confirm("「" + name + "」의 승인된 수정을 취소하고 원래 값으로 되돌릴까요?\n지금 반영본은 먼저 백업합니다.")) return;
+  if (BUSY) return;
+  BUSY = true;
+  try {
+    await makeBackup("자동(반영 취소 전)");
+    await dbFetch(P.overrides + "/" + id, { method: "DELETE" });
+    await dbFetch(P.history, {
+      method: "POST",
+      body: {
+        placeId: Number(id), name: name, field: "반영 취소", before: ov || null, after: null,
+        summary: "승인된 수정을 취소하고 기본값으로 되돌림", by: emailOf(), at: nowISO()
+      }
+    });
+    toast("반영을 취소했어요");
+    await loadAll();
+  } catch (e) { toast("취소하지 못했어요: " + ((e && e.message) || "")); }
+  BUSY = false;
+}
+
+/* ── 반영(수정) 폼 ─────────────────────────────────────── */
+const FIELDS = [
+  { k: "name", label: "시설명", type: "text", req: true, g: 1 },
+  { k: "category", label: "분류", type: "text", req: true, g: 1, hint: "예) 찜질방, 사우나(목욕탕), 프라이빗 사우나, 온천·스파" },
+  { k: "region", label: "지역", type: "text", req: true, g: 1, hint: "예) 서울 강남구" },
+  { k: "address", label: "주소", type: "text", g: 1 },
+  { k: "tagline", label: "한 줄 소개", type: "text", g: 1 },
+  { k: "price", label: "요금", type: "textarea", g: 2, hint: "탕·찜질·야간 등 구분해서 적으면 좋아요" },
+  { k: "priceShort", label: "카드용 요금", type: "text", g: 2, hint: "목록 카드에 보이는 값. 예) 주간 14,000원~" },
+  { k: "priceCond", label: "요금 조건", type: "text", g: 2 },
+  { k: "tips", label: "이용 팁·운영시간", type: "textarea", g: 2 },
+  { k: "parking", label: "주차", type: "select", opts: ["미확인", "무료", "유료", "불가"], g: 3 },
+  { k: "parkingNote", label: "주차 메모", type: "text", g: 3 },
+  { k: "genderRule", label: "이용 대상", type: "select", opts: ["전체", "공용·가족", "미확인"], g: 3 },
+  { k: "open24", label: "24시간", type: "select", opts: [["", "미확인"], ["true", "24시간 운영"], ["false", "아님"]], g: 3 },
+  { k: "sleep", label: "수면실", type: "select", opts: ["미확인", "가능", "불가"], g: 3 },
+  { k: "jjim", label: "찜질", type: "select", opts: ["미확인", "가능", "없음"], g: 3 },
+  { k: "facilities", label: "시설 태그", type: "tags", g: 4, hint: "쉼표로 구분. 예) 사우나, 찜질방, 수면실" },
+  { k: "lat", label: "위도", type: "number", g: 4 },
+  { k: "lng", label: "경도", type: "number", g: 4 },
+  { k: "verifiedAt", label: "확인일", type: "text", g: 4, hint: "예) 2026.12 / 2026.12.17" },
+  { k: "sourceText", label: "출처", type: "text", g: 4, hint: "예) 공식 홈페이지 요금표(2026.12.17)" },
+  { k: "sourceLabel", label: "출처 표기", type: "text", g: 4 },
+  { k: "links", label: "링크", type: "links", g: 4, hint: "한 줄에 하나씩 「라벨 | https://주소」" }
+];
+const GROUP_LABEL = { jjim: "찜질방", sauna: "사우나·목욕탕", private: "프라이빗", onsen: "온천·스파" };
+
+function guessGroup(category, fallback) {
+  const c = String(category || "");
+  if (c.indexOf("찜질") !== -1 && c.indexOf("스파") === -1) return "jjim";
+  if (c.indexOf("프라이빗") !== -1) return "private";
+  if (c.indexOf("온천") !== -1 || c.indexOf("스파") !== -1 || c.indexOf("리조트") !== -1) return "onsen";
+  if (c.indexOf("사우나") !== -1 || c.indexOf("목욕") !== -1 || c.indexOf("웰니스") !== -1) return "sauna";
+  return fallback || "sauna";
+}
+function openEditor(opts) {
+  EDIT = opts;
+  $("sheetTitle").textContent = opts.mode === "new" ? "신규 시설 등록" : "시설 정보 반영";
+  $("sheetSave").textContent = opts.mode === "new" ? "등록하고 반영" : "승인하고 반영";
+  renderSheet();
+  $("sheet").hidden = false;
+  document.body.style.overflow = "hidden";
+}
+function closeEditor() {
+  EDIT = null;
+  $("sheet").hidden = true;
+  document.body.style.overflow = "";
+}
+function draftFrom(id) {
+  const base = baseById(id);
+  const ov = D.overrides[String(id)] || {};
+  const out = {};
+  if (base) Object.keys(base).forEach(function (k) { if (k !== "_search") out[k] = base[k]; });
+  Object.keys(ov).forEach(function (k) { if (k !== "_meta" && k !== "id") out[k] = ov[k]; });
+  if (!base) {
+    out.id = id;
+    out.group = guessGroup(out.category, "sauna");
+    out.groupLabel = GROUP_LABEL[out.group] || "사우나·목욕탕";
+  }
+  return out;
+}
+function renderSheet() {
+  const d = EDIT.draft;
+  const body = $("sheetBody");
+  let html = "";
+  if (EDIT.ref) {
+    html += '<div class="ref"><div class="who-line">' + esc(EDIT.ref.title || "제보 내용") + '</div>' +
+      '<div class="body">' + esc(EDIT.ref.body || "") + '</div>' +
+      (EDIT.ref.source ? '<div class="card-src">출처: ' + esc(EDIT.ref.source) + '</div>' : '') + '</div>';
+  }
+  if (EDIT.mode === "new") {
+    html += '<p class="note" style="font-size:11.5px;color:#786D63;margin-bottom:12px;word-break:keep-all">새 시설은 id ' + esc(EDIT.id) + '로 등록돼요. 등록하면 앱 목록·지도에 바로 나타나고, 테마 묶음(혼자 조용히 등)에는 자동으로 들어가지 않아요.</p>';
+  }
+
+  const groups = [
+    [1, "기본 정보"], [2, "요금·운영"], [3, "이용 조건"], [4, "지도·출처"]
+  ];
+  groups.forEach(function (g) {
+    html += '<div class="fgroup"><h3>' + g[1] + '</h3>';
+    FIELDS.filter(function (f) { return f.g === g[0]; }).forEach(function (f) {
+      const v = d[f.k];
+      html += '<div class="field"><label for="f_' + f.k + '">' + esc(f.label) + (f.req ? " *" : "") + '</label>';
+      if (f.type === "select") {
+        html += '<select id="f_' + f.k + '">';
+        f.opts.forEach(function (o) {
+          const val = Array.isArray(o) ? o[0] : o;
+          const lab = Array.isArray(o) ? o[1] : o;
+          const cur = (v === true) ? "true" : (v === false ? "false" : (v == null ? "" : String(v)));
+          html += '<option value="' + esc(val) + '"' + (String(val) === cur ? " selected" : "") + '>' + esc(lab) + '</option>';
+        });
+        html += '</select>';
+      } else if (f.type === "textarea") {
+        html += '<textarea id="f_' + f.k + '">' + esc(v == null ? "" : v) + '</textarea>';
+      } else if (f.type === "links") {
+        const lines = Array.isArray(v) ? v.map(function (x) { return (x && x.label ? x.label : "") + " | " + (x && x.url ? x.url : (typeof x === "string" ? x : "")); }).join("\n") : "";
+        html += '<textarea id="f_' + f.k + '">' + esc(lines) + '</textarea>';
+      } else if (f.type === "tags") {
+        html += '<input id="f_' + f.k + '" type="text" value="' + esc(Array.isArray(v) ? v.join(", ") : (v || "")) + '">';
+      } else {
+        html += '<input id="f_' + f.k + '" type="' + (f.type === "number" ? "number" : "text") + '"' + (f.type === "number" ? ' step="0.000001" inputmode="decimal"' : "") + ' value="' + esc(v == null ? "" : v) + '">';
+      }
+      if (f.hint) html += '<div class="hint">' + esc(f.hint) + '</div>';
+      html += '</div>';
+    });
+    html += '</div>';
+  });
+
+  html += '<div class="fgroup"><h3>전체 값(JSON)</h3>' +
+    '<div class="field"><textarea id="f_json" class="jsonbox" spellcheck="false">' + esc(JSON.stringify(d, null, 2)) + '</textarea>' +
+    '<div class="jsonrow"><button class="btn ghost" id="jsonLoad" type="button">지금 값 넣기</button>' +
+    '<button class="btn" id="jsonApply" type="button">이 JSON 적용</button></div>' +
+    '<div class="hint">링크·시설 태그처럼 손이 많이 가는 값은 여기서 한 번에 다듬어도 돼요.</div></div></div>';
+
+  html += '<div class="field"><label for="f_note">검수 메모 (이력에 남겨요)</label>' +
+    '<textarea id="f_note" placeholder="예) 공식 요금표 2026.12.17 확인">' + esc(EDIT.note || "") + '</textarea></div>';
+
+  body.innerHTML = html;
+  $("jsonLoad").addEventListener("click", function () {
+    $("f_json").value = JSON.stringify(collectDraft(), null, 2);
+    toast("지금 값을 JSON에 담았어요");
+  });
+  $("jsonApply").addEventListener("click", function () {
+    try {
+      const parsed = JSON.parse($("f_json").value);
+      EDIT.draft = parsed;
+      EDIT.note = $("f_note") ? $("f_note").value : "";
+      renderSheet();
+      toast("JSON 값을 폼에 넣었어요");
+    } catch (e) { toast("JSON을 읽지 못했어요. 쉼표·따옴표를 확인해 주세요"); }
+  });
+}
+function collectDraft() {
+  const d = Object.assign({}, EDIT.draft || {});
+  FIELDS.forEach(function (f) {
+    const el = $("f_" + f.k);
+    if (!el) return;
+    let v = el.value;
+    if (f.type === "tags") {
+      d[f.k] = v.split(",").map(function (x) { return x.trim(); }).filter(Boolean);
+    } else if (f.type === "links") {
+      d[f.k] = v.split("\n").map(function (line) { return line.trim(); }).filter(Boolean).map(function (line) {
+        const parts = line.split("|");
+        const label = (parts[0] || "").trim();
+        const url = (parts.slice(1).join("|") || "").trim();
+        if (!url) return { label: "링크", url: label };
+        return { label: label || "링크", url: url };
+      }).filter(function (x) { return /^https?:\/\//i.test(x.url); });
+    } else if (f.type === "select") {
+      if (f.k === "open24") d[f.k] = v === "true" ? true : (v === "false" ? false : null);
+      else d[f.k] = v;
+    } else if (f.type === "number") {
+      const n = parseFloat(v);
+      d[f.k] = isNaN(n) ? null : n;
+    } else {
+      d[f.k] = v.trim();
     }
   });
-  $("pass").addEventListener("keydown", function (e) { if (e.key === "Enter") $("gateBtn").click(); });
-})();
+  if (d.open24 === null) delete d.open24;
+  d.category = (d.category || "").trim();
+  const grp = guessGroup(d.category, d.group);
+  d.group = grp;
+  d.groupLabel = GROUP_LABEL[grp] || "사우나·목욕탕";
+  return d;
+}
+function diffOf(base, after) {
+  const b = {}, a = {};
+  Object.keys(after).forEach(function (k) {
+    if (k === "id" || k === "_search" || k === "_meta") return;
+    const same = JSON.stringify(base ? base[k] : undefined) === JSON.stringify(after[k]);
+    if (!same) { b[k] = base ? base[k] : undefined; a[k] = after[k]; }
+  });
+  return { before: b, after: a };
+}
+function summaryOf(before, after) {
+  const keys = Object.keys(after);
+  if (!keys.length) return "값 변화 없음";
+  return keys.map(function (k) {
+    function fmt(v) {
+      if (v === undefined) return "—";
+      if (v === null) return "—";
+      if (Array.isArray(v)) return v.map(function (x) { return (x && x.label) ? x.label : x; }).join(", ");
+      return String(v);
+    }
+    return k + ": " + fmt(before[k]).slice(0, 50) + " → " + fmt(after[k]).slice(0, 50);
+  }).join(" · ");
+}
+
+/* ── 저장 ──────────────────────────────────────────────── */
+async function saveEdit() {
+  if (BUSY || !EDIT) return;
+  const d = collectDraft();
+  if (!d.name) { toast("시설명을 적어 주세요"); return; }
+  if (!d.category) { toast("분류를 적어 주세요"); return; }
+  if (!d.region) { toast("지역을 적어 주세요"); return; }
+  const id = Number(EDIT.id);
+  const base = baseById(id);
+  const note = ($("f_note") && $("f_note").value.trim()) || EDIT.note || "";
+  const diff = diffOf(base, d);
+  const isNew = !base;
+
+  if (!isNew && !Object.keys(diff.after).length && !EDIT.reportKey && !EDIT.subKey) {
+    toast("바뀐 값이 없어요. 값을 고치거나 반려해 주세요");
+    return;
+  }
+  if (!window.confirm((isNew ? "새 시설로 등록하고 앱에 반영할까요?" : "이 내용으로 앱에 반영할까요?") + "\n(반영 전 상태는 자동으로 백업돼요)")) return;
+
+  BUSY = true;
+  $("sheetSave").disabled = true;
+  $("sheetSave").textContent = "반영하는 중…";
+  try {
+    await makeBackup("자동(반영 전)");
+
+    let payload;
+    if (isNew) {
+      payload = Object.assign({}, d, {
+        id: id,
+        group: d.group, groupLabel: d.groupLabel,
+        _meta: { at: nowISO(), by: emailOf(), label: "신규", reportKey: EDIT.reportKey || null, submissionKey: EDIT.subKey || null }
+      });
+    } else {
+      payload = Object.assign({}, diff.after, {
+        _meta: { at: nowISO(), by: emailOf(), label: "수정", reportKey: EDIT.reportKey || null }
+      });
+    }
+    await dbFetch(P.overrides + "/" + id, { method: "PUT", body: payload });
+
+    await dbFetch(P.history, {
+      method: "POST",
+      body: {
+        placeId: id,
+        name: d.name,
+        field: isNew ? "신규 등록" : "승인 반영",
+        before: isNew ? null : diff.before,
+        after: isNew ? { name: d.name, category: d.category, region: d.region, price: d.price } : diff.after,
+        summary: isNew ? ("신규 등록 · " + d.category + " · " + d.region) : summaryOf(diff.before, diff.after),
+        note: note,
+        by: emailOf(),
+        at: nowISO(),
+        reportKey: EDIT.reportKey || null,
+        submissionKey: EDIT.subKey || null
+      }
+    });
+
+    if (EDIT.reportKey) {
+      await dbFetch(P.reports + "/" + EDIT.reportKey, {
+        method: "PATCH",
+        body: { status: "approved", reviewedAt: nowISO(), note: note, appliedOverrideId: id }
+      });
+    }
+    if (EDIT.subKey) {
+      await dbFetch(P.submissions + "/" + EDIT.subKey, {
+        method: "PATCH",
+        body: { status: "approved", reviewedAt: nowISO(), note: note, appliedOverrideId: id }
+      });
+    }
+
+    toast((isNew ? "등록했어요." : "반영했어요.") + " 앱을 새로고침하면 바로 보여요");
+    closeEditor();
+    await loadAll();
+    if (TAB === "reports" || TAB === "submissions") { TAB = "overrides"; }
+    render();
+  } catch (e) {
+    toast("반영하지 못했어요: " + ((e && e.message) || ""));
+  }
+  BUSY = false;
+  $("sheetSave").disabled = false;
+  $("sheetSave").textContent = EDIT ? (EDIT.mode === "new" ? "등록하고 반영" : "승인하고 반영") : "승인하고 반영";
+}
+
+/* ── 이벤트 ────────────────────────────────────────────── */
+$("signIn").addEventListener("click", doSignIn);
+$("signOut").addEventListener("click", function () {
+  signOut(auth).then(function () { toast("로그아웃했어요"); });
+});
+$("refresh").addEventListener("click", loadAll);
+$("sheetClose").addEventListener("click", closeEditor);
+$("sheetCancel").addEventListener("click", closeEditor);
+$("sheetSave").addEventListener("click", saveEdit);
+
+document.querySelectorAll(".tab").forEach(function (b) {
+  b.addEventListener("click", function () {
+    TAB = b.dataset.tab;
+    render();
+    window.scrollTo({ top: 0 });
+  });
+});
+
+$("list").addEventListener("click", async function (e) {
+  const t = e.target.closest("button");
+  if (!t) return;
+  const d = t.dataset;
+  if (d.applyReport) {
+    const r = D.reports.filter(function (x) { return x._key === d.applyReport; })[0];
+    if (!r) return;
+    const id = Number(r.placeId);
+    if (!id) { toast("시설 id가 없어 반영 폼을 열 수 없어요"); return; }
+    if (BASE_ERR) { toast("기본 목록을 못 읽어 폼을 열 수 없어요. 새로고침해 주세요"); return; }
+    openEditor({
+      mode: "existing", id: id, reportKey: r._key,
+      ref: { title: r.name + " · " + (r.type || "제보") + " · " + (r.region || ""), body: r.body || "", source: r.source || "" },
+      note: memoOf(r._key), draft: draftFrom(id)
+    });
+  } else if (d.applySub) {
+    const r = D.submissions.filter(function (x) { return x._key === d.applySub; })[0];
+    if (!r) return;
+    if (BASE_ERR) { toast("기본 목록을 못 읽어 폼을 열 수 없어요. 새로고침해 주세요"); return; }
+    const id = nextId();
+    const draft = {
+      id: id,
+      name: r.name || "",
+      category: r.category || "",
+      region: r.region || "",
+      address: r.address || "",
+      tagline: r.memo ? String(r.memo).slice(0, 60) : "",
+      price: r.price || "",
+      priceShort: r.price ? String(r.price).slice(0, 40) : "",
+      priceCond: "",
+      tips: r.hours ? ("운영: " + r.hours) : "",
+      parking: "미확인", parkingNote: "",
+      genderRule: "미확인",
+      sleep: "미확인", jjim: "미확인",
+      facilities: [],
+      lat: null, lng: null,
+      verifiedAt: new Date().toISOString().slice(0, 10).replace(/-/g, "."),
+      sourceText: "찜콩 사용자 제보(신규 등록)",
+      sourceLabel: "사용자 제보",
+      links: r.link ? [{ label: "문의·정보 링크", url: r.link }] : []
+    };
+    openEditor({
+      mode: "new", id: id, subKey: r._key,
+      ref: { title: (r.name || "") + " · " + (r.region || "") + " · " + (r.category || "분류 없음"), body: [r.address, r.price, r.hours, r.memo].filter(Boolean).join("\n"), source: r.link || "" },
+      note: memoOf(r._key), draft: draft
+    });
+  } else if (d.rejectReport) {
+    rejectReport(d.rejectReport);
+  } else if (d.rejectSub) {
+    rejectSub(d.rejectSub);
+  } else if (d.delReport) {
+    deleteRow(P.reports, d.delReport, "제보");
+  } else if (d.delSub) {
+    deleteRow(P.submissions, d.delSub, "신규 요청");
+  } else if (d.editOv) {
+    const id = Number(d.editOv);
+    if (BASE_ERR) { toast("기본 목록을 못 읽어 폼을 열 수 없어요. 새로고침해 주세요"); return; }
+    openEditor({ mode: "existing", id: id, ref: null, note: "", draft: draftFrom(id) });
+  } else if (d.undoOv) {
+    undoOverride(d.undoOv);
+  } else if (d.restore) {
+    restoreBackup(d.restore);
+  } else if (d.delBackup) {
+    deleteRow(P.backups, d.delBackup, "백업");
+  }
+});
+
+document.addEventListener("keydown", function (e) {
+  if (e.key === "Escape" && !$("sheet").hidden) closeEditor();
+});
 </script>
 </body>
 </html>

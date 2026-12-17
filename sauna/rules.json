@@ -1,0 +1,44 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+
+    "office": {
+      "messages": { ".read": true, ".write": true },
+      "files": { ".read": true, ".write": true },
+      "rooms": { ".read": true, ".write": true },
+      "status": { ".read": true, ".write": true },
+      "office_control": { ".read": true, ".write": true },
+      "reports": { ".read": true, ".write": true },
+
+      "sauna": {
+        "ratings": { ".read": true, ".write": true },
+
+        "reports": {
+          ".read": "auth != null && auth.token.email_verified == true && (auth.token.email == 'blackduck0822@gmail.com' || auth.token.email == 'studionaolab@gmail.com')",
+          "$id": { ".write": "!data.exists() && newData.exists()" }
+        },
+
+        "submissions": {
+          ".read": "auth != null && auth.token.email_verified == true && (auth.token.email == 'blackduck0822@gmail.com' || auth.token.email == 'studionaolab@gmail.com')",
+          "$id": { ".write": "!data.exists() && newData.exists()" }
+        },
+
+        "overrides": {
+          ".read": true,
+          ".write": "auth != null && auth.token.email_verified == true && (auth.token.email == 'blackduck0822@gmail.com' || auth.token.email == 'studionaolab@gmail.com')"
+        },
+
+        "history": {
+          ".read": "auth != null && auth.token.email_verified == true && (auth.token.email == 'blackduck0822@gmail.com' || auth.token.email == 'studionaolab@gmail.com')",
+          ".write": "auth != null && auth.token.email_verified == true && (auth.token.email == 'blackduck0822@gmail.com' || auth.token.email == 'studionaolab@gmail.com')"
+        },
+
+        "backups": {
+          ".read": "auth != null && auth.token.email_verified == true && (auth.token.email == 'blackduck0822@gmail.com' || auth.token.email == 'studionaolab@gmail.com')",
+          ".write": "auth != null && auth.token.email_verified == true && (auth.token.email == 'blackduck0822@gmail.com' || auth.token.email == 'studionaolab@gmail.com')"
+        }
+      }
+    }
+  }
+}
