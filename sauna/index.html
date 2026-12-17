@@ -3246,9 +3246,9 @@ const PHOTOS = {
   /* ===== Leaflet 실지도 (OSM/CARTO 타일 · 무료) ===== */
   const LEAFLET_CSS = "https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css";
   const LEAFLET_JS = "https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js";
-  const TILE_CARTO = "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png";
+  const TILE_ALT = "https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png";
   const TILE_OSM = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
-  const ATTRIB_CARTO = '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>';
+  const ATTRIB_ALT = '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors, Tiles: HOT';
   const ATTRIB_OSM = '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors';
   const leaflet = { status: "idle", map: null, tiles: null, markers: null, scope: null, svgFallback: false };
   let leafletQueue = [];
@@ -3337,7 +3337,7 @@ const PHOTOS = {
   function initLeafletMap() {
     if (leaflet.map) return leaflet.map;
     var map = window.L.map(el.leafMap, {
-      zoomControl: true,
+      zoomControl: false,
       attributionControl: true,
       scrollWheelZoom: false,
       dragging: true,
@@ -3348,17 +3348,17 @@ const PHOTOS = {
     }).setView([36.5, 127.8], 7);
     window.L.control.zoom({ position: "bottomright" }).addTo(map);
     map.attributionControl.setPrefix(false);
-    var tiles = window.L.tileLayer(TILE_CARTO, {
-      attribution: ATTRIB_CARTO, maxZoom: 19, detectRetina: true, crossOrigin: true
+    var tiles = window.L.tileLayer(TILE_OSM, {
+      attribution: ATTRIB_OSM, maxZoom: 19, crossOrigin: true
     });
     var tileErr = 0;
     tiles.on("tileerror", function () {
       tileErr++;
       if (tileErr === 5) {
         map.removeLayer(tiles);
-        var osm = window.L.tileLayer(TILE_OSM, { attribution: ATTRIB_OSM, maxZoom: 19 });
-        osm.addTo(map);
-        leaflet.tiles = osm;
+        var alt = window.L.tileLayer(TILE_ALT, { attribution: ATTRIB_ALT, maxZoom: 19 });
+        alt.addTo(map);
+        leaflet.tiles = alt;
         showMapStatus("지도 타일을 바꿔 불러왔어요.", null, null);
         setTimeout(hideMapStatus, 4000);
       }
@@ -3414,6 +3414,11 @@ const PHOTOS = {
     });
   }
   function renderLeaflet(list) {
+    try { renderLeafletInner(list); } catch (e) {
+      useSvgFallback("지도를 표시하지 못해 간단 지도로 보여 드려요. (" + (e && e.message ? e.message : "error") + ")");
+    }
+  }
+  function renderLeafletInner(list) {
     var map = initLeafletMap();
     if (!map) return;
     el.mapCanvas.classList.add("leaf");
