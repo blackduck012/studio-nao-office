@@ -512,6 +512,8 @@ function render() {
           return '<b>' + esc(k) + '</b> ' + esc(String(b == null ? "—" : (typeof b === "object" ? JSON.stringify(b).slice(0, 60) : b)).slice(0, 60)) +
             " → " + esc(String(a == null ? "—" : (typeof a === "object" ? JSON.stringify(a).slice(0, 60) : a)).slice(0, 60));
         }).join("<br>");
+      } else if (r.after && typeof r.after === "object") {
+        lines = esc(JSON.stringify(r.after).slice(0, 200));
       } else {
         lines = esc(r.after || r.value || "");
       }
@@ -681,9 +683,9 @@ const GROUP_LABEL = { jjim: "찜질방", sauna: "사우나·목욕탕", private:
 
 function guessGroup(category, fallback) {
   const c = String(category || "");
-  if (c.indexOf("찜질") !== -1 && c.indexOf("스파") === -1) return "jjim";
   if (c.indexOf("프라이빗") !== -1) return "private";
   if (c.indexOf("온천") !== -1 || c.indexOf("스파") !== -1 || c.indexOf("리조트") !== -1) return "onsen";
+  if (c.indexOf("찜질") !== -1) return "jjim";
   if (c.indexOf("사우나") !== -1 || c.indexOf("목욕") !== -1 || c.indexOf("웰니스") !== -1) return "sauna";
   return fallback || "sauna";
 }
@@ -811,17 +813,26 @@ function collectDraft() {
   });
   if (d.open24 === null) delete d.open24;
   d.category = (d.category || "").trim();
-  const grp = guessGroup(d.category, d.group);
-  d.group = grp;
-  d.groupLabel = GROUP_LABEL[grp] || "사우나·목욕탕";
+  const base = baseById(EDIT.id);
+  if (base && d.category === String(base.category || "").trim() && base.group) {
+    d.group = base.group;
+    d.groupLabel = base.groupLabel || GROUP_LABEL[base.group] || "사우나·목욕탕";
+  } else {
+    const grp = guessGroup(d.category, d.group);
+    d.group = grp;
+    d.groupLabel = GROUP_LABEL[grp] || "사우나·목욕탕";
+  }
   return d;
 }
 function diffOf(base, after) {
   const b = {}, a = {};
   Object.keys(after).forEach(function (k) {
     if (k === "id" || k === "_search" || k === "_meta") return;
-    const same = JSON.stringify(base ? base[k] : undefined) === JSON.stringify(after[k]);
-    if (!same) { b[k] = base ? base[k] : undefined; a[k] = after[k]; }
+    const av = after[k];
+    if (av === undefined) return;
+    const bv = base ? base[k] : undefined;
+    const same = JSON.stringify(bv === undefined ? null : bv) === JSON.stringify(av === undefined ? null : av);
+    if (!same) { b[k] = bv; a[k] = av; }
   });
   return { before: b, after: a };
 }
@@ -862,7 +873,7 @@ async function saveEdit() {
   $("sheetSave").disabled = true;
   $("sheetSave").textContent = "반영하는 중…";
   try {
-    await makeBackup("자동(반영 전)");
+    try { await makeBackup("자동(반영 전)"); } catch (e0) { /* 백업 실패가 반영을 막지는 않는다 */ }
 
     let payload;
     if (isNew) {
