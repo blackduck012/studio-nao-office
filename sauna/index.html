@@ -3105,7 +3105,7 @@ const PHOTOS = {
     el.filterFavToggle.setAttribute("aria-pressed", String(state.favOnly));
     el.filterApply.textContent = "결과 " + getFilteredList().length + "곳 보기";
     el.filterPickLoc.textContent = base ? "기준 지역 바꾸기" : "기준 지역 선택하기";
-    el.filterReset.hidden = !(base || radius > 0 || state.jjimOnly || state.open24 || state.sleep || state.favOnly);
+    el.filterReset.hidden = !(base || radius > 0 || state.jjimOnly || state.open24 || state.sleep || state.favOnly || currentRateFilter() !== "all");
   }
 
   /* ===== 탕 운세 ===== */
