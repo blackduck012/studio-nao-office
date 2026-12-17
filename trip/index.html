@@ -1040,7 +1040,7 @@ const CHECK = [
     ["Airporter 위탁 수하물 3개 배송 (1/15 KIX → 교토 카덴쇼)", "예약·결제 완료 ¥7,260 · T1 1층 남쪽 JALABC 12:00 접수 → 카덴쇼 20:00 수령", true]
   ]},
   {g:"지금 해야 할 것", sub:"먼저 마감되는 순서대로", items:[
-    ["짐 개수가 바뀌면 1/14(목) 23:00까지 Airporter 예약 수량 변경 (현재 3개)", "그 전까지 무료 취소·수량 변경 · 이후엔 당일 카운터에서 확인 (예약은 완료)", false],
+    ["짐 개수가 바뀌면 1/14(목) 23:00까지 Airporter 예약 수량 변경 (현재 3개)", "그 전까지 무료 취소·수량 변경 · 이후엔 당일 카운터에서 확인 (예약은 완료)", false, "ck-airporter-change"],
     ["하리쥬 도톤보리 (루트 B)", "2인부터 · 1/16 17:00 · 계단 건물", false],
     ["와라야키야 기타신치 (루트 A)", "1/16 17:30 · 일요일 휴무라 이 날뿐", false],
     ["瓢斗 京都駅前 (루트 A)", "코스 지정 후 전화 075-342-2338", false],
@@ -1065,7 +1065,7 @@ function renderCheck(){
       <h3>${g.g}</h3><div class="gl">${g.sub}</div>
       ${g.items.map((it, ii) => `
         <label class="ck">
-          <input type="checkbox" data-k="ck-${gi}-${ii}" ${it[2] || localStorage.getItem('trip-ck-'+gi+'-'+ii)==='1' ? 'checked':''}>
+          <input type="checkbox" data-k="${it[3] || ('ck-' + gi + '-' + ii)}" ${it[2] || localStorage.getItem('trip-' + (it[3] || ('ck-' + gi + '-' + ii)))==='1' ? 'checked':''}>
           <span class="ck-t">${it[0]}<span class="ck-s">${it[1]}</span></span>
         </label>`).join('')}
     </div>`).join('');
