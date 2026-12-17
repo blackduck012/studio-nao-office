@@ -1,12 +1,11 @@
 /* ---------------------------------------------------------------
-   구글 장소 정보 (별점 · 리뷰 수 · 리뷰 요약 · 사진 · 지도 링크)
+   구글 장소 정보 (별점 · 리뷰 수 · 사진 · 지도 링크 · 좌표)
    tools/fetch_places.py 가 `maps places` 결과로 채웁니다.
    비어 있으면 카드는 기존과 똑같이 보이고, 확인되지 않은 수치는 넣지 않습니다.
 
    key   = PLACES[].q
-   value = { r: 별점, c: 리뷰 수, s: 리뷰 요약(한국어), m: 구글맵 URL,
-             p: 사진 경로(img/*.webp), n: 장소 이름,
-             at: 출처 제목, au: 출처 URL }
+   value = { r: 별점, c: 리뷰 수, pl: 가격대, m: 구글맵 URL, p: 사진 경로,
+             n: 장소 이름, la/lo: 위도·경도, a: 구글 주소, bs: 영업 상태 }
 --------------------------------------------------------------- */
 window.PLACE_INFO = {
  "OGAWA COFFEE 京都駅店": {
@@ -17,7 +16,9 @@ window.PLACE_INFO = {
   "p": "img/p01.webp",
   "n": "OGAWA COFFEE 京都駅店",
   "a": "〒600-8216 Kyoto, Shimogyo Ward, Higashishiokōjichō, ５７９−１６ 地下鉄京都駅コンコース 中央 １改札口北側コトチカ京都内",
-  "gn": "오가와 커피 교토 스테이션"
+  "gn": "오가와 커피 교토 스테이션",
+  "la": 34.98637,
+  "lo": 135.760005
  },
  "つくもうどん 塩小路本店": {
   "r": 4.1,
@@ -27,7 +28,9 @@ window.PLACE_INFO = {
   "p": "img/p02.webp",
   "n": "つくもうどん 塩小路本店",
   "a": "〒600-8216 Kyoto, Shimogyo Ward, Higashishiokōjichō, ９０１ JR京都駅構内地下東口",
-  "gn": "츠쿠모 우동"
+  "gn": "츠쿠모 우동",
+  "la": 34.985893,
+  "lo": 135.760221
  },
  "ホテルグランヴィア京都 浮橋": {
   "r": 4.0,
@@ -36,7 +39,9 @@ window.PLACE_INFO = {
   "p": "img/p03.webp",
   "n": "호텔 그랜비아 교토 和食 浮橋",
   "a": "〒600-8216 Kyoto, Shimogyo Ward, Higashishiokōjichō, JR京都駅 Central Entrance, ホテルグランヴィア京都M3F",
-  "gn": "和食 浮橋"
+  "gn": "和食 浮橋",
+  "la": 34.98581,
+  "lo": 135.759223
  },
  "志津屋 京都駅店": {
   "r": 4.1,
@@ -46,7 +51,9 @@ window.PLACE_INFO = {
   "p": "img/p04.webp",
   "n": "志津屋 京都駅店",
   "a": "〒600-8215 Kyoto, Shimogyo Ward, Higashishiokōji Takakurachō, ８−３ 京都駅八条口 アスティロード内",
-  "gn": "시즈야 교토역점"
+  "gn": "시즈야 교토역점",
+  "la": 34.984535,
+  "lo": 135.75862
  },
  "瓢斗 京都駅前本店": {
   "r": 4.7,
@@ -55,7 +62,9 @@ window.PLACE_INFO = {
   "p": "img/p05.webp",
   "n": "瓢斗 京都駅前본점",
   "a": "607-12 Higashishiokōjichō, Shimogyo Ward, Kyoto, 600-8216",
-  "gn": "Kyōto Hyōto Kyōto Ekimae Honten"
+  "gn": "Kyōto Hyōto Kyōto Ekimae Honten",
+  "la": 34.98856,
+  "lo": 135.755304
  },
  "京都千両 東九条室町": {
   "r": 4.8,
@@ -64,7 +73,9 @@ window.PLACE_INFO = {
   "p": "img/p06.webp",
   "n": "京都千両",
   "a": "〒601-8001 Kyoto, Minami Ward, Higashikujō Muromachi, ４８ J'Sビル １F",
-  "gn": "교토 센료（Kyoto Sen-ryo）"
+  "gn": "교토 센료（Kyoto Sen-ryo）",
+  "la": 34.983897,
+  "lo": 135.758141
  },
  "こらく 梅小路 朱雀内畑町": {
   "r": 4.8,
@@ -74,7 +85,9 @@ window.PLACE_INFO = {
   "p": "img/p07.webp",
   "n": "こらく",
   "a": "44-3 Sujakuuchihatachō, Shimogyo Ward, Kyoto, 600-8843",
-  "gn": "こらく"
+  "gn": "こらく",
+  "la": 34.98683,
+  "lo": 135.741126
  },
  "串焼き 満天 先斗町店": {
   "r": 4.1,
@@ -84,7 +97,9 @@ window.PLACE_INFO = {
   "p": "img/p08.webp",
   "n": "串焼き 만텐 폰토초",
   "a": "179-1 Zaimokuchō, Nakagyo Ward, Kyoto, 604-8017",
-  "gn": "쿠시야키 만텐 폰토쵸점"
+  "gn": "쿠시야키 만텐 폰토쵸점",
+  "la": 35.007957,
+  "lo": 135.770948
  },
  "スシアサバ スシトフジ 京都": {
   "r": 4.6,
@@ -94,7 +109,9 @@ window.PLACE_INFO = {
   "p": "img/p09.webp",
   "n": "スシアサバ スシトフジ",
   "a": "〒600-8310 Kyoto, Shimogyo Ward, Ebisunochō, ７１４ 番 エビススクエア 2F",
-  "gn": "Sushisakaba Sushitofuji"
+  "gn": "Sushisakaba Sushitofuji",
+  "la": 34.989411,
+  "lo": 135.756383
  },
  "だし茶漬け えん エキマルシェ大阪": {
   "r": 4.1,
@@ -104,7 +121,9 @@ window.PLACE_INFO = {
   "p": "img/p10.webp",
   "n": "だし茶漬け えん エキマルシェ大阪",
   "a": "〒530-0001 Osaka, Kita Ward, Umeda, 3-chōme−1−１ エキマルシェ大阪",
-  "gn": "Dashi Chazuke En Eki Marche Osaka branch"
+  "gn": "Dashi Chazuke En Eki Marche Osaka branch",
+  "la": 34.701858,
+  "lo": 135.494996
  },
  "麺家 大阪みどう": {
   "r": 3.6,
@@ -114,7 +133,9 @@ window.PLACE_INFO = {
   "p": "img/p11.webp",
   "n": "麺家 大阪みどう",
   "a": "〒530-0001 Osaka, Kita Ward, Umeda, 3-chōme−1−１ イーストコート JR大阪駅構内",
-  "gn": "Men'ya"
+  "gn": "Men'ya",
+  "la": 34.703092,
+  "lo": 135.497408
  },
  "喫茶サンシャイン 大阪駅前第3ビル": {
   "r": 4.2,
@@ -124,7 +145,9 @@ window.PLACE_INFO = {
   "p": "img/p12.webp",
   "n": "喫茶サンシャイン",
   "a": "〒531-0001 Osaka, Kita Ward, Umeda, 1-chōme−1−３ Osaka Station 3 Building, B2-89",
-  "gn": "Sunshine"
+  "gn": "Sunshine",
+  "la": 34.699138,
+  "lo": 135.499839
  },
  "THE CITY BAKERY グランフロント大阪": {
   "r": 4.0,
@@ -134,7 +157,9 @@ window.PLACE_INFO = {
   "p": "img/p13.webp",
   "n": "THE CITY BAKERY グランフロント大阪",
   "a": "〒530-0011 Osaka, Kita Ward, Ōfukachō, 4−１ Umekita Plaza, B１F グランフロント大阪",
-  "gn": "The City Bakery"
+  "gn": "The City Bakery",
+  "la": 34.703298,
+  "lo": 135.49467
  },
  "ぼんたぼんた LINKS UMEDA": {
   "r": 4.0,
@@ -144,7 +169,9 @@ window.PLACE_INFO = {
   "p": "img/p14.webp",
   "n": "金のおにぎり ぼんたぼんた LINKS UMEDA",
   "a": "〒530-0011 Osaka, Kita Ward, Ōfukachō, 1−１ LINKS UMEDA 1F",
-  "gn": "오니기리 본타본타"
+  "gn": "오니기리 본타본타",
+  "la": 34.70454,
+  "lo": 135.496795
  },
  "Adee インターコンチネンタルホテル大阪": {
   "r": 4.4,
@@ -154,7 +181,9 @@ window.PLACE_INFO = {
   "p": "img/p15.webp",
   "n": "adee",
   "a": "インターコンチネンタルホテル大阪 20F, 3-60 Ōfukachō, Kita Ward, Osaka, 530-0011",
-  "gn": "Adee"
+  "gn": "Adee",
+  "la": 34.706487,
+  "lo": 135.494611
  },
  "40 Sky Bar & Lounge コンラッド大阪": {
   "r": 4.4,
@@ -164,7 +193,9 @@ window.PLACE_INFO = {
   "p": "img/p16.webp",
   "n": "40 Sky Bar & Lounge",
   "a": "3-chōme-2-4 Nakanoshima, Kita Ward, Osaka, 530-0005",
-  "gn": "40 Sky Bar & Lounge"
+  "gn": "40 Sky Bar & Lounge",
+  "la": 34.693512,
+  "lo": 135.49538
  },
  "スターダスト 梅田スカイビル": {
   "r": 3.9,
@@ -173,7 +204,9 @@ window.PLACE_INFO = {
   "p": "img/p17.webp",
   "n": "스타더스트",
   "a": "〒531-6039 Osaka, Kita Ward, Ōyodonaka, 1-chōme−1−８８ 梅田スカイビル タワーイースト39階",
-  "gn": "Stardust"
+  "gn": "Stardust",
+  "la": 34.705068,
+  "lo": 135.490337
  },
  "焼肉GUTS 離れ 上本町西": {
   "r": 4.6,
@@ -183,7 +216,9 @@ window.PLACE_INFO = {
   "p": "img/p18.webp",
   "n": "야키니쿠 GUTS ~離れ~",
   "a": "2-chōme-6-24 Uehonmachinishi, Chuo Ward, Osaka, 542-0062",
-  "gn": "焼肉GUTS～離れ～"
+  "gn": "焼肉GUTS～離れ～",
+  "la": 34.674091,
+  "lo": 135.518024
  },
  "ゆかり 曽根崎本店": {
   "r": 4.2,
@@ -193,7 +228,9 @@ window.PLACE_INFO = {
   "p": "img/p19.webp",
   "n": "유카리 曽根崎본점",
   "a": "2-chōme-14-13 Sonezaki, Kita Ward, Osaka, 530-0057",
-  "gn": "오코노미야키 유카리 소네자키 본점"
+  "gn": "오코노미야키 유카리 소네자키 본점",
+  "la": 34.700913,
+  "lo": 135.500472
  },
  "いづも ルクア大阪": {
   "r": 4.7,
@@ -203,7 +240,9 @@ window.PLACE_INFO = {
   "p": "img/p20.webp",
   "n": "이즈모 루쿠아",
   "a": "〒530-0001 Osaka, Kita Ward, Umeda, 3-chōme−1−３ ルクア B2F バルチカ",
-  "gn": "이즈모 루쿠아"
+  "gn": "이즈모 루쿠아",
+  "la": 34.703138,
+  "lo": 135.495425
  },
  "文の里松寿し": {
   "r": 4.8,
@@ -213,7 +252,9 @@ window.PLACE_INFO = {
   "p": "img/p21.webp",
   "n": "마츠스시 후미노사토",
   "a": "4-chōme-1-5 Fuminosato, Abeno Ward, Osaka, 545-0004",
-  "gn": "후미노사토 마츠스시"
+  "gn": "후미노사토 마츠스시",
+  "la": 34.634682,
+  "lo": 135.520074
  },
  "はり重 道頓堀本店": {
   "r": 4.1,
@@ -222,7 +263,9 @@ window.PLACE_INFO = {
   "p": "img/p22.webp",
   "n": "하리쥬 도톤보리본점",
   "a": "1-chōme-9-17 Dōtonbori, Chuo Ward, Osaka, 542-0071",
-  "gn": "하리쥬 도톤보리 본점"
+  "gn": "하리쥬 도톤보리 본점",
+  "la": 34.668541,
+  "lo": 135.500647
  },
  "鬼嫁 大阪 阿倍野区三明町": {
   "r": 4.8,
@@ -232,7 +275,9 @@ window.PLACE_INFO = {
   "p": "img/p23.webp",
   "n": "오니요메 (鬼嫁)",
   "a": "〒545-0005 Osaka, Abeno Ward, Sanmeichō, 2-chōme−10 10番10号",
-  "gn": "Oniyome"
+  "gn": "Oniyome",
+  "la": 34.639225,
+  "lo": 135.520282
  },
  "桃太郎 グラングリーン大阪": {
   "r": 4.3,
@@ -242,7 +287,9 @@ window.PLACE_INFO = {
   "p": "img/p24.webp",
   "n": "모모타로 그랑그린",
   "a": "〒530-0011 Osaka, Kita Ward, Ōfukachō, 5−４５ グラングリーン大阪 B１F 南館",
-  "gn": "Momotaro"
+  "gn": "Momotaro",
+  "la": 34.702623,
+  "lo": 135.491463
  },
  "いつ徳 大阪駅前第3ビル": {
   "r": 4.2,
@@ -252,7 +299,9 @@ window.PLACE_INFO = {
   "p": "img/p25.webp",
   "n": "잇토쿠 오사카역앞",
   "a": "1-chōme-1-3 Umeda, Kita Ward, Osaka, 530-0001",
-  "gn": "Shinsekai Kushikatsu Ittoku Osaka Ekimae Building No.3 Branch"
+  "gn": "Shinsekai Kushikatsu Ittoku Osaka Ekimae Building No.3 Branch",
+  "la": 34.698882,
+  "lo": 135.499738
  },
  "たいのたい 梅田": {
   "r": 4.7,
@@ -262,7 +311,9 @@ window.PLACE_INFO = {
   "p": "img/p26.webp",
   "n": "타이노타이 우메다",
   "a": "〒530-0027 Osaka, Kita Ward, Dōyamachō, 1−２ R&Eビル 地下１階",
-  "gn": "타이노타이 우메다점"
+  "gn": "타이노타이 우메다점",
+  "la": 34.702512,
+  "lo": 135.5047
  },
  "たこ焼 寛子 天神橋": {
   "r": 4.5,
@@ -272,7 +323,9 @@ window.PLACE_INFO = {
   "p": "img/p27.webp",
   "n": "히로코 (たこ焼 寛子)",
   "a": "5-chōme-6-3 Tenjinbashi, Kita Ward, Osaka, 530-0041",
-  "gn": "히로코 타코야키"
+  "gn": "히로코 타코야키",
+  "la": 34.706538,
+  "lo": 135.51155
  },
  "居酒屋とよ 京橋": {
   "r": 4.4,
@@ -282,7 +335,9 @@ window.PLACE_INFO = {
   "p": "img/p28.webp",
   "n": "이자카야 토요",
   "a": "3-chōme-2-26 Higashinodamachi, Miyakojima Ward, Osaka, 534-0024",
-  "gn": "토요"
+  "gn": "토요",
+  "la": 34.697203,
+  "lo": 135.535117
  },
  "串かつ ひげ勝": {
   "r": 4.5,
@@ -292,7 +347,9 @@ window.PLACE_INFO = {
   "p": "img/p29.webp",
   "n": "히게카츠",
   "a": "1-chōme-3-20 Asahi, Nishinari Ward, Osaka, 557-0032",
-  "gn": "히게카츠"
+  "gn": "히게카츠",
+  "la": 34.644925,
+  "lo": 135.4952
  },
  "わらやき屋 北新地": {
   "r": 4.3,
@@ -302,7 +359,9 @@ window.PLACE_INFO = {
   "p": "img/p30.webp",
   "n": "와라야키야 기타신치",
   "a": "〒530-0002 Osaka, Kita Ward, Sonezakishinchi, 1-chōme−3−２３ FOODEARビル 1F",
-  "gn": "Warayaki Kitashinchi Osaka Honten"
+  "gn": "Warayaki Kitashinchi Osaka Honten",
+  "la": 34.697776,
+  "lo": 135.496073
  },
  "WWW.W グランフロント大阪": {
   "r": 4.7,
@@ -312,7 +371,9 @@ window.PLACE_INFO = {
   "p": "img/p31.webp",
   "n": "WWW.W (Whisky Dining)",
   "a": "〒530-0011 Osaka, Kita Ward, Ōfukachō, 3−１ グランフロント大阪 ナレッジキャピタル 2F",
-  "gn": "Whisky Dining WWW.W"
+  "gn": "Whisky Dining WWW.W",
+  "la": 34.706531,
+  "lo": 135.494168
  },
  "ちいかわラーメン 豚 心斎橋PARCO": {
   "r": 4.5,
@@ -322,7 +383,9 @@ window.PLACE_INFO = {
   "p": "img/p32.webp",
   "n": "치이카와 라멘 신사이바시",
   "a": "〒542-0085 Osaka, Chuo Ward, Shinsaibashisuji, 1-chōme−8−３ 心斎橋PARCOB2F",
-  "gn": "Chiikawa Ramen Buta Shinsaibashi PARCO"
+  "gn": "Chiikawa Ramen Buta Shinsaibashi PARCO",
+  "la": 34.674008,
+  "lo": 135.500718
  },
  "麦と麺助 大阪 豊崎": {
   "r": 4.4,
@@ -332,7 +395,9 @@ window.PLACE_INFO = {
   "p": "img/p33.webp",
   "n": "무기토 멘스케",
   "a": "3-chōme-4-12 Toyosaki, Kita Ward, Osaka, 531-0072",
-  "gn": "무기토 멘스케"
+  "gn": "무기토 멘스케",
+  "la": 34.711353,
+  "lo": 135.500003
  },
  "世界一暇なラーメン屋": {
   "r": 4.2,
@@ -342,7 +407,9 @@ window.PLACE_INFO = {
   "p": "img/p34.webp",
   "n": "세계에서 가장 한가한 라멘집",
   "a": "〒530-0005 Osaka, Kita Ward, Nakanoshima, 3-chōme−3−２３ 2階",
-  "gn": "The Most Deserted Ramen-Bar in the World"
+  "gn": "The Most Deserted Ramen-Bar in the World",
+  "la": 34.692822,
+  "lo": 135.49375
  },
  "Ramen KURUMU 北堀江": {
   "r": 4.5,
@@ -352,7 +419,9 @@ window.PLACE_INFO = {
   "p": "img/p35.webp",
   "n": "라멘 KURUMU",
   "a": "〒550-0014 Osaka, Nishi Ward, Kitahorie, 1-chōme−9−１１ リップル北堀江 1F",
-  "gn": "라멘 쿠루무"
+  "gn": "라멘 쿠루무",
+  "la": 34.674199,
+  "lo": 135.495557
  },
  "三豊麺 難波日本橋": {
   "r": 4.1,
@@ -362,7 +431,9 @@ window.PLACE_INFO = {
   "p": "img/p36.webp",
   "n": "산포멘 난바니혼바시",
   "a": "2-chōme-1-23 Nanbanaka, Naniwa Ward, Osaka, 556-0011",
-  "gn": "산포멘 난바니혼바시점"
+  "gn": "산포멘 난바니혼바시점",
+  "la": 34.663016,
+  "lo": 135.505008
  },
  "三豊麺 谷町": {
   "r": 4.0,
@@ -372,7 +443,9 @@ window.PLACE_INFO = {
   "p": "img/p37.webp",
   "n": "산포멘 타니마치",
   "a": "3-chōme-2-6 Tanimachi, Chuo Ward, Osaka, 540-0012",
-  "gn": "三豊麺 谷町店"
+  "gn": "三豊麺 谷町店",
+  "la": 34.682106,
+  "lo": 135.517523
  },
  "かつくら 京都ポルタ": {
   "r": 4.4,
@@ -382,7 +455,9 @@ window.PLACE_INFO = {
   "p": "img/p38.webp",
   "n": "かつくら 京都ポルタ",
   "a": "〒600-8216 Kyoto, Shimogyo Ward, Higashishiokōjichō, ９０１ 京都ポルタ 11F",
-  "gn": "돈카츠 가츠쿠라 교토포르타점"
+  "gn": "돈카츠 가츠쿠라 교토포르타점",
+  "la": 34.985695,
+  "lo": 135.757509
  },
  "さち福や JO-TERRACE OSAKA": {
   "r": 3.5,
@@ -392,7 +467,9 @@ window.PLACE_INFO = {
   "p": "img/p39.webp",
   "n": "さち福や JO-TERRACE OSAKA",
   "a": "3-chōme-1-101区画 Ōsakajō, Chuo Ward, Osaka, 540-0002",
-  "gn": "Sachifukuya JO-TERRACE OSAKA"
+  "gn": "Sachifukuya JO-TERRACE OSAKA",
+  "la": 34.688917,
+  "lo": 135.533236
  },
  "ZARA 心斎橋筋店": {
   "r": 3.8,
@@ -401,7 +478,9 @@ window.PLACE_INFO = {
   "p": "img/p40.webp",
   "n": "ZARA 신사이바시 · 신사이바시스지",
   "a": "2-chōme-3-23 Shinsaibashisuji, Chuo Ward, Osaka, 542-0085",
-  "gn": "Zara"
+  "gn": "Zara",
+  "la": 34.670135,
+  "lo": 135.501605
  },
  "ちいかわランド 心斎橋PARCO": {
   "r": 3.9,
@@ -410,7 +489,9 @@ window.PLACE_INFO = {
   "p": "img/p41.webp",
   "n": "치이카와 랜드 心斎橋PARCO",
   "a": "〒542-0085 Osaka, Chuo Ward, Shinsaibashisuji, 1-chōme−8−８ 心斎橋パルコ 6F",
-  "gn": "치이카와랜드 파르코 신사이바시점"
+  "gn": "치이카와랜드 파르코 신사이바시점",
+  "la": 34.673987,
+  "lo": 135.501101
  },
  "清水寺": {
   "r": 4.6,
@@ -419,7 +500,9 @@ window.PLACE_INFO = {
   "p": "img/p42.webp",
   "n": "청수사 (清水寺)",
   "a": "1-chōme-294 Kiyomizu, Higashiyama Ward, Kyoto, 605-0862",
-  "gn": "기요미즈데라"
+  "gn": "기요미즈데라",
+  "la": 34.994666,
+  "lo": 135.784661
  },
  "東寺 京都": {
   "r": 4.5,
@@ -428,7 +511,9 @@ window.PLACE_INFO = {
   "p": "img/p43.webp",
   "n": "東寺 (도지)",
   "a": "1 Kujōchō, Minami Ward, Kyoto, 601-8473",
-  "gn": "도지(교왕호국사)"
+  "gn": "도지(교왕호국사)",
+  "la": 34.980339,
+  "lo": 135.747693
  },
  "大阪城天守閣": {
   "r": 4.5,
@@ -437,7 +522,9 @@ window.PLACE_INFO = {
   "p": "img/p44.webp",
   "n": "오사카성 천수각·공원",
   "a": "1-1 Ōsakajō, Chuo Ward, Osaka, 540-0002",
-  "gn": "오사카성 천수각"
+  "gn": "오사카성 천수각",
+  "la": 34.687296,
+  "lo": 135.52586
  },
  "サントリー 山崎蒸溜所": {
   "r": 4.5,
@@ -446,7 +533,9 @@ window.PLACE_INFO = {
   "p": "img/p45.webp",
   "n": "산토리 야마자키 위스키관",
   "a": "5-chōme-2-1 Yamazaki, Shimamoto, Mishima District, Osaka 618-0001",
-  "gn": "산토리 야마자키 증류소"
+  "gn": "산토리 야마자키 증류소",
+  "la": 34.892457,
+  "lo": 135.674451
  },
  "アサヒビールミュージアム 吹田": {
   "r": 4.6,
@@ -455,7 +544,9 @@ window.PLACE_INFO = {
   "p": "img/p46.webp",
   "n": "아사히 맥주 뮤지엄",
   "a": "1-45 Nishinoshōchō, Suita, Osaka 564-0071",
-  "gn": "아사히맥주 뮤지엄 스이타 공장"
+  "gn": "아사히맥주 뮤지엄 스이타 공장",
+  "la": 34.762492,
+  "lo": 135.52162
  },
  "メリケンパーク 神戸": {
   "r": 4.3,
@@ -464,7 +555,9 @@ window.PLACE_INFO = {
   "p": "img/p47.webp",
   "n": "메리켄파크 · 구거류지",
   "a": "2-2 Hatobachō, Chuo Ward, Kobe, Hyogo 650-0042",
-  "gn": "메리켄 파크"
+  "gn": "메리켄 파크",
+  "la": 34.682294,
+  "lo": 135.188645
  },
  "京都 梅小路 花伝抄": {
   "r": 4.3,
@@ -473,7 +566,9 @@ window.PLACE_INFO = {
   "p": "img/p48.webp",
   "n": "교토 우메코지 카덴쇼",
   "a": "41-10 Sujakuuchihatachō, Shimogyo Ward, Kyoto, 600-8843",
-  "gn": "교토 우메코지 카덴쇼"
+  "gn": "교토 우메코지 카덴쇼",
+  "la": 34.988827,
+  "lo": 135.742465
  },
  "ホテル阪急グランレスピア 大阪": {
   "r": 4.1,
@@ -482,6 +577,8 @@ window.PLACE_INFO = {
   "p": "img/p49.webp",
   "n": "호텔 한큐 그랑 레스피아 오사카",
   "a": "〒530-0011 Osaka, Kita Ward, Ōfukachō, ５番５４ グラングリーン大阪 南館",
-  "gn": "한큐 그란 레스파이어 오사카"
+  "gn": "한큐 그란 레스파이어 오사카",
+  "la": 34.701851,
+  "lo": 135.491787
  }
 };

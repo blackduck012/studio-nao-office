@@ -335,6 +335,70 @@
   .tbadge.k{color:#8E4433;border-color:#E0C9C4;background:rgba(198,75,56,.06)}
   body.view-simple .p-src{display:none}
 
+  /* ---------- 하루 동선 순서 ---------- */
+  .rday{
+    margin:12px 0 4px;padding:11px 12px 10px;border:1px solid var(--line);
+    border-radius:3px;background:linear-gradient(180deg,#FFFDF8,#FBF6EC);
+  }
+  .rday-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .rday-k{font-size:10.5px;letter-spacing:.14em;color:var(--ink-3);text-transform:uppercase}
+  .rday-k b{font-family:"Noto Serif KR",serif;font-size:13px;color:var(--ink);letter-spacing:0;margin:0 1px}
+  .rday-go{
+    font-size:11.5px;font-weight:600;color:#FBF8F2;background:var(--ink);text-decoration:none;
+    padding:5px 9px 6px;border-radius:2px;letter-spacing:-0.01em;white-space:nowrap;
+  }
+  .rday-list{display:flex;flex-wrap:wrap;align-items:center;gap:4px 3px;margin-top:9px}
+  .rst{
+    display:inline-flex;align-items:center;gap:5px;font-size:11.5px;color:var(--ink-2);
+    background:var(--card);border:1px solid var(--line-soft);border-radius:999px;
+    padding:2px 9px 3px 3px;max-width:100%;line-height:1.4;
+  }
+  .rst i{
+    font-style:normal;font-size:9.5px;font-weight:700;color:#FBF8F2;background:var(--matcha);
+    width:15px;height:15px;border-radius:50%;display:inline-flex;align-items:center;
+    justify-content:center;flex:0 0 15px;font-variant-numeric:tabular-nums;
+  }
+  .rsep{color:var(--ink-3);font-size:10px;line-height:1}
+  .tl-no{
+    font-style:normal;display:inline-flex;align-items:center;justify-content:center;
+    width:14px;height:14px;flex:0 0 14px;border-radius:50%;background:var(--matcha);
+    color:#FBF8F2;font-size:9px;font-weight:700;margin-right:5px;vertical-align:1px;
+    font-variant-numeric:tabular-nums;
+  }
+  /* ---------- 동선 애니메이션 지도 ---------- */
+  .rmap{
+    position:relative;height:240px;margin-top:10px;border:1px solid var(--line);
+    border-radius:3px;background:#EFE9DE;overflow:hidden;
+  }
+  .rmap-tip{
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    font-size:12px;color:var(--ink-3);text-align:center;padding:0 24px;line-height:1.6;
+  }
+  .rmap .leaflet-container{border-radius:2px;font-family:"Noto Sans KR",sans-serif;background:#EFE9DE}
+  .rmap .leaflet-control-attribution{
+    font-size:8.5px;background:rgba(255,253,249,.82);color:var(--ink-3);
+  }
+  .rmap .leaflet-control-attribution a{color:var(--ink-3)}
+  .rmap-ctl{
+    position:absolute;right:8px;top:8px;z-index:500;width:30px;height:30px;
+    display:flex;align-items:center;justify-content:center;border-radius:50%;
+    border:1px solid var(--line);background:rgba(255,253,249,.94);color:var(--ink);
+    font-size:11px;line-height:1;cursor:pointer;padding:0;
+  }
+  .stoppin i{
+    display:flex;align-items:center;justify-content:center;width:20px;height:20px;
+    border-radius:50%;background:var(--matcha);color:#FBF8F2;font-style:normal;
+    font-size:10.5px;font-weight:700;border:1.5px solid #FFFDF9;
+    box-shadow:0 1px 3px rgba(31,36,45,.35);
+  }
+  .walkmark{
+    display:flex;align-items:center;justify-content:center;width:26px;height:26px;
+    border-radius:50%;background:rgba(255,253,249,.96);border:1.5px solid var(--vermilion);
+    box-shadow:0 1px 4px rgba(31,36,45,.3);
+  }
+  .rst.on{background:var(--ink);color:#FBF8F2;border-color:var(--ink)}
+  .rst.on i{background:var(--gold);color:#241F16}
+
   /* ---------- checklist ---------- */
   .ck-group{margin-top:30px}
   .ck-group h3{font-family:"Noto Serif KR",serif;font-size:15px;font-weight:600;margin:0 0 4px;letter-spacing:-0.01em}
@@ -1309,27 +1373,184 @@ const TL_LINKS = [
   ['GUTS','焼肉GUTS 離れ 上本町西'],['유카리','ゆかり 曽根崎本店'],['이즈모','いづも ルクア大阪'],
   ['마츠스시','文の里松寿し'],['하리쥬','はり重 道頓堀本店'],['히로코','たこ焼 寛子 天神橋'],
   ['타이노타이','たいのたい 梅田'],['WWW.W','WWW.W グランフロント大阪'],
-  ['치이카와 라멘','ちいかわラーメン 豚 心斎橋PARCO'],['사치후쿠야','さち福や JO-TERRACE OSAKA'],
+  ['신사이바시 먼저 쇼핑','ZARA 心斎橋筋店'],['치이카와 라멘','ちいかわラーメン 豚 心斎橋PARCO'],['사치후쿠야','さち福や JO-TERRACE OSAKA'],
   ['ZARA','ZARA 心斎橋筋店'],['치이카와 랜드','ちいかわランド 心斎橋PARCO'],
   ['산토리 야마자키','サントリー 山崎蒸溜所'],['아사히 맥주','アサヒビールミュージアム 吹田'],
   ['청수사','清水寺'],['東寺','東寺 京都'],['오사카성','大阪城天守閣'],['메리켄파크','メリケンパーク 神戸'],
   ['카덴쇼','京都 梅小路 花伝抄'],['그랑 레스피어','ホテル阪急グランレスピア 大阪']
 ];
-function tlinkHTML(title){
-  if(!title) return '';
+function tlMatch(title){
+  if(!title) return null;
   const hit = TL_LINKS.find(([m,q]) => title.indexOf(m) !== -1);
-  if(!hit) return '';
-  const q = hit[1], info = pinOf(q);
-  const href = (info && info.m) || ('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q + ' 京都 大阪'));
+  if(!hit) return null;
+  const q = hit[1], info = pinOf(q) || null;
   const pl = PLACES.find(x => x.q === q);
-  const name = (info && info.n) || (pl && pl.n) || q;
-  const meta = info && info.r
+  return {q: q, info: info, name: (info && info.n) || (pl && pl.n) || q};
+}
+function tlinkHTML(m, no){
+  if(!m) return '';
+  const info = m.info || {};
+  const href = info.m || ('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(m.q + ' 京都 大阪'));
+  const meta = info.r
     ? `<span class="st">★</span> ${info.r.toFixed(1)}${info.c ? ` · 리뷰 ${info.c.toLocaleString()}` : ''}`
     : '위치·영업 확인';
-  const thumb = (info && info.p)
-    ? `<img src="${info.p}" alt="${name}" loading="lazy" decoding="async">`
+  const thumb = info.p
+    ? `<img src="${info.p}" alt="${m.name}" loading="lazy" decoding="async">`
     : `<img src="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34'%3E%3Crect width='34' height='34' fill='%23F3EDE3'/%3E%3Ctext x='17' y='22' font-size='13' text-anchor='middle' fill='%238A8F9C'%3E%E2%97%8E%3C/text%3E%3C/svg%3E" alt="" loading="lazy">`;
-  return `<a class="tlink" href="${href}" target="_blank" rel="noopener">${thumb}<span class="tl-t"><span class="tl-n">${name}</span><span class="tl-m">${meta}</span></span><span class="tl-go">지도 ↗</span></a>`;
+  const num = no ? `<i class="tl-no">${no}</i>` : '';
+  return `<a class="tlink" href="${href}" target="_blank" rel="noopener">${thumb}<span class="tl-t"><span class="tl-n">${num}${m.name}</span><span class="tl-m">${meta}</span></span><span class="tl-go">지도 ↗</span></a>`;
+}
+/* 같은 날 동선을 구글맵 다중 경유지 경로로 열기 (API 비용 없음) */
+function dirURL(stops){
+  if(stops.length < 2) return null;
+  const pt = s => (s.info && s.info.la) ? (s.info.la + ',' + s.info.lo) : s.name;
+  const enc = x => encodeURIComponent(x);
+  const origin = enc(pt(stops[0]));
+  const dest = enc(pt(stops[stops.length - 1]));
+  const mid = stops.slice(1, -1).map(x => enc(pt(x))).join('|');
+  return 'https://www.google.com/maps/dir/?api=1&origin=' + origin +
+    '&destination=' + dest + (mid ? '&waypoints=' + mid : '') + '&travelmode=transit';
+}
+function routeStripHTML(stops){
+  if(stops.length < 2) return '';
+  const url = dirURL(stops);
+  const items = stops.map(s => `<span class="rst" data-no="${s.no}"><i>${s.no}</i>${s.name}</span>`).join('<span class="rsep">›</span>');
+  return `<div class="rday">
+    <div class="rday-top">
+      <span class="rday-k">오늘 동선 <b>${stops.length}</b>곳</span>
+      ${url ? `<a class="rday-go" href="${url}" target="_blank" rel="noopener">🗺️ 구글맵에서 순서대로 열기 ↗</a>` : ''}
+    </div>
+    <div class="rday-list">${items}</div>
+    <div class="rmap" role="img" aria-label="동선 지도"><span class="rmap-tip">지도를 불러오는 중…</span></div>
+  </div>`;
+}
+
+/* ---------------- 동선 애니메이션 지도 (Leaflet · OpenStreetMap, 비용 0원) ---------------- */
+let LEAFLET_P = null;
+function loadLeaflet(){
+  if(window.L) return Promise.resolve(window.L);
+  if(LEAFLET_P) return LEAFLET_P;
+  LEAFLET_P = new Promise((resolve, reject) => {
+    const css = document.createElement('link');
+    css.rel = 'stylesheet';
+    css.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+    document.head.appendChild(css);
+    const sc = document.createElement('script');
+    sc.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+    sc.async = true;
+    sc.onload = () => resolve(window.L);
+    sc.onerror = () => reject(new Error('leaflet-load-failed'));
+    document.head.appendChild(sc);
+    setTimeout(() => { if(!window.L) reject(new Error('leaflet-timeout')); }, 9000);
+  });
+  return LEAFLET_P;
+}
+let ROUTE_MAPS = [];
+function destroyRouteMaps(){
+  ROUTE_MAPS.forEach(m => { try{ m.stop(); }catch(e){} });
+  ROUTE_MAPS = [];
+}
+function initRouteMaps(host, data){
+  const boxes = host.querySelectorAll('.rmap');
+  for(let i = 0; i < boxes.length; i++){
+    const stops = data[i];
+    if(stops && stops.length >= 2) startRouteMap(boxes[i], stops);
+  }
+}
+function startRouteMap(el, stops){
+  const withCoord = stops.filter(s => s.info && s.info.la && s.info.lo);
+  if(withCoord.length < 2){
+    const tip = el.querySelector('.rmap-tip');
+    if(tip) tip.textContent = '좌표를 찾지 못해 지도를 그리지 못했습니다.';
+    return;
+  }
+  const ctl = document.createElement('button');
+  ctl.type = 'button';
+  ctl.className = 'rmap-ctl';
+  ctl.setAttribute('aria-label', '동선 애니메이션 일시정지');
+  ctl.textContent = '⏸';
+  el.appendChild(ctl);
+  const chips = () => {
+    const box = el.closest('.rday');
+    return box ? [...box.querySelectorAll('.rst')] : [];
+  };
+  const state = { playing: true, visible: false };
+
+  loadLeaflet().then(L => {
+    if(!el.isConnected){ return; }
+    const tip = el.querySelector('.rmap-tip');
+    if(tip) tip.remove();
+    const pts = withCoord.map(s => [s.info.la, s.info.lo]);
+    const map = L.map(el, {
+      zoomControl: false, attributionControl: true, dragging: false,
+      scrollWheelZoom: false, doubleClickZoom: false, boxZoom: false,
+      keyboard: false, touchZoom: false, tap: false, inertia: false
+    });
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 17, attribution: '&copy; OpenStreetMap'
+    }).addTo(map);
+    map.fitBounds(pts, {padding: [26, 26]});
+    L.polyline(pts, {color: '#C64B38', weight: 2, opacity: .45, dashArray: '5 6'}).addTo(map);
+    withCoord.forEach(s => {
+      L.marker([s.info.la, s.info.lo], {
+        icon: L.divIcon({className: 'stoppin', html: '<i>' + s.no + '</i>', iconSize: [20, 20], iconAnchor: [10, 10]}),
+        interactive: false
+      }).addTo(map);
+    });
+    const personSVG = '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">' +
+      '<circle cx="12" cy="4.9" r="2.2" fill="#C64B38"/>' +
+      '<path d="M12 8.1V13.6M12 9.5 8.8 12.1M12 9.5l3.2 2.6M12 13.6 9.4 19.2M12 13.6l2.6 5.6" ' +
+      'stroke="#C64B38" stroke-width="1.9" stroke-linecap="round" fill="none"/></svg>';
+    const walker = L.marker(pts[0], {
+      icon: L.divIcon({className: 'walkmark', html: personSVG, iconSize: [26, 26], iconAnchor: [13, 13]}),
+      interactive: false, zIndexOffset: 900
+    }).addTo(map);
+
+    const mark = no => {
+      chips().forEach(c => c.classList.toggle('on', c.dataset.no === String(no)));
+    };
+    mark(withCoord[0].no);
+
+    let seg = 0, t = 0, last = 0, raf = 0;
+    const SEG_MS = 5200, DWELL_MS = 900;
+    let dwell = 0;
+    function frame(now){
+      raf = requestAnimationFrame(frame);
+      if(!state.playing || !state.visible){ last = now; return; }
+      const dt = Math.min(80, now - (last || now));
+      last = now;
+      if(dwell > 0){ dwell -= dt; return; }
+      t += dt / SEG_MS;
+      if(t >= 1){
+        t = 0; seg = (seg + 1) % (pts.length - 1);
+        dwell = DWELL_MS;
+        mark(withCoord[seg].no);
+      }
+      const from = pts[seg], to = pts[seg + 1];
+      walker.setLatLng([from[0] + (to[0] - from[0]) * t, from[1] + (to[1] - from[1]) * t]);
+    }
+    raf = requestAnimationFrame(frame);
+
+    const io = new IntersectionObserver(es => {
+      es.forEach(e => { state.visible = e.isIntersecting; last = 0; });
+    }, {threshold: 0.15});
+    io.observe(el);
+
+    ctl.addEventListener('click', () => {
+      state.playing = !state.playing;
+      ctl.textContent = state.playing ? '⏸' : '▶';
+      ctl.setAttribute('aria-label', state.playing ? '동선 애니메이션 일시정지' : '동선 애니메이션 재생');
+      last = 0;
+    });
+
+    ROUTE_MAPS.push({
+      stop: () => { cancelAnimationFrame(raf); io.disconnect(); map.remove(); }
+    });
+  }).catch(() => {
+    const tip = el.querySelector('.rmap-tip');
+    if(tip) tip.textContent = '지도를 불러오지 못했습니다. 위의 구글맵 버튼을 눌러 주세요.';
+    ctl.remove();
+  });
 }
 /* ---------------- 일정 필터 · 보기 모드 ---------------- */
 let currentRoute = 'A';
@@ -1362,7 +1583,8 @@ function briefDesc(d){
   const m = cut.match(/^[\s\S]{30,}?(?:다\.|요\.|니다\.|。|!|\?)/);
   return (m ? m[0] : cut).replace(/[\s,·:;]+$/, '') + '…';
 }
-function itemHTML(it){
+
+function itemHTML(it, m, no){
   const simple = (viewMode === 'simple');
   const team = teamOf(it);
   const badge = team === 'common' ? ''
@@ -1373,7 +1595,7 @@ function itemHTML(it){
             <div class="body">
               <div class="b-title">${it.h}${badge}${it.tag ? `<span class="tag ${it.tag==='확정'?'confirm':'book'}">${it.tag}</span>` : ''}</div>
               ${desc ? `<div class="b-desc">${desc}</div>` : ''}
-              ${it.ty === 'move' ? '' : tlinkHTML(it.h)}
+              ${tlinkHTML(m, no)}
               ${(!simple && it.pt) ? `<div class="pbox pt"><div class="pk">접수 포인트</div><div class="pv">${it.pt.map(x=>`<div>${x}</div>`).join('')}</div></div>` : ''}
               ${(!simple && it.mv) ? `<div class="pbox mv"><div class="pk">이동</div><div class="pv">${it.mv.join('<br>')}</div></div>` : ''}
               ${(!simple && it.tip) ? `<div class="pbox tip"><div class="pk">가이드 팁</div><div class="pv">${it.tip}</div></div>` : ''}
@@ -1388,12 +1610,24 @@ function renderDays(routeKey){
   document.body.classList.toggle('view-simple', viewMode === 'simple');
   [...document.querySelectorAll('#viewSeg button')].forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === viewMode)));
   const host = document.getElementById('days');
+  const mapData = [];
   const out = r.days
     .map((day, di) => ({day, no: di + 1}))
     .filter(x => activeDate === 'all' || x.day.d === activeDate)
     .map(({day, no}) => {
       const items = day.items.filter(it => activeTeam === 'all' || teamOf(it) === 'common' || teamOf(it) === activeTeam);
       if(!items.length) return '';
+      const stops = [], numByQ = {};
+      const rows = items.map(it => {
+        const m = (it.ty === 'move') ? null : tlMatch(it.h);
+        if(!m) return itemHTML(it, null, null);
+        if(!numByQ[m.q]){
+          numByQ[m.q] = stops.length + 1;
+          stops.push(Object.assign({}, m, {no: numByQ[m.q]}));
+        }
+        return itemHTML(it, m, numByQ[m.q]);
+      }).join('');
+      mapData.push(stops);
       return `<article class="day">
       <div class="day-head">
         <div class="day-badge">DAY<b>${no}</b></div>
@@ -1403,12 +1637,15 @@ function renderDays(routeKey){
           <span class="day-meta">${day.meta}</span>
         </div>
       </div>
-      <ol class="tl">${items.map(itemHTML).join('')}</ol>
+      ${routeStripHTML(stops)}
+      <ol class="tl">${rows}</ol>
     </article>`;
     })
     .filter(Boolean)
     .join('');
+  destroyRouteMaps();
   host.innerHTML = out || `<div class="day-empty">이 날짜·팀에 해당하는 일정이 없습니다.<br>날짜나 팀을 '전체'로 바꿔 보세요.</div>`;
+  initRouteMaps(host, mapData);
 }
 
 document.getElementById('routeBtns').addEventListener('click', e => {
