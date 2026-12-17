@@ -647,6 +647,14 @@
   .link-label{font-size:13px;font-weight:700;color:var(--ink);line-height:1.35;word-break:break-word;}
   .link-host{font-size:11.5px;color:var(--muted);line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
   .link-out{width:15px;height:15px;color:var(--faint);flex:0 0 auto;}
+  .link-kind{
+    flex:0 0 auto;display:inline-flex;align-items:center;padding:2px 6px;border-radius:6px;
+    font-size:10.5px;font-weight:800;letter-spacing:-0.01em;white-space:nowrap;
+  }
+  .link-kind.k-official{background:var(--primary-soft);color:var(--primary-700);}
+  .link-kind.k-reserve{background:#E9F0E6;color:#4D7A57;}
+  .link-kind.k-info{background:var(--sand-2);color:var(--muted);}
+  .link-kind.k-map{background:#EDF1F6;color:#4C637C;}
 
   .stamp-btn{
     display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:10px 12px;border-radius:14px;
@@ -1436,7 +1444,7 @@
     <div class="filter-block">
       <div class="field-label">가격대 <span class="field-optional">대표 요금 기준</span></div>
       <div class="seg-row seg-5" id="priceBandRow" role="group" aria-label="가격대"></div>
-      <p class="field-hint">찜질복 같은 필수 추가 요금이 있으면 총액으로 따져요.</p>
+      <p class="field-hint">카드에 보이는 대표 요금 기준이에요. 찜질복 같은 필수 추가 요금은 카드에 총액으로 함께 표시해요.</p>
     </div>
 
     <div class="filter-block">
@@ -2833,8 +2841,9 @@ const PHOTOS = {
   }
 
   function priceOf(f) {
-    if (typeof f.totalPrice === "number" && f.totalPrice > 0) return f.totalPrice;
-    return priceNumber(f);
+    var p = priceNumber(f);
+    if (p != null) return p;
+    return (typeof f.totalPrice === "number" && f.totalPrice > 0) ? f.totalPrice : null;
   }
   function inBand(p, band) {
     if (p == null) return false;
@@ -3034,7 +3043,7 @@ const PHOTOS = {
     el.resultCount.innerHTML = '<span class="rc-scope">' + esc(label) + '</span> <span class="rc-num">' + list.length + '곳</span>';
     var note;
     if (state.sort === "distance") note = base ? base.label + " 기준 가까운 순" : "기준 지역을 고르면 가까운 순으로 볼 수 있어요";
-    else if (state.sort === "price") note = "대표 요금(필수 추가 요금 포함) 낮은 순 · 가격 미확인은 뒤로";
+    else if (state.sort === "price") note = "대표 요금 낮은 순 · 가격 미확인은 뒤로";
     else note = base ? "가까운 순으로 먼저 보여 드려요 (" + base.label + " 기준)" : "가격 접근성·이용 정보·유형을 고르게 섞은 추천순";
     el.sortNote.textContent = note;
     Array.prototype.forEach.call(el.sortChips.querySelectorAll("[data-sort]"), function (b) {
@@ -3410,8 +3419,7 @@ const PHOTOS = {
   }
   function renderLeaflet(list) {
     try { renderLeafletInner(list); } catch (e) {
-      try { window.__mapErr = String((e && e.stack) || e); } catch (_) {}
-      useSvgFallback("지도를 표시하지 못해 간단 지도로 보여 드려요. (" + (e && e.message ? e.message : "error") + ")");
+      useSvgFallback("지도를 표시하지 못해 간단 지도로 보여 드려요.");
     }
   }
   function renderLeafletInner(list) {
@@ -3435,7 +3443,9 @@ const PHOTOS = {
     }).join("");
     leaflet.points = leafletPoints();
     drawLeafletMarkers();
-    if (leaflet.scope !== mapScope || !leaflet.fitted) {
+    var sig = mapScope + "|" + leaflet.points.map(function (f) { return f.id; }).join(",");
+    if (leaflet.scope !== mapScope || leaflet.sig !== sig || !leaflet.fitted) {
+      leaflet.sig = sig;
       leaflet.scope = mapScope;
       leaflet.fitted = true;
       var pts = leaflet.points;
@@ -3462,7 +3472,7 @@ const PHOTOS = {
   }
   function setViewMode(mode) {
     var next = mode === "map" ? "map" : "list";
-    if (next === "map" && viewMode !== "map") { mapScope = "all"; mapZoom = null; }
+    if (next === "map" && viewMode !== "map") { mapScope = "all"; mapZoom = null; leaflet.fitted = false; leaflet.sig = ""; }
     viewMode = next;
     Array.prototype.forEach.call(document.querySelectorAll(".vt-btn"), function (b) {
       b.setAttribute("aria-pressed", String(b.dataset.view === viewMode));
@@ -3548,7 +3558,7 @@ const PHOTOS = {
     var hours = hoursHints(f);
     var openCls = f.open24 === true ? "on" : (f.open24 === false ? "" : "muted");
     var hoursHtml = '<div class="kv"><span class="k">24시간 영업</span><span class="v ' + openCls + '">' +
-        esc(f.open24 === true ? "24시간 운영해요" : (f.open24 === false ? "24시간은 아니에요" : "미확인")) + '</span></div>';
+        esc(f.open24 === true ? "24시간 운영해요" : (f.open24 === false ? "24시간 운영은 아니에요" : "미확인")) + '</span></div>';
     if (hours.length) {
       hoursHtml += '<ul class="d-hours">' + hours.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join("") + '</ul>';
     } else if (f.open24 !== true) {
@@ -3579,10 +3589,12 @@ const PHOTOS = {
     var links = (f.links || []).map(function (l) {
       var host = "";
       try { host = new URL(l.url).hostname.replace(/^www\./, ""); } catch (e) { host = l.url; }
+      var kind = linkKind(l);
       return '<a class="link-row" href="' + esc(l.url) + '" target="_blank" rel="noopener noreferrer">' +
-        '<span class="link-ic" aria-hidden="true">' + icon("i-link") + '</span>' +
+        '<span class="link-ic" aria-hidden="true">' + icon(kind === "예약" ? "i-target" : (kind === "지도" ? "i-pin" : (kind === "후기·정보" ? "i-info" : "i-link"))) + '</span>' +
         '<span class="link-txt"><span class="link-label">' + esc(l.label || host) + '</span><span class="link-host">' + esc(host) + '</span></span>' +
-        icon("i-external", "link-out") + '</a>';
+        '<span class="link-kind k-' + esc(kind === "후기·정보" ? "info" : (kind === "공식" ? "official" : (kind === "예약" ? "reserve" : "map"))) + '">' + esc(kind) + '</span>' +
+        '</a>';
     }).join("");
     var srcHtml = (metaRows ? '<dl class="meta-list">' + metaRows + '</dl>' : '') +
       (links ? '<div class="links-wrap">' + links + '</div>' : '') +
@@ -3612,11 +3624,28 @@ const PHOTOS = {
       dSec("정보가 달라졌나요?", reportHtml) +
       dSec("콩 도장 · 콩점 기록", recordHtml);
   }
+  const REVIEW_HOST = /(^|\.)(blog\.naver\.com|blog\.kakao\.com|tistory\.com|threads\.com|instagram\.com|cafe\.daum\.net|brunch\.co\.kr|post\.naver\.com|note\.com|digitaldaily\.kr|peacer\.co\.kr)$/;
+  const INFO_HOST = /(^|\.)(scola\.kr|luwei\.kr|bonbleseoul\.com|hantang\.kr|saunacore\.kr|seoulknows\.com|tendae\.kr|cardandkey\.com|makka\.co\.kr|korearank\.com|dongnejido\.com|diningcode\.com|story-v\.com|haniseoul\.com|busan\.net|busantripnote\.com|herehotple\.com|poston\.app|seouldo\.com|seoulpin\.com|hanokdays\.com|koreafieldguide\.com|luuumu\.com|localai\.co\.kr|trvlogue\.com|telltrip\.com|exa\.ai|koreacharts\.com)$/;
+  const RESERVE_RE = /(예약|booking|reserve|feverup|tendae|ticket)/i;
+  const MAP_RE = /(map\.naver|map\.kakao|maps\.app\.goo|google\.[a-z.]+\/maps)/i;
+
+  function linkKind(link) {
+    var url = String((link && link.url) || ""), label = String((link && link.label) || "");
+    var host = "";
+    try { host = new URL(url).hostname.toLowerCase(); } catch (e) { host = ""; }
+    if (MAP_RE.test(host + url)) return "지도";
+    if (RESERVE_RE.test(label) || RESERVE_RE.test(url)) return "예약";
+    if (REVIEW_HOST.test(host) || INFO_HOST.test(host)) return "후기·정보";
+    return "공식";
+  }
+  function kindLabel(kind) {
+    if (kind === "예약") return "예약하기";
+    if (kind === "지도") return "지도에서 보기";
+    if (kind === "후기·정보") return "후기·정보 보기";
+    return "공식 홈페이지";
+  }
   function primaryLabel(link) {
-    var s = String((link && link.label) || "");
-    if (s.indexOf("예약") !== -1) return "예약하기";
-    if (s.indexOf("공식") !== -1) return "공식 홈페이지";
-    return "공식 안내 보기";
+    return kindLabel(linkKind(link));
   }
   function openSheet(id) {
     var f = byId.get(id);
