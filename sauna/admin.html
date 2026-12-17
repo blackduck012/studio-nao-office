@@ -51,6 +51,7 @@
   }
   .gbtn svg{width:18px;height:18px;}
   .gbtn[disabled]{opacity:.6;}
+  .reflink{display:block;width:100%;margin-top:10px;font-size:12px;font-weight:700;color:var(--primary-700);text-decoration:underline;text-underline-offset:3px;}
   .tabs{display:flex;gap:6px;padding:12px 18px 0;overflow-x:auto;scrollbar-width:none;}
   .tabs::-webkit-scrollbar{display:none;}
   .tab{
@@ -149,6 +150,7 @@
       <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.8-6.8C35.6 2.3 30.2 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.2 17.7 9.5 24 9.5Z"/><path fill="#4285F4" d="M46.1 24.6c0-1.6-.1-2.8-.4-4.1H24v8.2h12.5c-.3 2-1.7 5-4.7 7l7.7 6c4.5-4.2 6.6-10.3 6.6-17.1Z"/><path fill="#FBBC05" d="M10.5 28.5a14.5 14.5 0 0 1 0-9.2l-7.9-6.1a24 24 0 0 0 0 21.4l7.9-6.1Z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.5-5.8l-7.7-6c-2.1 1.4-4.8 2.4-7.8 2.4-6.3 0-11.6-3.7-13.5-9.1l-7.9 6.1C6.5 42.6 14.6 48 24 48Z"/></svg>
       Google로 로그인
     </button>
+    <button class="reflink" id="signInRedirect" type="button">로그인 창이 계속 닫히면 이 창에서 로그인하기</button>
     <p class="err" id="gateErr" hidden></p>
     <p class="note">관리자 전용 화면이에요. 로그인하지 않은 사람은 제보·이력·승인된 수정본을 읽을 수도 없어요(Firebase 보안 규칙으로 막혀 있어요).</p>
   </section>
@@ -194,7 +196,6 @@ import {
   getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect,
   onAuthStateChanged, signOut
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-
 /* ── 연결 정보 ─────────────────────────────────────────── */
 const FB = {
   apiKey: "AIzaSyBundb1Tm5xapuWpjoWytuRS6RoLOdRqBs",
@@ -934,6 +935,16 @@ async function saveEdit() {
 
 /* ── 이벤트 ────────────────────────────────────────────── */
 $("signIn").addEventListener("click", doSignIn);
+$("signInRedirect").addEventListener("click", async function () {
+  gateErr("");
+  try {
+    const provider = new GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: "select_account" });
+    await signInWithRedirect(auth, provider);
+  } catch (e) {
+    gateErr((e && (e.message || e.code)) || "로그인하지 못했어요");
+  }
+});
 $("signOut").addEventListener("click", function () {
   signOut(auth).then(function () { toast("로그아웃했어요"); });
 });
