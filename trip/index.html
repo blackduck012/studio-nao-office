@@ -485,6 +485,26 @@
     <div class="route-head"><span class="label">Checklist</span><span class="label" id="ckCaption">0 / 0</span></div>
     <div class="progress"><i id="ckBar"></i></div>
     <div id="checklists"></div>
+
+    <div class="guide-block" id="guide-icoca-esim">
+      <div class="gk">Getting Around · 준비</div>
+      <h3>교통카드 &amp; eSIM 준비 안내</h3>
+      <p class="opt-d" style="margin-top:6px">출발 전에 미리 챙겨 두면 현지에서 줄 서는 시간을 줄여 줍니다. 가족 공유용이라 기기·이용자 이름은 적지 않았습니다.</p>
+      <div class="opt">
+        <div class="opt-row">
+          <div class="opt-h"><span class="opt-n">1. 교통카드 — ICOCA</span><span class="opt-p">아이폰 · 갤럭시</span></div>
+          <div class="opt-d"><b>아이폰</b> — <b>Apple 지갑(Wallet) → + → 교통카드 → 일본 → ICOCA</b>에서 바로 추가하고 <b>Apple Pay로 미리 충전</b>해 두세요. 개찰구·버스 단말기에 <b>화면을 켜지 않고 터치</b>만 하면 됩니다.</div>
+          <div class="opt-d"><b>갤럭시(한국 정발)</b> — 모바일 ICOCA·Suica가 지원되지 않습니다. <b>간사이공항 JR 매표소·자동발매기에서 실물 ICOCA</b> 구매를 추천합니다. <b>보증금 500엔 + 충전금은 현금</b>, 교토 버스·지하철·JR·편의점에서 모두 쓸 수 있고 <b>출국 시 환불</b>도 가능합니다.</div>
+        </div>
+        <div class="opt-row">
+          <div class="opt-h"><span class="opt-n">2. eSIM / 데이터 — 로컬망 추천</span><span class="opt-p">일본 직망</span></div>
+          <div class="opt-d"><b>로컬망(일본 직망: 소프트뱅크 · KDDI)</b> 상품을 추천합니다 — 예: <b>도시락eSIM 로컬 5G 소프트뱅크</b>, <b>유심사 로컬망</b>. 경유망보다 지하철·시내에서 끊김이 적습니다. <b>매일 2GB 이상 또는 무제한</b>을 권장합니다.</div>
+          <div class="opt-d"><b>갤럭시 기종 확인</b> — 한국 정발 갤럭시는 <b>S23(플립·폴드4) 이후 기종</b>부터 eSIM을 지원합니다. 그 이전 기종은 <b>실물 유심</b>이나 <b>통신사 로밍</b>을 이용하세요.</div>
+        </div>
+      </div>
+      <p class="src">참고: Apple 지갑 교통카드(ICOCA) 안내 · JR西日本 ICOCA · eSIM 지원 기종은 구매 전에 각 eSIM 판매처·기기 설정에서 최종 확인을 권합니다.</p>
+    </div>
+
     <footer>체크 상태는 이 기기에만 저장됩니다 (localStorage). 가족과 링크를 공유해도 서로의 체크는 섞이지 않습니다.</footer>
   </section>
 
@@ -1215,10 +1235,11 @@ const CHECK = [
     ["여권 4인 지참 (1/16 야마자키 · 1/17 아사히 양조장 필수)", "입장 시 여권 확인 · 면세 쇼핑에도 필요", false],
     ["엔화 현금", "마츠스시·히로코 등 현금만 받는 곳", false],
     ["카덴쇼 입욕세 현장 결제용 엔화 현금 준비", "카덴쇼 체크인 시 현장 결제 — 소액권 준비", false],
-    ["eSIM 또는 로밍", "지도·QR 정리권 사용", false],
+    ["eSIM 또는 로밍", "등록 전 로컬망(일본 직망) 상품인지 확인 · 갤럭시는 S23(플립·폴드4) 이후만 eSIM 지원", false],
     ["편한 신발 · 얇은 목도리", "1월 교토 아침 0~5도", false],
     ["보조배터리 · 충전기", "기내 반입 규정 확인", false],
-    ["상비약", "개인 복용약 포함", false]
+    ["상비약", "개인 복용약 포함", false],
+    ["교통카드 준비 (ICOCA)", "아이폰: Apple 지갑에 ICOCA 추가·Apple Pay 충전 / 갤럭시: 간사이공항 JR 매표소·자동발매기에서 실물 ICOCA(보증금 500엔+현금 충전)", false, "ck-icoca"]
   ]}
 ];
 function renderCheck(){
