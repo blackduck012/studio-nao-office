@@ -12,12 +12,14 @@
 </head>
 <body>
 <div class="wrap">
-  <iframe id="pv" src="./sauna/index.html?v=redesign3" width="390" height="844" title="찜콩 390 미리보기"></iframe>
+  <iframe id="pv" src="./sauna/index.html" width="390" height="844" title="찜콩 390 미리보기"></iframe>
 </div>
 <script>
   // 사용: preview-390.html#scroll=520 (탭/스크롤 상태를 URL로 맞출 때)
   (function () {
-    var y = 0;
+    var vq = new URLSearchParams(location.search).get("v");
+  if (vq) document.getElementById("pv").src = "./sauna/index.html?v=" + encodeURIComponent(vq);
+  var y = 0;
     var m = /scroll=(\d+)/.exec(location.hash || "");
     if (m) y = Number(m[1]);
     if (!y) return;
