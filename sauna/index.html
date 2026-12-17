@@ -1889,7 +1889,6 @@ const PHOTOS = {
   const RATE_PATH = "/office/sauna/ratings"; // 이 프로젝트에서 읽기·쓰기가 열린 경로
   const RATE_URL = RATE_DB + RATE_PATH + ".json";
   const DEVICE_KEY = "jjimkong-device-v1";
-  const PENDING_KEY = "jjimkong-rate-pending-v1";
   const RATE_FILTERS = [
     { k: "all", label: "전체" },
     { k: "min4", label: "4콩 이상" },
@@ -1900,7 +1899,7 @@ const PHOTOS = {
   let remoteRatings = {};      // { [placeId]: { [deviceId]: { v, ts } } }
   let remoteState = "loading"; // loading | live | error
   let rateES = null, ratePoll = null, rateFails = 0, rateWatchdog = null, rateLoaded = false;
-  let pendingRates = loadPendingRates();
+  let pendingRates = {};       // 이번 화면에서 서버에 못 보낸 내 콩점 (다시 연결되면 재시도)
 
   function deviceId() {
     try {
@@ -1913,25 +1912,9 @@ const PHOTOS = {
   }
   const DEVICE_ID = deviceId();
 
-  function loadPendingRates() {
-    try {
-      var obj = JSON.parse(localStorage.getItem(PENDING_KEY) || "{}");
-      if (!obj || typeof obj !== "object" || Array.isArray(obj)) return {};
-      var out = {};
-      Object.keys(obj).forEach(function (k) {
-        var id = Number(k), v = Number(obj[k]);
-        if (byId.has(id) && v >= 1 && v <= 5) out[id] = Math.round(v);
-      });
-      return out;
-    } catch (e) { return {}; }
-  }
-  function savePendingRates() {
-    try { localStorage.setItem(PENDING_KEY, JSON.stringify(pendingRates)); } catch (e) {}
-  }
   function markPending(id, value) {
     if (value >= 1 && value <= 5) pendingRates[id] = Math.round(value);
     else delete pendingRates[id];
-    savePendingRates();
   }
 
   /* 서버에서 읽은 값을 1~5콩만 남기고 정리한다. */
