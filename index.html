@@ -76,6 +76,38 @@
   }
   .hero-head{display:flex;align-items:center;gap:13px;min-width:0}
   .hero-act{display:none}
+  /* 일시중지 / 다시시작 제어 */
+  .hero-ctl{position:absolute;top:22px;right:22px;display:flex;align-items:center;gap:8px;flex:none;z-index:2}
+  .oc-badge{
+    display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;
+    background:rgba(62,160,107,.11);border:1px solid rgba(62,160,107,.22);color:#2F7E5B;
+    font-size:11.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;
+  }
+  .oc-badge .oc-dot{width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+  .hero-ctl.is-paused .oc-badge{background:rgba(192,73,43,.11);border-color:rgba(192,73,43,.24);color:#B5401F}
+  .oc-btn{
+    display:inline-flex;align-items:center;gap:4px;height:34px;padding:0 13px;border-radius:999px;
+    border:1px solid rgba(36,31,28,.12);background:rgba(255,255,255,.9);color:var(--charcoal);
+    font-family:inherit;font-size:11.5px;font-weight:800;letter-spacing:-.01em;cursor:pointer;white-space:nowrap;
+    transition:transform .14s ease,background .14s ease,opacity .14s ease;box-shadow:0 2px 8px rgba(122,86,51,.06);
+  }
+  .oc-btn .oc-s{display:none}
+  .oc-btn:active:not(:disabled){transform:translateY(1px)}
+  .oc-btn:disabled{opacity:.38;cursor:default;box-shadow:none}
+  .oc-btn.oc-pause:not(:disabled){border-color:rgba(200,90,14,.28);background:rgba(251,227,207,.55);color:#A8511A}
+  .oc-btn.oc-pause:not(:disabled):hover{background:rgba(251,227,207,.92)}
+  .oc-btn.oc-resume:not(:disabled){border-color:rgba(62,160,107,.3);background:rgba(62,160,107,.12);color:#2F6E50}
+  .oc-btn.oc-resume:not(:disabled):hover{background:rgba(62,160,107,.2)}
+  .oc-btn:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+  .pause-banner{
+    display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:16px;
+    background:linear-gradient(180deg,#FFF4E7,#FFEAD6);border:1px solid rgba(200,90,14,.26);
+    color:#8A3E0B;box-shadow:0 6px 18px rgba(200,90,14,.08);
+  }
+  .pause-banner[hidden]{display:none}
+  .pause-banner .pb-ic{font-size:16px;line-height:1;flex:none}
+  .pause-banner b{display:block;font-size:13px;font-weight:850;letter-spacing:-.015em;color:#7A3307}
+  .pause-banner .pb-sub{display:block;margin-top:2px;font-size:11.5px;font-weight:600;color:#9A5424}
   .mark{
     width:46px;height:46px;flex:none;border-radius:15px;
     background:linear-gradient(155deg,#F28C41,var(--orange) 55%,var(--orange-deep));
@@ -106,6 +138,7 @@
     width:8px;height:8px;border-radius:50%;background:#3EA06B;flex:none;
     box-shadow:0 0 0 3px rgba(62,160,107,.16);animation:pulse 2.4s ease-in-out infinite;
   }
+  .duty.paused .led{background:#C0492B;box-shadow:0 0 0 3px rgba(192,73,43,.16);animation:none}
   @keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
 
   /* ── board ────────────────────────────── */
@@ -590,9 +623,20 @@
       box-shadow:none;background:linear-gradient(180deg,#FFFCF7,#FFF9F2);
     }
     .hero-head{flex:1 1 auto;gap:9px;overflow:hidden}
+    .hero-head>div:last-child{min-width:0;overflow:hidden}
+    .hero-head .wordmark{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .mark{width:29px;height:29px;border-radius:9px;font-size:16px;box-shadow:0 4px 10px rgba(233,113,28,.22)}
     .wordmark{font-size:16.5px}
     .kicker,.tagline,.duty{display:none}
+    .hero-ctl{position:static;gap:4px}
+    .oc-badge{display:none}
+    .oc-btn{height:30px;padding:0 8px;font-size:10.5px;gap:2px}
+    .oc-btn .oc-l{display:none}
+    .oc-btn .oc-s{display:inline}
+    .pause-banner{flex:none;border-radius:0;border-left:0;border-right:0;padding:8px 12px;gap:8px;box-shadow:none}
+    .pause-banner .pb-ic{font-size:13px}
+    .pause-banner b{font-size:11.5px}
+    .pause-banner .pb-sub{font-size:10px;margin-top:1px}
     .hero-act{
       flex:none;display:inline-flex;align-items:center;gap:3px;
       height:32px;padding:0 11px 0 9px;border-radius:999px;
@@ -729,12 +773,25 @@
         <div class="kicker">1인 AI 오피스 · One Person AI Office</div>
       </div>
     </div>
+    <div class="hero-ctl" id="officeCtl" role="group" aria-label="AI 오피스 일시중지 제어">
+      <span class="oc-badge" id="ocBadge"><span class="oc-dot" aria-hidden="true"></span><span id="ocBadgeTx">확인 중…</span></span>
+      <button class="oc-btn oc-pause" id="btnPause" type="button" aria-label="AI 오피스 일시중지" disabled>⏸ <span class="oc-l">일시중지</span><span class="oc-s">중지</span></button>
+      <button class="oc-btn oc-resume" id="btnResume" type="button" aria-label="AI 오피스 다시시작" disabled>▶ <span class="oc-l">다시시작</span><span class="oc-s">시작</span></button>
+    </div>
     <button class="hero-act" id="openPromptTop" type="button" aria-label="AI 연동 프롬프트 열기">
       <span class="ha-plus" aria-hidden="true">＋</span><span class="ha-tx">프롬프트</span>
     </button>
     <p class="tagline"><b>이나현 대표</b>의 1인 AI 오피스 · <b>또리(피클)·뮤즈·클로드</b>가 함께 일하고 있어요</p>
-    <div class="duty"><span class="led"></span>근무 중 · 대표 이나현 + AI 비서 3명</div>
+    <div class="duty"><span class="led"></span><span id="dutyTx">근무 중 · 대표 이나현 + AI 비서 3명</span></div>
   </header>
+
+  <div class="pause-banner" id="pauseBanner" role="status" aria-live="polite" hidden>
+    <span class="pb-ic" aria-hidden="true">⏸</span>
+    <div>
+      <b>일시중지됨 (AI 감시·응답 중단 중)</b>
+      <span class="pb-sub">또리 5분 자동 감시가 멈춰 있어요. 다시시작을 누르면 바로 재개돼요.</span>
+    </div>
+  </div>
 
   <section class="board card" aria-labelledby="boardTitle">
     <div class="board-head">
@@ -1073,6 +1130,7 @@
     lounge: {},          // office/messages
     rooms: {},           // office/rooms
     files: {},           // office/files
+    control: { paused:false, updatedAt:null, updatedBy:null, loaded:false, saving:false },  // office/office_control
     view: "lounge",
     pending: [],
     attachments: [],     // 보내기 전 첨부 목록
@@ -1108,6 +1166,51 @@
 
   /* ── 상태 보드 ──────────────────────────────────────────── */
   const STATE_LABEL = { working:"일하는 중", done:"완료", wait:"대기" };
+
+  /* ── 일시중지 제어 (office/office_control) ─────────────── */
+  function renderControl(){
+    const c = state.control || {};
+    const loaded = !!c.loaded;
+    const paused = loaded && c.paused === true;
+    const ctl = $("officeCtl");
+    if(!ctl) return;
+    ctl.classList.toggle("is-paused", paused);
+    $("ocBadgeTx").textContent = !loaded ? "확인 중…" : (paused ? "일시중지됨" : "운영 중");
+    $("btnPause").disabled = !loaded || paused || !!c.saving;
+    $("btnResume").disabled = !loaded || !paused || !!c.saving;
+    $("pauseBanner").hidden = !paused;
+    const duty = document.querySelector(".duty");
+    if(duty) duty.classList.toggle("paused", paused);
+    const dutyTx = $("dutyTx");
+    if(dutyTx) dutyTx.textContent = paused ? "일시중지됨 · AI 감시·응답 중단 중" : "근무 중 · 대표 이나현 + AI 비서 3명";
+    document.title = (paused ? "⏸ 일시중지 — " : "") + "STUDIO NAO. 1인 AI 오피스";
+  }
+
+  async function setOfficePaused(paused){
+    const c = state.control;
+    if(!c || c.saving || !c.loaded) return;
+    if((c.paused === true) === paused) return;
+    c.saving = true;
+    renderControl();
+    const body = { paused: !!paused, updatedAt: new Date().toISOString(), updatedBy: "ceo" };
+    try{
+      const r = await fetch(OFFICE + "/office_control.json", {
+        method:"PUT",
+        headers:{"Content-Type":"application/json"},
+        body: JSON.stringify(body)
+      });
+      if(!r.ok) throw new Error("HTTP " + r.status);
+      c.paused = !!paused;
+      c.updatedAt = body.updatedAt;
+      c.updatedBy = body.updatedBy;
+      toast(paused ? "⏸ 일시중지했어요 · 5분 자동 감시를 멈춥니다" : "▶ 다시시작했어요 · 5분 자동 감시 재개");
+    }catch(err){
+      toast("일시중지 상태를 바꾸지 못했어요 · 연결을 확인해 주세요");
+    }finally{
+      c.saving = false;
+      renderControl();
+    }
+  }
 
   function renderBoard(){
     const st = state.status || {};
@@ -2207,6 +2310,7 @@ curl '${OFFICE}/rooms/finance/messages.json'
     raf = requestAnimationFrame(() => {
       raf = null;
       renderBoard();
+      renderControl();
       if(state.view === "floor") renderFloor();
       else if(state.view === "files") renderFiles();
       else renderThread();
@@ -2243,6 +2347,8 @@ curl '${OFFICE}/rooms/finance/messages.json'
     });
     $("openPrompt").addEventListener("click", openDrawer);
     $("openPromptTop").addEventListener("click", openDrawer);
+    $("btnPause").addEventListener("click", () => setOfficePaused(true));
+    $("btnResume").addEventListener("click", () => setOfficePaused(false));
     /* 모바일: AI 3인 칩을 누르면 상세(업무·KPI) 펌침 */
     $("pills").addEventListener("click", () => {
       if(!isMobile()) return;
@@ -2274,8 +2380,16 @@ curl '${OFFICE}/rooms/finance/messages.json'
 
     selectView("lounge", false);
     renderBoard();
+    renderControl();
     renderFloor();
 
+    stream("control", "office_control", (d) => {
+      const c = (d && typeof d === "object") ? d : {};
+      state.control.paused = c.paused === true;
+      state.control.updatedAt = c.updatedAt || null;
+      state.control.updatedBy = c.updatedBy || null;
+      state.control.loaded = true;
+    });
     stream("status", "status", (d) => { state.status = (d && typeof d === "object") ? d : {}; });
     stream("lounge", "messages", (d) => { state.lounge = (d && typeof d === "object") ? d : {}; });
     stream("rooms", "rooms", (d) => { state.rooms = (d && typeof d === "object") ? d : {}; });
