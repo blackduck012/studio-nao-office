@@ -19,6 +19,7 @@
   var ym = /y=(\d+)/.exec(q); var y = ym ? Number(ym[1]) : 0;
   var rm = /route=(\w+)/.exec(q); var route = rm ? rm[1] : "A";
   var fr = document.getElementById("pv");
+  var cb = (/cb=([^&]+)/.exec(q) || [])[1] || String(Date.now());
   fr.addEventListener("load", function(){
     try{
       var d = fr.contentDocument;
@@ -30,6 +31,7 @@
       setTimeout(function(){ fr.contentWindow.scrollTo(0, y); }, 60);
     }catch(e){}
   });
+  fr.src = "./index.html?cb=" + cb;
 })();
 </script>
 </body>
