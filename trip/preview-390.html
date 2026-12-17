@@ -22,6 +22,9 @@
   fr.addEventListener("load", function(){
     try{
       var d = fr.contentDocument;
+      var st = d.createElement('style');
+      st.textContent = 'html{scrollbar-width:none}::-webkit-scrollbar{display:none}';
+      d.head.appendChild(st);
       var rb = d.querySelector('#routeBtns button[data-route="' + route + '"]'); if(rb) rb.click();
       var b = d.querySelector('nav.tabs button[data-panel="' + view + '"]'); if(b) b.click();
       setTimeout(function(){ fr.contentWindow.scrollTo(0, y); }, 60);
