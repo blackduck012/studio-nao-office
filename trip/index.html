@@ -1561,13 +1561,22 @@ let viewMode = 'simple';
   let v = null;
   try{
     if(typeof location !== 'undefined' && location.search){
-      const q = new URLSearchParams(location.search).get('view');
+      const qs = new URLSearchParams(location.search);
+      const q = qs.get('view');
       if(q === 'full' || q === 'simple') v = q;
+      const d = qs.get('date');
+      if(d === 'all' || /^1\/(15|16|17|18)$/.test(d || '')) activeDate = d;
+      const t = qs.get('team');
+      if(t === 'all' || t === 'chiikawa' || t === 'castle') activeTeam = t;
     }
     if(!v) v = localStorage.getItem('trip-view');
   }catch(e){}
   viewMode = (v === 'full') ? 'full' : 'simple';
 })();
+function syncChips(){
+  [...document.querySelectorAll('#dateChips .chip')].forEach(c => c.setAttribute('aria-pressed', String(c.dataset.date === activeDate)));
+  [...document.querySelectorAll('#teamChips .chip')].forEach(c => c.setAttribute('aria-pressed', String(c.dataset.team === activeTeam)));
+}
 const TEAM_NAME = {chiikawa:'🍜 치이카와', castle:'🏯 오사카성'};
 function teamOf(it){
   const h = it.h || '';
@@ -1827,6 +1836,7 @@ function updateProgress(){
 }
 
 /* ---------------- init ---------------- */
+syncChips();
 renderDays('A');
 renderPlaces();
 renderCheck();
