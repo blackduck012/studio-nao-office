@@ -252,6 +252,89 @@
   }
   .mapbtn::after{content:"↗";font-size:11px;color:var(--ink-3)}
 
+  /* ---------- 구글 리뷰 · 사진 ---------- */
+  .p-hero{
+    position:relative;margin:-18px -17px 14px;border-bottom:1px solid var(--line-soft);
+    border-radius:2px 2px 0 0;overflow:hidden;background:var(--washi-2);
+  }
+  .p-hero img{display:block;width:100%;height:150px;object-fit:cover}
+  .p-hero .g-badge{
+    position:absolute;left:12px;bottom:11px;display:inline-flex;align-items:baseline;gap:4px;
+    background:rgba(31,36,45,.82);color:#FBF8F2;font-size:11.5px;font-weight:600;
+    padding:4px 9px 5px;border-radius:2px;letter-spacing:.02em;font-variant-numeric:tabular-nums;
+    -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+  }
+  .p-hero .g-badge .st{font-size:10px;color:var(--gold)}
+  .p-hero .g-badge .cnt{font-weight:400;font-size:10px;color:rgba(251,248,242,.72)}
+  .g-line{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;margin-top:10px;font-size:12px;color:var(--ink-2)}
+  .g-line .g-mark{
+    font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);
+    border:1px solid var(--line);border-radius:2px;padding:1px 5px;line-height:1.5;
+  }
+  .g-line .g-stars{color:var(--gold);letter-spacing:.06em;font-size:11.5px}
+  .g-line b{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+  .g-line .g-cnt{color:var(--ink-3);font-size:11px}
+  .g-sum{margin:7px 0 0;font-size:13px;line-height:1.7;color:var(--ink-2)}
+  .p-src{margin-top:6px;font-size:10.5px;color:var(--ink-3);line-height:1.5}
+  .p-src a{color:var(--ink-3);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:2px}
+  .p-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .p-actions .mapbtn{margin-top:12px}
+  .p-actions .gmrev{margin-top:12px;font-size:12px;color:var(--ink-3);text-decoration:none;letter-spacing:.02em}
+  .p-actions .gmrev:hover{color:var(--ink)}
+
+  /* 타임라인 장소 칩 */
+  .tlink{
+    display:flex;align-items:center;gap:8px;margin-top:8px;padding:5px 8px 5px 5px;
+    border:1px solid var(--line-soft);border-radius:3px;background:#FFFCF6;
+    font-size:11.5px;line-height:1.4;color:var(--ink-2);text-decoration:none;max-width:100%;
+  }
+  .tlink img{width:34px;height:34px;flex:0 0 34px;object-fit:cover;border-radius:2px;background:var(--washi-2)}
+  .tlink .tl-t{min-width:0;display:flex;flex-direction:column;gap:2px}
+  .tlink .tl-n{font-size:11.5px;color:var(--ink);font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .tlink .tl-m{font-size:10.5px;color:var(--ink-3);letter-spacing:.02em}
+  .tlink .tl-m .st{color:var(--gold)}
+  .tlink .tl-go{margin-left:auto;flex:0 0 auto;font-size:10.5px;color:var(--ink-3);letter-spacing:.02em;padding-left:4px}
+
+  /* ---------- 여행 컨트롤 바 (날짜 · 팀 · 보기 모드) ---------- */
+  .tripbar{
+    margin:12px 0 16px;padding:10px 0 8px;border-top:1px solid var(--line-soft);
+    border-bottom:1px solid var(--line-soft);display:grid;gap:8px;
+  }
+  .viewseg{
+    display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--ink);
+    border-radius:3px;overflow:hidden;background:var(--card);
+  }
+  .viewseg button{
+    background:transparent;border:0;padding:9px 6px 10px;font-family:inherit;
+    font-size:12.5px;font-weight:600;color:var(--ink-2);cursor:pointer;
+    letter-spacing:-0.01em;line-height:1.25;
+  }
+  .viewseg button span{
+    display:block;font-size:9.5px;font-weight:400;letter-spacing:.1em;
+    color:var(--ink-3);margin-top:2px;
+  }
+  .viewseg button + button{border-left:1px solid var(--ink)}
+  .viewseg button[aria-pressed="true"]{background:var(--ink);color:#FBF8F2}
+  .viewseg button[aria-pressed="true"] span{color:rgba(251,248,242,.7)}
+  .fbar{display:flex;align-items:center;gap:9px;min-width:0}
+  .fbar .lb{flex:0 0 auto;font-size:9.5px;letter-spacing:.14em;color:var(--ink-3)}
+  .tripbar .chip-row{
+    flex:1;min-width:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;
+  }
+  .tripbar .chip-row::-webkit-scrollbar{display:none}
+  .day-empty{
+    padding:26px 16px;border:1px dashed var(--line);border-radius:3px;
+    text-align:center;font-size:13px;color:var(--ink-3);background:var(--card);line-height:1.7;
+  }
+  .tbadge{
+    display:inline-block;font-size:9.5px;letter-spacing:.04em;padding:1px 5px 2px;
+    border-radius:2px;border:1px solid var(--line);margin-left:6px;vertical-align:1px;
+    white-space:nowrap;line-height:1.4;
+  }
+  .tbadge.c{color:#8A6122;border-color:#E4D3B6;background:rgba(201,154,73,.1)}
+  .tbadge.k{color:#8E4433;border-color:#E0C9C4;background:rgba(198,75,56,.06)}
+  body.view-simple .p-src{display:none}
+
   /* ---------- checklist ---------- */
   .ck-group{margin-top:30px}
   .ck-group h3{font-family:"Noto Serif KR",serif;font-size:15px;font-weight:600;margin:0 0 4px;letter-spacing:-0.01em}
@@ -442,6 +525,31 @@
       <button data-route="C" aria-pressed="false"><span class="r-letter">C</span><span class="r-name">미식 · 탐방<br>텐마 · 아베노</span></button>
     </div>
     <p class="route-note" id="routeNote"></p>
+
+    <div class="tripbar">
+      <div class="viewseg" id="viewSeg" role="group" aria-label="보기 모드">
+        <button data-view="simple" aria-pressed="true">👥 동행자용<span>간략히 보기</span></button>
+        <button data-view="full" aria-pressed="false">📋 내꺼용<span>자세히 보기</span></button>
+      </div>
+      <div class="fbar">
+        <span class="lb">날짜</span>
+        <div class="chip-row" id="dateChips">
+          <button class="chip" data-date="all" aria-pressed="true">전체</button>
+          <button class="chip" data-date="1/15" aria-pressed="false">1/15 금</button>
+          <button class="chip" data-date="1/16" aria-pressed="false">1/16 토</button>
+          <button class="chip" data-date="1/17" aria-pressed="false">1/17 일</button>
+          <button class="chip" data-date="1/18" aria-pressed="false">1/18 월</button>
+        </div>
+      </div>
+      <div class="fbar">
+        <span class="lb">팀</span>
+        <div class="chip-row" id="teamChips">
+          <button class="chip" data-team="all" aria-pressed="true">전체</button>
+          <button class="chip" data-team="chiikawa" aria-pressed="false">🍜 치이카와 팀</button>
+          <button class="chip" data-team="castle" aria-pressed="false">🏯 오사카성 팀</button>
+        </div>
+      </div>
+    </div>
     <div id="days"></div>
     <footer>
       <div class="f-t">모든 루트에 공통인 확정 일정</div>
@@ -474,6 +582,7 @@
         <button class="chip" data-area="난바·도톤보리" aria-pressed="false">난바·도톤보리</button>
         <button class="chip" data-area="텐노지·아베노" aria-pressed="false">텐노지·아베노</button>
         <button class="chip" data-area="기타" aria-pressed="false">기타</button>
+        <button class="chip" data-area="근교·고베" aria-pressed="false">근교·고베</button>
       </div>
       <p class="count" id="filterHint">요일을 누르면 그날 문을 여는 곳만 남습니다.</p>
     </div>
@@ -701,6 +810,7 @@
   </section>
 </main>
 
+<script src="places-data.js"></script>
 <script>
 /* ---------------------------------------------------------------
    장소 데이터 — 2026-12-17 검증 (Google Maps 영업시간 / 공식 사이트)
@@ -901,7 +1011,80 @@ const PLACES = [
 
   {n:"산포멘 타니마치", k:"츠케멘", area:"기타", ka:"다니마치 4초메", q:"三豊麺 谷町",
    hours:"11:00–23:00", closed:"표기 없음", days:{fri:true,sat:true,sun:true,mon:true},
-   tip:"GUTS 가는 길에 시간이 남으면."}
+   tip:"GUTS 가는 길에 시간이 남으면."},
+
+  /* ---------- 일정 속 쇼핑 · 스팟 · 숙소 ---------- */
+  {n:"かつくら 京都ポルタ", k:"돈카츠", area:"교토", ka:"교토역 포르타 11F", q:"かつくら 京都ポルタ",
+   hours:"11:00–22:00", closed:"포르타 휴관일",
+   dist:"교토역 직결 포르타 11층 · 도보 3분 · 카덴쇼에서 택시 7분",
+   days:{fri:true,sat:true,sun:true,mon:true},
+   tip:"<b>1/15 첫 끼니(루트 A).</b> 4인 무난, 예약 없이. 14:50까지 마치고 바로 청수사로 출발합니다."},
+
+  {n:"さち福や JO-TERRACE OSAKA", k:"일본 가정식", area:"기타", ka:"JO-TERRACE 1F", q:"さち福や JO-TERRACE OSAKA",
+   hours:"11:00–20:00 (일요일 정상 영업)", closed:"시설 휴관일",
+   dist:"JR 大阪城公園역 바로 앞 · JO-TERRACE OSAKA",
+   days:{fri:true,sat:true,sun:true,mon:true},
+   tip:"<b>1/17 12:45 오사카성 팀 점심.</b> 가마솥 밥 + 일본 가정식 정식. 먹고 바로 오사카성 천수각·공원으로 이어집니다."},
+
+  {n:"ZARA 신사이바시 · 신사이바시스지", k:"쇼핑 · 의류", area:"난바·도톤보리", ka:"신사이바시스지", q:"ZARA 心斎橋筋店",
+   hours:"10:00–22:00 / 10:30–22:00 (지점별)", closed:"없음",
+   dist:"신사이바시 PARCO에서 도보 1~5분 (파르코 건너편)",
+   days:{fri:true,sat:true,sun:true,mon:true},
+   tip:"<b>1/17 12:45~13:55 치이카와 팀 쇼핑.</b> 두 지점이 가까워 한쪽만 봐도 충분. 면세는 여권 필요 — 13:50까지 PARCO B2F 대기열로."},
+
+  {n:"치이카와 랜드 心斎橋PARCO", k:"쇼핑 · 캐릭터", area:"난바·도톤보리", ka:"PARCO 6F", q:"ちいかわランド 心斎橋PARCO",
+   hours:"신사이바시 PARCO 영업시간에 따름", closed:"시설 휴관일",
+   dist:"心斎橋역 도보 3분 · PARCO 6층 (라멘 豚은 같은 건물 B2F)",
+   days:{fri:true,sat:true,sun:true,mon:true},
+   tip:"<b>1/17 라멘 전 12:45~13:55.</b> 6층에서 굿즈, 이어서 B2F 치이카와 라멘 豚 14:00 입장."},
+
+  {n:"청수사 (清水寺)", k:"사찰 · 스팟", area:"교토", ka:"히가시야마", q:"清水寺",
+   hours:"6:00–18:00 (1월) · 입장 500엔 (소·중학생 200엔)", closed:"없음",
+   dist:"五条坂 정류장 → 茶わん坂 오르막 도보 12~15분",
+   days:{fri:true,sat:true,sun:true,mon:true},
+   tip:"<b>1/15 15:15.</b> 본당·무대·오토와 폭포. 16:30 넘으면 무대에서 노을(일몰 17:05). 계단·오르막이 많아 미끄럽지 않은 신발로."},
+
+  {n:"東寺 (도지)", k:"사찰 · 스팟", area:"교토", ka:"카덴쇼 옆", q:"東寺 京都",
+   hours:"경내 자유 · 금당 8:00부터", closed:"없음",
+   dist:"카덴쇼에서 택시 약 5분 (2.0km)",
+   days:{fri:true,sat:true,sun:true,mon:true},
+   tip:"<b>1/16 07:30 아침 산책.</b> 오층탑 아래 아침 공기. 루트 A·C가 여기서 하루를 시작합니다."},
+
+  {n:"오사카성 천수각·공원", k:"성 · 스팟", area:"기타", ka:"오사카죠코엔", q:"大阪城天守閣",
+   hours:"공원 자유 · 천수각 입장은 현장 안내 확인", closed:"없음",
+   dist:"JR 大阪城公園역 도보 · JO-TERRACE에서 바로",
+   days:{fri:true,sat:true,sun:true,mon:true},
+   tip:"<b>1/17 14:00 오사카성 팀.</b> 성벽과 공원이 평지 위주라 천천히 돌기 좋습니다. 17:15까지 GUTS로 이동."},
+
+  {n:"산토리 야마자키 위스키관", k:"견학 · 스팟", area:"근교·고베", ka:"야마자키", q:"サントリー 山崎蒸溜所",
+   hours:"사전 예약제 · 1/16 13:00–14:00 4인 확정", closed:"예약 필요",
+   dist:"JR 山崎역 도보 10분 · 오사카역에서 교토선 25분",
+   days:{fri:true,sat:true,sun:true,mon:true},
+   tip:"<b>여권 필수.</b> 12:15 오사카 출발 → 12:40~45 야마자키 도착. 무료 견학(예약 완료)."},
+
+  {n:"아사히 맥주 뮤지엄", k:"견학 · 스팟", area:"근교·고베", ka:"스이타", q:"アサヒビールミュージアム 吹田",
+   hours:"1/17 10:30–12:00 4인 확정 · 1인 1,000엔 현장 결제", closed:"예약 필요",
+   dist:"JR 吹田역 도보 8분 (0.6km) · 오사카역에서 8분",
+   days:{fri:true,sat:true,sun:true,mon:true},
+   tip:"<b>여권 필수.</b> 예약만 확정, 입장료는 당일 현장 결제(현금·카드·IC카드). 09:47 오사카 출발 → 10:15 도착 권장."},
+
+  {n:"메리켄파크 · 구거류지", k:"산책 · 스팟", area:"근교·고베", ka:"고베 산노미야", q:"メリケンパーク 神戸",
+   hours:"공원 산책 자유", closed:"없음",
+   dist:"산노미야역에서 도보 12~20분 · 짐 보관 후 13:00 산책",
+   days:{fri:true,sat:true,sun:true,mon:true},
+   tip:"<b>1/18 13:00.</b> 구거류지 → 하버랜드 방향 바닷바람. 평지 위주 60분, 14:20 포트라이너 전까지."},
+
+  {n:"교토 우메코지 카덴쇼", k:"숙소 · 료칸", area:"교토", ka:"우메코지", q:"京都 梅小路 花伝抄",
+   hours:"1/15 1박 · 체크아웃 1/16 10:40", closed:"-",
+   dist:"JR 梅小路京都西역 · 교토역에서 택시 7분 (1.9km)",
+   days:{fri:true,sat:true,sun:true,mon:true},
+   tip:"대욕장 + 무료 대절탕 5개. <b>조식 불포함(룸온리)</b>. 입욕세 150엔×4인 현장 현금. 캐리어 3개는 20:00 프런트 수령."},
+
+  {n:"호텔 한큐 그랑 레스피아 오사카", k:"숙소 · 호텔", area:"우메다", ka:"JR 오사카역", q:"ホテル阪急グランレスピア 大阪",
+   hours:"1/16–1/18 2박 · 체크아웃 1/18 10:00", closed:"-",
+   dist:"JR 오사카역 요도바시 타워 · 도보 5분",
+   days:{fri:true,sat:true,sun:true,mon:true},
+   tip:"체크인 전·후 <b>캐리어 무료 보관</b>. 조식 불포함 — 아침은 그랑프론트·에키마르셰 쪽에서."}
 ];
 
 /* ---------------------------------------------------------------
@@ -1107,35 +1290,125 @@ const S = {
 };
 
 /* ---------------- render: 일정 ---------------- */
+const PIN = (window.PLACE_INFO || {});
+function pinOf(q){ return q ? PIN[q] : null; }
+function starStr(r){
+  const n = Math.max(0, Math.min(5, Math.round(r)));
+  return '★'.repeat(n) + '☆'.repeat(5 - n);
+}
+/* 일정 문장에서 찾아 연결할 장소 — match 문자열이 제목(h)에 있으면 칩 표시 */
+const TL_LINKS = [
+  ['가츠쿠라','かつくら 京都ポルタ'],['瓢斗','瓢斗 京都駅前本店'],['こらく','こらく 梅小路 朱雀内畑町'],
+  ['京都千両','京都千両 東九条室町'],['スシトフジ','スシアサバ スシトフジ 京都'],
+  ['만텐','串焼き 満天 先斗町店'],['OGAWA COFFEE','OGAWA COFFEE 京都駅店'],['つくもうどん','つくもうどん 塩小路本店'],
+  ['だし茶漬け','だし茶漬け えん エキマルシェ大阪'],['喫茶サンシャイン','喫茶サンシャイン 大阪駅前第3ビル'],
+  ['CITY BAKERY','THE CITY BAKERY グランフロント大阪'],['ぼんたぼんた','ぼんたぼんた LINKS UMEDA'],
+  ['麺家','麺家 大阪みどう'],
+  ['와라야키야','わらやき屋 北新地'],['adee','Adee インターコンチネンタルホテル大阪'],
+  ['40 Sky Bar','40 Sky Bar & Lounge コンラッド大阪'],['스타더스트','スターダスト 梅田スカイビル'],
+  ['GUTS','焼肉GUTS 離れ 上本町西'],['유카리','ゆかり 曽根崎本店'],['이즈모','いづも ルクア大阪'],
+  ['마츠스시','文の里松寿し'],['하리쥬','はり重 道頓堀本店'],['히로코','たこ焼 寛子 天神橋'],
+  ['타이노타이','たいのたい 梅田'],['WWW.W','WWW.W グランフロント大阪'],
+  ['치이카와 라멘','ちいかわラーメン 豚 心斎橋PARCO'],['사치후쿠야','さち福や JO-TERRACE OSAKA'],
+  ['ZARA','ZARA 心斎橋筋店'],['치이카와 랜드','ちいかわランド 心斎橋PARCO'],
+  ['산토리 야마자키','サントリー 山崎蒸溜所'],['아사히 맥주','アサヒビールミュージアム 吹田'],
+  ['청수사','清水寺'],['東寺','東寺 京都'],['오사카성','大阪城天守閣'],['메리켄파크','メリケンパーク 神戸'],
+  ['카덴쇼','京都 梅小路 花伝抄'],['그랑 레스피어','ホテル阪急グランレスピア 大阪']
+];
+function tlinkHTML(title){
+  if(!title) return '';
+  const hit = TL_LINKS.find(([m,q]) => title.indexOf(m) !== -1);
+  if(!hit) return '';
+  const q = hit[1], info = pinOf(q);
+  const href = (info && info.m) || ('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q + ' 京都 大阪'));
+  const pl = PLACES.find(x => x.q === q);
+  const name = (info && info.n) || (pl && pl.n) || q;
+  const meta = info && info.r
+    ? `<span class="st">★</span> ${info.r.toFixed(1)}${info.c ? ` · 리뷰 ${info.c.toLocaleString()}` : ''}`
+    : '위치·영업 확인';
+  const thumb = (info && info.p)
+    ? `<img src="${info.p}" alt="${name}" loading="lazy" decoding="async">`
+    : `<img src="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34'%3E%3Crect width='34' height='34' fill='%23F3EDE3'/%3E%3Ctext x='17' y='22' font-size='13' text-anchor='middle' fill='%238A8F9C'%3E%E2%97%8E%3C/text%3E%3C/svg%3E" alt="" loading="lazy">`;
+  return `<a class="tlink" href="${href}" target="_blank" rel="noopener">${thumb}<span class="tl-t"><span class="tl-n">${name}</span><span class="tl-m">${meta}</span></span><span class="tl-go">지도 ↗</span></a>`;
+}
+/* ---------------- 일정 필터 · 보기 모드 ---------------- */
+let currentRoute = 'A';
+let activeDate = 'all';
+let activeTeam = 'all';
+let viewMode = 'simple';
+(function initViewMode(){
+  let v = null;
+  try{
+    if(typeof location !== 'undefined' && location.search){
+      const q = new URLSearchParams(location.search).get('view');
+      if(q === 'full' || q === 'simple') v = q;
+    }
+    if(!v) v = localStorage.getItem('trip-view');
+  }catch(e){}
+  viewMode = (v === 'full') ? 'full' : 'simple';
+})();
+const TEAM_NAME = {chiikawa:'🍜 치이카와', castle:'🏯 오사카성'};
+function teamOf(it){
+  const h = it.h || '';
+  if(h.indexOf('치이카와') !== -1) return 'chiikawa';
+  if(h.indexOf('오사카성') !== -1 || h.indexOf('사치후쿠야') !== -1) return 'castle';
+  return 'common';
+}
+function briefDesc(d){
+  if(!d) return '';
+  const t = d.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  if(t.length <= 92) return t;
+  const cut = t.slice(0, 110);
+  const m = cut.match(/^[\s\S]{30,}?(?:다\.|요\.|니다\.|。|!|\?)/);
+  return (m ? m[0] : cut).replace(/[\s,·:;]+$/, '') + '…';
+}
+function itemHTML(it){
+  const simple = (viewMode === 'simple');
+  const team = teamOf(it);
+  const badge = team === 'common' ? ''
+    : `<span class="tbadge ${team === 'chiikawa' ? 'c' : 'k'}">${TEAM_NAME[team]}</span>`;
+  const desc = simple ? briefDesc(it.d) : it.d;
+  return `<li class="${it.ty}">
+            <div class="t">${it.t}</div>
+            <div class="body">
+              <div class="b-title">${it.h}${badge}${it.tag ? `<span class="tag ${it.tag==='확정'?'confirm':'book'}">${it.tag}</span>` : ''}</div>
+              ${desc ? `<div class="b-desc">${desc}</div>` : ''}
+              ${tlinkHTML(it.h)}
+              ${(!simple && it.pt) ? `<div class="pbox pt"><div class="pk">접수 포인트</div><div class="pv">${it.pt.map(x=>`<div>${x}</div>`).join('')}</div></div>` : ''}
+              ${(!simple && it.mv) ? `<div class="pbox mv"><div class="pk">이동</div><div class="pv">${it.mv.join('<br>')}</div></div>` : ''}
+              ${(!simple && it.tip) ? `<div class="pbox tip"><div class="pk">가이드 팁</div><div class="pv">${it.tip}</div></div>` : ''}
+            </div>
+          </li>`;
+}
 function renderDays(routeKey){
-  const r = S[routeKey];
+  currentRoute = routeKey || currentRoute;
+  const r = S[currentRoute];
   document.getElementById('routeCaption').textContent = r.name;
   document.getElementById('routeNote').textContent = r.note;
+  document.body.classList.toggle('view-simple', viewMode === 'simple');
+  [...document.querySelectorAll('#viewSeg button')].forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === viewMode)));
   const host = document.getElementById('days');
-  host.innerHTML = r.days.map((day, di) => `
-    <article class="day">
+  const out = r.days
+    .map((day, di) => ({day, no: di + 1}))
+    .filter(x => activeDate === 'all' || x.day.d === activeDate)
+    .map(({day, no}) => {
+      const items = day.items.filter(it => activeTeam === 'all' || teamOf(it) === 'common' || teamOf(it) === activeTeam);
+      if(!items.length) return '';
+      return `<article class="day">
       <div class="day-head">
-        <div class="day-badge">DAY<b>${di+1}</b></div>
+        <div class="day-badge">DAY<b>${no}</b></div>
         <div class="day-hg">
           <div class="day-date">${day.d} <span>(${day.w})</span></div>
           <div class="day-title">${day.title}</div>
           <span class="day-meta">${day.meta}</span>
         </div>
       </div>
-      <ol class="tl">
-        ${day.items.map(it => `
-          <li class="${it.ty}">
-            <div class="t">${it.t}</div>
-            <div class="body">
-              <div class="b-title">${it.h}${it.tag ? `<span class="tag ${it.tag==='확정'?'confirm':'book'}">${it.tag}</span>` : ''}</div>
-              ${it.d ? `<div class="b-desc">${it.d}</div>` : ''}
-              ${it.pt ? `<div class="pbox pt"><div class="pk">접수 포인트</div><div class="pv">${it.pt.map(x=>`<div>${x}</div>`).join('')}</div></div>` : ''}
-              ${it.mv ? `<div class="pbox mv"><div class="pk">이동</div><div class="pv">${it.mv.join('<br>')}</div></div>` : ''}
-              ${it.tip ? `<div class="pbox tip"><div class="pk">가이드 팁</div><div class="pv">${it.tip}</div></div>` : ''}
-            </div>
-          </li>`).join('')}
-      </ol>
-    </article>`).join('');
+      <ol class="tl">${items.map(itemHTML).join('')}</ol>
+    </article>`;
+    })
+    .filter(Boolean)
+    .join('');
+  host.innerHTML = out || `<div class="day-empty">이 날짜·팀에 해당하는 일정이 없습니다.<br>날짜나 팀을 '전체'로 바꿔 보세요.</div>`;
 }
 
 document.getElementById('routeBtns').addEventListener('click', e => {
@@ -1143,6 +1416,32 @@ document.getElementById('routeBtns').addEventListener('click', e => {
   if(!b) return;
   [...document.querySelectorAll('#routeBtns button')].forEach(x => x.setAttribute('aria-pressed', String(x === b)));
   renderDays(b.dataset.route);
+});
+
+/* 보기 모드 — 동행자용(간략) / 내꺼용(자세히) */
+document.getElementById('viewSeg').addEventListener('click', e => {
+  const b = e.target.closest('button[data-view]');
+  if(!b) return;
+  viewMode = (b.dataset.view === 'full') ? 'full' : 'simple';
+  try{ localStorage.setItem('trip-view', viewMode); }catch(err){}
+  renderDays(currentRoute);
+});
+/* 날짜 필터 */
+document.getElementById('dateChips').addEventListener('click', e => {
+  const b = e.target.closest('button[data-date]');
+  if(!b) return;
+  [...document.querySelectorAll('#dateChips .chip')].forEach(c => c.setAttribute('aria-pressed', String(c === b)));
+  activeDate = b.dataset.date;
+  renderDays(currentRoute);
+  window.scrollTo({top:0, behavior:'instant'});
+});
+/* 팀 필터 */
+document.getElementById('teamChips').addEventListener('click', e => {
+  const b = e.target.closest('button[data-team]');
+  if(!b) return;
+  [...document.querySelectorAll('#teamChips .chip')].forEach(c => c.setAttribute('aria-pressed', String(c === b)));
+  activeTeam = b.dataset.team;
+  renderDays(currentRoute);
 });
 
 /* ---------------- tabs ---------------- */
@@ -1166,12 +1465,30 @@ function placeCard(p){
   const dayRow = closed.length === 0
     ? `<span class="all">금 · 토 · 일 · 월 모두 영업</span>`
     : keys.map(d => `<span class="d ${openOn(p,d)?'on':'off'}">${DAYNAME[d]}${openOn(p,d)?'':' 휴무'}</span>`).join('');
-  const q = encodeURIComponent(p.q + ' 京都 大阪');
+  const info = pinOf(p.q) || {};
+  const mapHref = info.m || ('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(p.q + ' 京都 大阪'));
+  const hero = info.p
+    ? `<div class="p-hero"><img src="${info.p}" alt="${p.n} 사진" loading="lazy" decoding="async">${info.r ? `<span class="g-badge"><span class="st">★</span>${info.r.toFixed(1)}${info.c ? `<span class="cnt">(${info.c.toLocaleString()})</span>` : ''}</span>` : ''}</div>`
+    : '';
+  const gline = info.r
+    ? `<div class="g-line"><span class="g-mark">Google</span><span class="g-stars">${starStr(info.r)}</span><b>${info.r.toFixed(1)}</b>${info.c ? `<span class="g-cnt">리뷰 ${info.c.toLocaleString()}개</span>` : ''}${info.pl ? `<span class="g-cnt">· ${info.pl}</span>` : ''}</div>`
+    : '';
+  const gsum = info.s ? `<p class="g-sum">${info.s}</p>` : '';
+  const gaddr = info.a
+    ? `<div class="p-src">Google 지도 주소 · <a href="${mapHref}" target="_blank" rel="noopener">${info.a}</a></div>`
+    : '';
+  const gwarn = info.bs
+    ? `<div class="warn" style="margin-top:10px">구글 기준 영업 상태 — ${info.bs}. 방문 전에 확인하세요.</div>`
+    : '';
   return `<article class="place" data-days="${['fri','sat','sun','mon'].filter(d=>openOn(p,d)).join(',')}" data-area="${p.area}">
+    ${hero}
     <div class="p-top">
       <div><div class="p-name">${p.n}</div><div class="p-kind">${p.k}</div></div>
       <div class="p-area">${p.ka}</div>
     </div>
+    ${gline}
+    ${gsum}
+    ${gwarn}
     <div class="p-grid">
       <div><span class="k">영업</span>${p.hours}</div>
       <div><span class="k">휴무</span>${p.closed}</div>
@@ -1179,7 +1496,11 @@ function placeCard(p){
     </div>
     <div class="p-days">${dayRow}</div>
     ${p.tip ? `<div class="p-tip">${p.tip}</div>` : ''}
-    <a class="mapbtn" href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">Google Maps</a>
+    ${gaddr}
+    <div class="p-actions">
+      <a class="mapbtn" href="${mapHref}" target="_blank" rel="noopener">구글맵 보기</a>
+      ${info.r ? `<a class="gmrev" href="${mapHref}" target="_blank" rel="noopener">사진·리뷰 전체 ↗</a>` : ''}
+    </div>
   </article>`;
 }
 let activeDay = null, activeArea = 'all';
