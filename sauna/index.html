@@ -2712,7 +2712,7 @@ const PHOTOS = {
     var uid = "sc" + f.id;
     var sunX = 286 + (h % 30), sunY = 44 + ((h >> 3) % 12), sunR = 30 + ((h >> 5) % 8);
     var aw = 132 + ((h >> 7) % 26), ax = 180 - aw / 2, atop = 108 + ((h >> 9) % 10), abot = 200, ar = aw / 2;
-    var beanX = 180 + ((h >> 11) % 34) - 17, beanY = 150 + ((h >> 13) % 8), beanS = 1.5 + ((h >> 15) % 3) * 0.12;
+    var beanX = 180 + ((h >> 11) % 34) - 17, beanY = 150 + ((h >> 13) % 8), beanS = (mode === "thumb" ? 1.95 : 1.55) + ((h >> 15) % 3) * 0.12;
     var vb = (mode === "thumb") ? "104 76 152 130" : "0 0 360 240";
     var o = '<svg' + (mode === "thumb" ? ' class="thumb-art"' : '') + ' viewBox="' + vb + '" preserveAspectRatio="xMidYMid slice" aria-hidden="true">';
     o += '<defs><linearGradient id="' + uid + 's" x1="0" y1="0" x2=".1" y2="1">' +
