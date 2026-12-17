@@ -267,8 +267,17 @@ function keyRows(obj) {
   if (!obj || typeof obj !== "object") return [];
   return Object.keys(obj).map(function (k) {
     const v = obj[k];
-    return { _key: k, v: (v && typeof v === "object") ? v : {} };
-  }).sort(function (a, b) { return String(b._key).localeCompare(String(a._key)); });
+    if (!v || typeof v !== "object") return null;   /* 빈 자리(null)는 목록에서 뺀다 */
+    return { _key: k, v: v };
+  }).filter(Boolean).sort(function (a, b) { return String(b._key).localeCompare(String(a._key)); });
+}
+function overrideKeys() {
+  if (!D.overrides || typeof D.overrides !== "object") return [];
+  return Object.keys(D.overrides).filter(function (k) {
+    const v = D.overrides[k];
+    if (!v || typeof v !== "object") return false;
+    return Object.keys(v).some(function (f) { return f !== "_meta"; });
+  });
 }
 
 /* ── DB (ID 토큰 인증) ─────────────────────────────────── */
@@ -409,7 +418,7 @@ async function loadAll() {
     D.backups = res[4] || {};
     $("nReports").textContent = D.reports.filter(function (r) { return r.status !== "approved" && r.status !== "rejected"; }).length;
     $("nSubs").textContent = D.submissions.filter(function (r) { return r.status !== "approved" && r.status !== "rejected"; }).length;
-    $("nOv").textContent = Object.keys(D.overrides).length;
+    $("nOv").textContent = overrideKeys().length;
     $("nHist").textContent = D.history.length;
     $("nBk").textContent = Object.keys(D.backups).length;
     render();
@@ -473,7 +482,7 @@ function render() {
       '</article>';
     }).join("");
   } else if (TAB === "overrides") {
-    const ks = keyRows(D.overrides).sort(function (a, b) {
+    const ks = keyRows(D.overrides).filter(function (r) { return overrideKeys().indexOf(r._key) !== -1; }).sort(function (a, b) {
       return String((b.v._meta && b.v._meta.at) || "").localeCompare(String((a.v._meta && a.v._meta.at) || ""));
     });
     $("listHint").textContent = ks.length + "곳 · 승인된 수정본";
