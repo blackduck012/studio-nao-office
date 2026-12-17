@@ -1896,7 +1896,6 @@ const PHOTOS = {
   let remoteRatings = {};      // { [placeId]: { [deviceId]: { v, ts } } }
   let remoteState = "loading"; // loading | live | error
   let rateES = null, ratePoll = null, rateFails = 0, rateWatchdog = null, rateLoaded = false;
-  let rateReconciled = false;
   let pendingRates = loadPendingRates();
 
   function deviceId() {
@@ -1976,9 +1975,13 @@ const PHOTOS = {
   function fmtAvg(v) { return (Math.round(v * 10) / 10).toFixed(1); }
   function rateBadgeHtml(f) {
     var st = rateStats(f.id);
-    if (st.count) {
-      return '<span class="fac-rate" aria-label="콩점 평균 ' + fmtAvg(st.avg) + '콩, ' + st.count + '명 참여">' +
+    if (st.others) {
+      return '<span class="fac-rate" aria-label="이웃 콩점 평균 ' + fmtAvg(st.avg) + '콩, ' + st.count + '명 참여">' +
         beanFaceIcon() + '<b>' + fmtAvg(st.avg) + '</b><em>(' + st.count + '명)</em></span>';
+    }
+    if (st.mine) {
+      return '<span class="fac-rate" aria-label="아직 이웃 콩점 없음, 내 콩점 ' + st.mine + '콩">' +
+        beanFaceIcon() + '<b>내 콩점 ' + st.mine + '</b><em>콩 · 이웃 0명</em></span>';
     }
     return '<span class="fac-rate none" aria-label="아직 콩점 없음">' + beanFaceIcon() + '아직 콩점 없음</span>';
   }
@@ -2111,31 +2114,9 @@ const PHOTOS = {
       pushMyRating(id, v);
     });
   }
-  /* 이 기기에 남은 내 콩점과 서버 표를 한 번 맞춰 둔다. */
-  function reconcileMyVotes() {
-    if (!rateLoaded) return;
-    var ids = {};
-    Object.keys(remoteRatings).forEach(function (id) {
-      var node = remoteRatings[id];
-      if (node && node[DEVICE_ID]) ids[id] = true;
-    });
-    Object.keys(ratings).forEach(function (k) {
-      if (k.indexOf("p:") === 0 && byId.has(Number(k.slice(2)))) ids[Number(k.slice(2))] = true;
-    });
-    Object.keys(ids).forEach(function (k) {
-      var id = Number(k);
-      var mine = getRating(id);
-      var node = remoteRatings[id];
-      var far = (node && node[DEVICE_ID]) ? node[DEVICE_ID].v : 0;
-      if (mine === far) return;
-      pushMyRating(id, mine);
-    });
-  }
-
   /* ── 화면 반영 ── */
   var rateRenderTimer = null;
   function onRatingsChanged() {
-    if (!rateReconciled && rateLoaded) { rateReconciled = true; reconcileMyVotes(); }
     clearTimeout(rateRenderTimer);
     rateRenderTimer = setTimeout(function () {
       renderRateFilter();
