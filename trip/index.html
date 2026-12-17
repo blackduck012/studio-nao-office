@@ -1373,7 +1373,7 @@ function itemHTML(it){
             <div class="body">
               <div class="b-title">${it.h}${badge}${it.tag ? `<span class="tag ${it.tag==='확정'?'confirm':'book'}">${it.tag}</span>` : ''}</div>
               ${desc ? `<div class="b-desc">${desc}</div>` : ''}
-              ${tlinkHTML(it.h)}
+              ${it.ty === 'move' ? '' : tlinkHTML(it.h)}
               ${(!simple && it.pt) ? `<div class="pbox pt"><div class="pk">접수 포인트</div><div class="pv">${it.pt.map(x=>`<div>${x}</div>`).join('')}</div></div>` : ''}
               ${(!simple && it.mv) ? `<div class="pbox mv"><div class="pk">이동</div><div class="pv">${it.mv.join('<br>')}</div></div>` : ''}
               ${(!simple && it.tip) ? `<div class="pbox tip"><div class="pk">가이드 팁</div><div class="pv">${it.tip}</div></div>` : ''}
